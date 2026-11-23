@@ -131,7 +131,11 @@
     // chapitre 7 : puissance électrique (une tension reste orange et une intensité verte, même efficaces ;
     // la puissance est rose, le facteur de puissance k violet comme le rendement : deux rapports sans unité)
     '\\Qit': '\\htmlClass{q-I}{i(t)}', '\\Qpt': '\\htmlClass{q-P}{p(t)}', '\\Qpm': '\\htmlClass{q-P}{\\langle p(t)\\rangle}',
-    '\\QUe': '\\htmlClass{q-u}{U_{\\text{eff}}}', '\\QIe': '\\htmlClass{q-I}{I_{\\text{eff}}}', '\\Qk': '\\htmlClass{q-eta}{k}'
+    '\\QUe': '\\htmlClass{q-u}{U_{\\text{eff}}}', '\\QIe': '\\htmlClass{q-I}{I_{\\text{eff}}}', '\\Qk': '\\htmlClass{q-eta}{k}',
+    // chapitre 8 : solutions aqueuses (concentration molaire bleue, massique orange ; volumes verts comme V)
+    '\\QC': '\\htmlClass{q-C}{C}', '\\QCm': '\\htmlClass{q-Cm}{C_m}',
+    '\\QCmere': '\\htmlClass{q-C}{C_{\\text{mère}}}', '\\QCfille': '\\htmlClass{q-C}{C_{\\text{fille}}}',
+    '\\QVp': '\\htmlClass{q-V}{V_{\\text{prélevé}}}', '\\QVf': '\\htmlClass{q-V}{V_{\\text{fille}}}'
   };
   function katexOptions(extra) {
     return Object.assign({

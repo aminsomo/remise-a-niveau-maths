@@ -1,5 +1,5 @@
 // Chapitres en 6 étapes (physique-1re : energie-enjeux, energie-interne, energie-chimique, combustions, electricite-continu,
-// electricite-variable, energie-electrique) : parcours complet,
+// electricite-variable, energie-electrique, solutions-aqueuses) : parcours complet,
 // widgets « Manipuler », brouillon intégré, calculatrice d'entraînement / d'examen, aucune erreur dans la console.
 const { test, expect } = require('@playwright/test');
 const fs = require('fs');
@@ -15,7 +15,8 @@ const CHAPTERS = [
   { url: 'physique-1re/combustions.html', key: 'physique-1re/combustions', widget: '#w-avancement', next: /electricite-continu\.html$/ },
   { url: 'physique-1re/electricite-continu.html', key: 'physique-1re/electricite-continu', widget: '#w-maille', next: /electricite-variable\.html$/ },
   { url: 'physique-1re/electricite-variable.html', key: 'physique-1re/electricite-variable', widget: '#w-creneau', next: /energie-electrique\.html$/ },
-  { url: 'physique-1re/energie-electrique.html', key: 'physique-1re/energie-electrique', widget: '#w-sinus', next: /mesures-incertitudes\.html$/ }
+  { url: 'physique-1re/energie-electrique.html', key: 'physique-1re/energie-electrique', widget: '#w-sinus', next: /solutions-aqueuses\.html$/ },
+  { url: 'physique-1re/solutions-aqueuses.html', key: 'physique-1re/solutions-aqueuses', widget: '#w-dilution', next: /mesures-incertitudes\.html$/ }
 ];
 const SIX_STEPS = CHAPTERS.map((c) => c.url);
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -909,6 +910,124 @@ test.describe('chapitre 7 : puissance électrique', () => {
     expect(seen).toBeGreaterThan(0);
     const over = await page.locator('#w-drill').evaluate((x) => x.scrollWidth > x.clientWidth + 1);
     expect(over).toBe(false);
+  });
+});
+
+test.describe('chapitre 8 : préparations de solutions aqueuses', () => {
+  const URL8 = 'physique-1re/solutions-aqueuses.html';
+  const kpi = (w, i) => w.locator('.kpi').nth(i);
+  test('couleurs : chaque grandeur a la même couleur dans la formule, le curseur, la légende et le graphique', async ({ page }) => {
+    await open(page, URL8);
+    const list = await page.evaluate(() => {
+      const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim().toLowerCase();
+      const rgb = (hex) => { const n = parseInt(hex.slice(1), 16); return `rgb(${n >> 16}, ${(n >> 8) & 255}, ${n & 255})`; };
+      const one = (wid, q) => {
+        const w = document.querySelector(wid), f = w.querySelector('.lab-formula .q-' + q), s = w.querySelector(`.slider[style*="--q-${q})"]`);
+        const leg = w.querySelector(`.legend i[style*="--q-${q})"]`);
+        return {
+          q: wid + ' ' + q, want: css('--q-' + q), rgb: rgb(css('--q-' + q)),
+          formula: f ? getComputedStyle(f).color : null,
+          slider: s ? getComputedStyle(s).getPropertyValue('--tone').trim().toLowerCase() : null,
+          legend: leg ? getComputedStyle(leg)[leg.classList.contains('dash') ? 'color' : 'backgroundColor'] : null,
+          plot: window.Course.color('--q-' + q).toLowerCase()
+        };
+      };
+      return [one('#w-dissolution', 'm'), one('#w-dissolution', 'C'), one('#w-dissolution', 'V'), one('#w-dissolution', 'M'),
+        one('#w-dilution', 'C'), one('#w-dilution', 'V')];
+    });
+    for (const x of list) {
+      if (x.formula !== null) expect(x.formula, x.q).toBe(x.rgb);
+      if (x.slider !== null) expect(x.slider, x.q).toBe(x.want);
+      if (x.legend !== null) expect(x.legend.replace(/rgba\((\d+), (\d+), (\d+), [\d.]+\)/, 'rgb($1, $2, $3)'), x.q).toBe(x.rgb);
+      expect(x.plot, x.q).toBe(x.want);
+      expect([x.formula, x.slider, x.legend].some((v) => v !== null), x.q).toBe(true);
+    }
+    // la solution dessinée est teintée du bleu de la concentration : plus claire quand elle est diluée
+    const fills = await page.locator('#w-dilution .dil-live .liq').evaluateAll((p) => p.map((x) => getComputedStyle(x).fill));
+    expect(fills.length).toBe(3);
+    expect(fills[0]).toBe(fills[1]);
+    const lum = (c) => { const v = c.match(/[\d.]+/g).map(Number); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+    expect(lum(fills[2])).toBeGreaterThan(lum(fills[0])); // la solution fille, plus claire, tire vers l'eau
+  });
+
+  test('manipuler : dissolution, m = C × V × M (cours, exercice 2, sérum physiologique)', async ({ page }) => {
+    await open(page, URL8);
+    const w = page.locator('#w-dissolution');
+    await w.locator('.preset', { hasText: 'Cours' }).click();
+    await expect(w.locator('.seg button[data-sp="I2"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(kpi(w, 0).locator('.kpi-value')).toContainText(/^254\s*g\/mol/);
+    await expect(kpi(w, 1).locator('.kpi-value')).toContainText(/^0,002\s*mol/);
+    await expect(kpi(w, 2).locator('.kpi-value')).toContainText(/^0,508\s*g/);
+    await expect(kpi(w, 3).locator('.kpi-value')).toContainText(/^5,08\s*g\/L/);
+    await w.locator('.preset', { hasText: 'Exercice 2' }).click();
+    await expect(w.locator('.seg button[data-sp="KMnO4"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(kpi(w, 2).locator('.kpi-value')).toContainText(/^0,395\s*g/);
+    await expect(w.locator('.v-v')).toHaveText('50');
+    await w.locator('.preset', { hasText: 'Sérum' }).click();
+    await expect(kpi(w, 2).locator('.kpi-value')).toContainText(/^9,01\s*g/);
+    // changer de soluté garde C et V : seule la masse molaire change
+    await w.locator('.seg button[data-sp="glucose"]').click();
+    await expect(w.locator('.preset[aria-pressed="true"]')).toHaveCount(0);
+    await expect(kpi(w, 0).locator('.kpi-value')).toContainText(/^180\s*g\/mol/);
+    await expect(kpi(w, 2).locator('.kpi-value')).toContainText(/^27,7\s*g/); // 0,154 × 1 × 180
+  });
+
+  test('manipuler : dilution, la quantité de matière se conserve (cours, exercice 4, livre 19)', async ({ page }) => {
+    await open(page, URL8);
+    const w = page.locator('#w-dilution');
+    await w.locator('.preset', { hasText: 'Cours' }).click();
+    await expect(kpi(w, 1).locator('.kpi-value')).toContainText(/^0,001\s*mol\/L/);
+    await expect(kpi(w, 2).locator('.kpi-value')).toContainText(/^10$/);
+    await expect(w.locator('.dil-live svg')).toHaveAttribute('aria-label', /5 mL[^]*50 mL/);
+    await w.locator('.preset', { hasText: 'Exercice 4' }).click();
+    await expect(kpi(w, 0).locator('.kpi-value')).toContainText(/^2 × 10⁻⁴\s*mol/);
+    await expect(kpi(w, 1).locator('.kpi-value')).toContainText(/^0,002\s*mol\/L/);
+    await expect(kpi(w, 2).locator('.kpi-value')).toContainText(/^5$/);
+    await w.locator('.preset', { hasText: 'Livre 19' }).click();
+    await expect(kpi(w, 1).locator('.kpi-value')).toContainText(/^0,005\s*mol\/L/);
+    await expect(kpi(w, 2).locator('.kpi-value')).toContainText(/^100$/);
+    // une fiole plus petite que le prélèvement : pas de dilution possible (clavier : événements de l'élève)
+    await w.locator('#sl-vp').focus();
+    await page.keyboard.press('End');
+    await w.locator('#sl-vf').focus();
+    await page.keyboard.press('Home');
+    await expect(w.locator('.v-vp')).toHaveText('50');
+    await expect(w.locator('.v-vf')).toHaveText('50');
+    await expect(kpi(w, 1).locator('.badge.mid')).toBeVisible();
+    await expect(w.locator('.preset[aria-pressed="true"]')).toHaveCount(0);
+  });
+
+  test('cours et exemples : verrerie dessinée, lisible, rien ne déborde', async ({ page }) => {
+    await open(page, URL8);
+    await page.locator('#exemples details.solution').evaluateAll((d) => d.forEach((x) => { x.open = true; }));
+    const figs = await page.locator('figure[data-fig]').evaluateAll((f) => f.map((x) => {
+      const svg = x.querySelector('svg.verre'), card = x.closest('.box').getBoundingClientRect();
+      const w = svg ? svg.getBoundingClientRect().width : 0, t = svg && (svg.querySelector('.cap') || svg.querySelector('text'));
+      const font = t ? parseFloat(getComputedStyle(t).fontSize) * w / svg.viewBox.baseVal.width : null;
+      return { name: x.dataset.fig, ok: !!svg && svg.getAttribute('aria-label').length > 20, w, font, card: card.width };
+    }));
+    expect(figs.map((f) => f.name).sort()).toEqual(['dilution', 'dissolution', 'menisque', 'verrerie']);
+    for (const f of figs) {
+      expect(f.ok, f.name).toBe(true);
+      expect(f.w, f.name).toBeGreaterThan(200);
+      expect(f.font, f.name).toBeGreaterThanOrEqual(9); // lisible même sur iPhone SE
+      expect(f.w, f.name).toBeLessThanOrEqual(f.card);
+    }
+    const over = await page.locator('#cours .box, #exemples .box, .widget, .table-scroll').evaluateAll((b) => b.filter((x) => x.scrollWidth > x.clientWidth + 1).map((x) => x.id || x.className));
+    expect(over).toEqual([]);
+  });
+
+  test('entraînement : les QCM de verrerie montrent un dessin par choix, dans la carte', async ({ page }) => {
+    await open(page, URL8);
+    const found = await page.evaluate(() => { const r = document.querySelector('#w-drill'); for (let i = 0; i < 400; i++) { if (r.courseDrill.current().type === 'Choisir la verrerie') return true; r.courseDrill.next(); } return false; });
+    expect(found).toBe(true);
+    const minis = await page.locator('#w-drill .choice svg.verre.mini').evaluateAll((s) => s.map((x) => ({ w: x.getBoundingClientRect().width, card: x.closest('.widget').getBoundingClientRect().width })));
+    expect(minis.length).toBeGreaterThanOrEqual(3);
+    for (const m of minis) { expect(m.w).toBeGreaterThan(30); expect(m.w).toBeLessThan(m.card); }
+    const cur = await page.evaluate(() => document.querySelector('#w-drill').courseDrill.current().answer);
+    await page.locator('#w-drill .choice').nth(cur).click();
+    await expect(page.locator('#w-drill .verdict.ok')).toBeVisible();
+    expect(await page.locator('#w-drill').evaluate((x) => x.scrollWidth > x.clientWidth + 1)).toBe(false);
   });
 });
 

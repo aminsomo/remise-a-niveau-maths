@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Préparations de solutions aqueuses · STI2D → Prépa</title>
+<meta name="description" content="Physique-chimie 1re STI2D, chapitre 8 : mole et quantité de matière, masse molaire, solution, soluté et solvant, concentration massique Cm = m / V, concentration molaire C = n / V, Cm = C × M, préparer une solution par dissolution d’un solide ou par dilution d’une solution mère, verrerie et protocoles. Cours, exercices corrigés, graphiques à manipuler, entraînement et évaluation sur 20.">
+<link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/core.js"></script>
+<script defer src="../assets/chapters.js"></script>
+<script defer src="../assets/app.js"></script>
+<script defer src="../assets/brouillon.js"></script>
+<script defer src="solutions-aqueuses.js"></script>
+</head>
+<body data-root="../" data-chapter="physique-1re/solutions-aqueuses">
+<main class="chapter v2">
+  <header class="chapter-head">
+    <h1>Préparations de solutions aqueuses</h1>
+    <p class="lead">Sérum physiologique, eau oxygénée, solution de permanganate pour désinfecter : au laboratoire comme à la pharmacie, on prépare des solutions dont la concentration est connue avec précision.
+      Dans ce chapitre : compter la matière en moles (\(\Qn = \dfrac{\Qm}{\QM}\)), calculer une concentration massique (\(\QCm = \dfrac{\Qm}{\QV}\)) et molaire (\(\QC = \dfrac{\Qn}{\QV}\)), puis préparer une solution par dissolution d’un solide ou par dilution d’une solution mère, avec la bonne verrerie.</p>
+    <ul class="meta">
+      <li>Physique-chimie · 1re STI2D</li>
+      <li>Chapitre 8</li>
+      <li>6 étapes : cours, exemples, manipulation, entraînement, évaluation, validation</li>
+    </ul>
+  </header>
+
+  <!-- ===================================================== 1. COURS -->
+  <section class="step" id="cours">
+    <header class="step-head">
+      <span class="step-badge" aria-hidden="true">1</span>
+      <div>
+        <h2>Cours</h2>
+        <p>Les définitions, les formules et les protocoles du chapitre, dans l’ordre du cours. Chaque grandeur a sa couleur : quantité de matière en violet, masse en rose, masse molaire en ambre, volume en vert, concentration molaire en bleu, concentration massique en orange.</p>
+      </div>
+    </header>
+
+    <h3 class="part-title"><span class="roman">I.</span> Rappels : quantité de matière et masse molaire</h3>
+    <div class="bento">
+      <article class="box def" id="c-mole">
+        <p class="box-title">La mole et la quantité de matière</p>
+        <p>La <b>mole</b> correspond à un paquet d’entités (molécules, ions, atomes). Ce paquet a été défini par Avogadro : une mole contient</p>
+        <div class="formula">\[N_A = 6{,}0 \times 10^{23}\ \mathrm{mol^{-1}}\]<p class="formula-units">\(N_A\) : la constante d’Avogadro</p></div>
+        <p>Par définition, une mole contient autant d’entités qu’il y a d’atomes dans 12,0 g de carbone.</p>
+        <p>Le nombre de moles d’une espèce chimique est appelé <b>quantité de matière</b>. Elle est notée \(\Qn\) ; son unité est la <b>mole</b> (mol). Un échantillon de \(\Qn\) moles contient \(N = \Qn \times N_A\) entités : 0,5 mol de molécules d’eau, c’est \(0{,}5 \times 6{,}0 \times 10^{23} = 3{,}0 \times 10^{23}\) molécules.</p>
+        <p class="note">Depuis 2019, la mole est définie en fixant directement \(N_A = 6{,}022\,140\,76 \times 10^{23}\ \mathrm{mol^{-1}}\) : c’est la même valeur, arrondie à \(6{,}0 \times 10^{23}\) au lycée.</p>
+      </article>
+
+      <article class="box prop" id="c-masse-molaire">
+        <p class="box-title">Masses molaires, masse et quantité de matière</p>
+        <p>La classification périodique donne la masse d’une mole d’atomes de chaque élément : sa <b>masse molaire atomique</b> \(\QM\), en g·mol⁻¹. Par exemple \(\QM(\mathrm{C}) = 12\ \mathrm{g\cdot mol^{-1}}\), \(\QM(\mathrm{O}) = 16\ \mathrm{g\cdot mol^{-1}}\) et \(\QM(\mathrm{H}) = 1\ \mathrm{g\cdot mol^{-1}}\).</p>
+        <p>La <b>masse molaire moléculaire</b> d’une espèce est la masse d’une mole de ses molécules : la somme des masses molaires de tous ses atomes. Pour l’éthanol \(\mathrm{C_2H_6O}\) :</p>
+        <p class="formula-line">\(\QM(\mathrm{C_2H_6O}) = 2 \times 12 + 6 \times 1 + 16 = 46\ \mathrm{g\cdot mol^{-1}}\)</p>
+        <p>La masse \(\Qm\) d’un échantillon et sa quantité de matière \(\Qn\) sont liées par :</p>
+        <div class="formula">\[\Qn = \dfrac{\Qm}{\QM} \qquad \Qm = \Qn \times \QM\]<p class="formula-units">\(\Qn\) en mol, \(\Qm\) en g, \(\QM\) en g·mol⁻¹</p></div>
+        <p>9,0 g de glucose \(\mathrm{C_6H_{12}O_6}\) (\(\QM = 180\ \mathrm{g\cdot mol^{-1}}\)) : \(\Qn = \dfrac{9{,}0}{180} = 0{,}050\ \mathrm{mol}\).</p>
+      </article>
+    </div>
+
+    <h3 class="part-title"><span class="roman">II.</span> Concentration massique et concentration molaire</h3>
+    <div class="bento">
+      <article class="box def" id="c-solution">
+        <p class="box-title">Solution aqueuse : soluté et solvant</p>
+        <p>Quand une ou plusieurs espèces chimiques (solides, liquides ou gazeuses) se dissolvent dans un liquide, on obtient un mélange homogène appelé <b>solution</b>.</p>
+        <ul class="steps-list">
+          <li>Les espèces dissoutes, minoritaires, sont les <b>solutés</b>.</li>
+          <li>Le liquide majoritaire, dans lequel elles sont dissoutes, est le <b>solvant</b>.</li>
+          <li>Quand le solvant est l’eau, la solution est <b>aqueuse</b>.</li>
+        </ul>
+        <p>Dans le sérum physiologique, le soluté est le chlorure de sodium \(\mathrm{NaCl}\) et le solvant est l’eau : c’est une solution aqueuse.</p>
+      </article>
+
+      <article class="box prop" id="c-cm">
+        <p class="box-title">Concentration massique</p>
+        <p>La concentration en masse \(\QCm\) d’un soluté est égale à la masse de soluté dissous par litre de solution :</p>
+        <div class="formula">\[\QCm = \dfrac{\Qm}{\QV}\]<p class="formula-units">\(\QCm\) en g·L⁻¹, \(\Qm\) : masse de soluté (g), \(\QV\) : volume de la solution (L)</p></div>
+        <p>Le sérum physiologique contient 9,0 g de chlorure de sodium par litre : \(\QCm = 9{,}0\ \mathrm{g\cdot L^{-1}}\). Une dosette de 5,0 mL, soit 0,0050 L, en contient \(\Qm = 9{,}0 \times 0{,}0050 = 0{,}045\ \mathrm{g}\).</p>
+        <p class="note"><b>Attention</b> : \(\QV\) est le volume de la <b>solution</b> (soluté + solvant), et pas seulement le volume de solvant.</p>
+      </article>
+
+      <article class="box prop" id="c-c">
+        <p class="box-title">Concentration molaire</p>
+        <p>La concentration molaire \(\QC\) d’un soluté est égale à la quantité de matière \(\Qn\) de soluté dissous dans un volume \(\QV\) de solution :</p>
+        <div class="formula">\[\QC = \dfrac{\Qn}{\QV}\]<p class="formula-units">\(\QC\) en mol·L⁻¹, \(\Qn\) en mol, \(\QV\) : volume de la solution (L)</p></div>
+        <p>0,050 mol de glucose dans 250 mL de solution, soit 0,250 L : \(\QC = \dfrac{0{,}050}{0{,}250} = 0{,}20\ \mathrm{mol\cdot L^{-1}}\).</p>
+        <p class="note">Le volume est en <b>litres</b> : on convertit d’abord les millilitres (1 L = 1 000 mL).</p>
+      </article>
+
+      <article class="box prop" id="c-relation">
+        <p class="box-title">Relation entre \(\QCm\) et \(\QC\)</p>
+        <p>Les deux concentrations d’un même soluté sont liées par sa masse molaire :</p>
+        <div class="formula">\[\QCm = \QC \times \QM\]<p class="formula-units">\(\QCm\) en g·L⁻¹, \(\QC\) en mol·L⁻¹, \(\QM\) en g·mol⁻¹</p></div>
+        <p>En effet, \(\QCm = \dfrac{\Qm}{\QV} = \dfrac{\Qn \times \QM}{\QV}\), et \(\dfrac{\Qn}{\QV} = \QC\).</p>
+        <p>Une solution de diiode \(\mathrm{I_2}\) de concentration \(\QC = 0{,}020\ \mathrm{mol\cdot L^{-1}}\) : \(\QM(\mathrm{I_2}) = 2 \times 127 = 254\ \mathrm{g\cdot mol^{-1}}\), donc \(\QCm = 0{,}020 \times 254 = 5{,}08\ \mathrm{g\cdot L^{-1}}\).</p>
+      </article>
+    </div>
+
+    <h3 class="part-title"><span class="roman">III.</span> Préparation d’une solution aqueuse</h3>
+    <div class="bento">
+      <article class="box method" id="c-dissolution">
+        <p class="box-title">Par dissolution : la masse à dissoudre</p>
+        <p>On veut préparer 100 mL d’une solution de diiode \(\mathrm{I_2}\) de concentration molaire \(\QC = 0{,}02\ \mathrm{mol\cdot L^{-1}}\). On dispose de cristaux de diiode solide.</p>
+        <ol class="steps-list">
+          <li>Calculer la masse molaire du solide (si elle n’est pas donnée) : \(\QM(\mathrm{I_2}) = 2 \times 127 = 254\ \mathrm{g\cdot mol^{-1}}\).</li>
+          <li>Calculer la quantité de matière de solide présent dans la solution : \(\Qn = \QC \times \QV = 0{,}02 \times 0{,}100 = 2 \times 10^{-3}\ \mathrm{mol}\).</li>
+          <li>Calculer la masse de solide nécessaire : \(\Qm = \Qn \times \QM = 2 \times 10^{-3} \times 254 = 0{,}508\ \mathrm{g}\).</li>
+        </ol>
+        <p class="note">En une seule formule : \(\Qm = \QC \times \QV \times \QM\), avec le volume en litres.</p>
+      </article>
+
+      <article class="box method" id="c-dissolution-protocole">
+        <p class="box-title">Par dissolution : protocole et matériel</p>
+        <figure class="fig-wrap" data-fig="dissolution"></figure>
+        <ol class="steps-list">
+          <li>Peser la masse \(\Qm\) de solide dans une coupelle, à l’aide d’une balance.</li>
+          <li>Introduire ce solide dans une fiole jaugée, à l’aide d’un entonnoir.</li>
+          <li>Ajouter de l’eau distillée aux 2/3, puis agiter jusqu’à dissolution.</li>
+          <li>Compléter avec de l’eau distillée jusqu’au trait de jauge. Boucher et agiter.</li>
+        </ol>
+      </article>
+
+      <article class="box method" id="c-dilution">
+        <p class="box-title">Par dilution : le volume à prélever</p>
+        <p>On veut préparer 50 mL d’une solution de diiode de concentration \(\QCfille = 0{,}001\ \mathrm{mol\cdot L^{-1}}\), à partir d’une solution mère de concentration \(\QCmere = 0{,}01\ \mathrm{mol\cdot L^{-1}}\).</p>
+        <ul class="steps-list">
+          <li>Lors d’une dilution, la quantité de matière de soluté ne varie pas : \(\q{n}{n_{\text{mère prélevée}}} = \q{n}{n_{\text{fille}}}\).</li>
+          <li>Donc \(\QCmere \times \QVp = \QCfille \times \QVf\).</li>
+          <li>\(\QVp = \dfrac{\QCfille \times \QVf}{\QCmere}\), soit \(\QVp = \dfrac{0{,}001 \times 50}{0{,}01} = 5\ \mathrm{mL}\).</li>
+        </ul>
+        <p class="note">Les deux volumes ont la même unité (mL) : le résultat est en mL. La solution est diluée \(F = \dfrac{\QCmere}{\QCfille} = \dfrac{\QVf}{\QVp} = 10\) fois : \(F\) est le <b>facteur de dilution</b>.</p>
+      </article>
+
+      <article class="box method" id="c-dilution-protocole">
+        <p class="box-title">Par dilution : protocole et matériel</p>
+        <figure class="fig-wrap" data-fig="dilution"></figure>
+        <ol class="steps-list">
+          <li>Prélever le volume \(\QVp\) de solution mère à l’aide d’une pipette jaugée (munie d’une propipette).</li>
+          <li>Introduire ce prélèvement dans une fiole jaugée.</li>
+          <li>Ajouter de l’eau distillée aux 2/3, puis agiter.</li>
+          <li>Compléter avec de l’eau distillée jusqu’au trait de jauge. Boucher et agiter.</li>
+        </ol>
+      </article>
+
+      <article class="box prop wide" id="c-verrerie">
+        <p class="box-title">La verrerie de précision et le trait de jauge</p>
+        <div class="split">
+          <figure class="fig-wrap" data-fig="verrerie"></figure>
+          <figure class="fig-wrap" data-fig="menisque"></figure>
+        </div>
+        <ul class="steps-list">
+          <li>La <b>fiole jaugée</b> contient un volume précis de solution quand elle est remplie jusqu’au trait de jauge : 50,0 mL, 100,0 mL, 250,0 mL…</li>
+          <li>La <b>pipette jaugée</b>, munie d’une propipette, prélève un volume précis : 5,0 mL, 10,0 mL, 20,0 mL…</li>
+          <li>L’éprouvette graduée et le bécher ne donnent qu’un volume <b>approché</b> : ils ne servent pas à préparer une solution de concentration précise.</li>
+        </ul>
+        <p class="note">Le volume est juste quand le <b>bas du ménisque</b> est sur le trait de jauge, l’œil à la hauteur du trait.</p>
+      </article>
+
+      <article class="box warning" id="c-erreurs">
+        <p class="box-title">Les erreurs fréquentes</p>
+        <ul class="steps-list">
+          <li>Garder des millilitres dans \(\QC = \dfrac{\Qn}{\QV}\) ou \(\QCm = \dfrac{\Qm}{\QV}\) : le volume est en <b>litres</b> (250 mL = 0,250 L).</li>
+          <li>Prendre le volume d’eau ajoutée au lieu du volume de la <b>solution</b>.</li>
+          <li>Oublier les indices dans une masse molaire : \(\QM(\mathrm{I_2}) = 2 \times 127 = 254\ \mathrm{g\cdot mol^{-1}}\), pas 127.</li>
+          <li>Confondre la concentration massique (g·L⁻¹) et la concentration molaire (mol·L⁻¹).</li>
+          <li>Confondre dissolution (on part d’un solide) et dilution (on part d’une solution).</li>
+          <li>Croire qu’une dilution change la quantité de matière de soluté : seule la concentration diminue.</li>
+          <li>Prélever avec une éprouvette ou un bécher : pour un volume précis, pipette jaugée et fiole jaugée.</li>
+        </ul>
+      </article>
+
+      <aside class="box def" id="videos">
+        <p class="box-title">Les vidéos du cours</p>
+        <ul class="video-links">
+          <li><a href="https://www.youtube.com/results?search_query=quantit%C3%A9+de+mati%C3%A8re+masse+molaire+n%3Dm%2FM+lyc%C3%A9e"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10.3 9.3v5.4l4.5-2.7z"/></svg><span>Quantité de matière et masse molaire<small>Partie I du cours · recherche YouTube</small></span></a></li>
+          <li><a href="https://www.youtube.com/results?search_query=concentration+massique+concentration+molaire+Cm%3DC%C3%97M"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10.3 9.3v5.4l4.5-2.7z"/></svg><span>Concentrations massique et molaire<small>Partie II du cours · recherche YouTube</small></span></a></li>
+          <li><a href="https://www.youtube.com/results?search_query=pr%C3%A9parer+une+solution+par+dissolution+fiole+jaug%C3%A9e+protocole"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10.3 9.3v5.4l4.5-2.7z"/></svg><span>Préparer une solution par dissolution<small>Partie III du cours · recherche YouTube</small></span></a></li>
+          <li><a href="https://www.youtube.com/results?search_query=r%C3%A9aliser+une+dilution+pipette+jaug%C3%A9e+protocole+lyc%C3%A9e"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10.3 9.3v5.4l4.5-2.7z"/></svg><span>Réaliser une dilution<small>Partie III du cours · recherche YouTube</small></span></a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================================================== 2. EXEMPLES -->
+  <section class="step" id="exemples">
+    <header class="step-head">
+      <span class="step-badge" aria-hidden="true">2</span>
+      <div>
+        <h2>Exemples concrets</h2>
+        <p>Les exercices de la fiche et du livre, puis de nouveaux exercices dans le même esprit, résolus pas à pas. Cherche d’abord sur une feuille, puis ouvre la solution.</p>
+      </div>
+    </header>
+
+    <h3 class="part-title"><span class="roman">A.</span> La fiche d’exercices du chapitre</h3>
+    <div class="bento">
+      <article class="box example" id="ex-1">
+        <p class="box-title">Exercice 1 : du permanganate dans une fiole</p>
+        <p>On prélève 0,5 g de cristaux de permanganate de potassium \(\mathrm{KMnO_4}\) à l’aide d’une balance. On les introduit dans une fiole jaugée de 100 mL et on complète avec de l’eau distillée.</p>
+        <p class="note">Données : \(\QM(\mathrm{K}) = 39\ \mathrm{g\cdot mol^{-1}}\) ; \(\QM(\mathrm{Mn}) = 55\ \mathrm{g\cdot mol^{-1}}\) ; \(\QM(\mathrm{O}) = 16\ \mathrm{g\cdot mol^{-1}}\).</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>A-t-on réalisé une dissolution ou une dilution ?</li>
+          <li>Calcule la masse molaire du permanganate de potassium.</li>
+          <li>Calcule la quantité de matière de permanganate de potassium introduite dans la fiole jaugée.</li>
+          <li>Calcule la concentration molaire en permanganate de potassium ainsi obtenue.</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>Une <b>dissolution</b> : on part d’un solide (des cristaux), que l’on dissout dans l’eau.</li>
+              <li>\(\QM(\mathrm{KMnO_4}) = \QM(\mathrm{K}) + \QM(\mathrm{Mn}) + 4 \times \QM(\mathrm{O})\), soit \(\QM = 39 + 55 + 4 \times 16 = 158\ \mathrm{g\cdot mol^{-1}}\).</li>
+              <li>\(\Qn = \dfrac{\Qm}{\QM}\), soit \(\Qn = \dfrac{0{,}5}{158} = 3{,}16 \times 10^{-3}\ \mathrm{mol}\).</li>
+              <li>\(\QV = 100\ \mathrm{mL} = 0{,}100\ \mathrm{L}\) : \(\QC = \dfrac{\Qn}{\QV}\), soit \(\QC = \dfrac{3{,}16 \times 10^{-3}}{0{,}100} = 3{,}16 \times 10^{-2}\ \mathrm{mol\cdot L^{-1}}\).</li>
+            </ol>
+            <p class="note">Autre chemin : \(\QCm = \dfrac{0{,}5}{0{,}100} = 5\ \mathrm{g\cdot L^{-1}}\), puis \(\QC = \dfrac{\QCm}{\QM} = \dfrac{5}{158} = 3{,}16 \times 10^{-2}\ \mathrm{mol\cdot L^{-1}}\).</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example" id="ex-2">
+        <p class="box-title">Exercice 2 : la masse à peser</p>
+        <p>On veut préparer un volume \(\QV = 50\ \mathrm{mL}\) d’une solution de permanganate de potassium \(\mathrm{KMnO_4}\) de concentration molaire \(\QC = 0{,}05\ \mathrm{mol\cdot L^{-1}}\), à partir de permanganate de potassium solide.</p>
+        <p class="note">Données : \(\QM(\mathrm{K}) = 39\ \mathrm{g\cdot mol^{-1}}\) ; \(\QM(\mathrm{O}) = 16\ \mathrm{g\cdot mol^{-1}}\) ; \(\QM(\mathrm{Mn}) = 55\ \mathrm{g\cdot mol^{-1}}\).</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Calcule la masse de permanganate de potassium à peser.</li>
+          <li>Rédige le protocole expérimental à suivre pour préparer cette solution.</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>\(\QM(\mathrm{KMnO_4}) = 158\ \mathrm{g\cdot mol^{-1}}\) (exercice 1). Avec \(\QV = 0{,}050\ \mathrm{L}\) : \(\Qn = \QC \times \QV = 0{,}05 \times 0{,}050 = 2{,}5 \times 10^{-3}\ \mathrm{mol}\), puis \(\Qm = \Qn \times \QM = 2{,}5 \times 10^{-3} \times 158 = 0{,}395\ \mathrm{g}\).</li>
+              <li>Protocole :
+                <ul>
+                  <li>peser 0,395 g de permanganate de potassium dans une coupelle, avec une balance ;</li>
+                  <li>l’introduire dans une fiole jaugée de 50,0 mL avec un entonnoir, en rinçant la coupelle et l’entonnoir à l’eau distillée au-dessus de la fiole ;</li>
+                  <li>ajouter de l’eau distillée aux 2/3, boucher et agiter jusqu’à dissolution complète ;</li>
+                  <li>compléter avec de l’eau distillée jusqu’au trait de jauge, boucher et agiter.</li>
+                </ul>
+              </li>
+            </ol>
+            <p class="note">Le permanganate de potassium tache et irrite la peau : blouse, gants et lunettes.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example" id="ex-3">
+        <p class="box-title">Exercice 3 : le volume de diiode à prélever</p>
+        <p>On dispose d’une solution \(S\) de diiode de concentration molaire \(\q{C}{c} = 2{,}0 \times 10^{-1}\ \mathrm{mol\cdot L^{-1}}\). On veut préparer, à partir de cette solution, un volume \(\q{V}{V_1} = 100\ \mathrm{mL}\) d’une solution \(S_1\) de diiode de concentration molaire \(\q{C}{C_1} = 2{,}0 \times 10^{-3}\ \mathrm{mol\cdot L^{-1}}\).</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Calcule le volume de solution \(S\) à prélever.</li>
+          <li>Décris précisément le protocole de la dilution réalisée.</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>La quantité de matière de diiode se conserve : \(\q{C}{c} \times \QV = \q{C}{C_1} \times \q{V}{V_1}\), donc \(\QV = \dfrac{\q{C}{C_1} \times \q{V}{V_1}}{\q{C}{c}}\), soit \(\QV = \dfrac{2{,}0 \times 10^{-3} \times 100}{2{,}0 \times 10^{-1}} = 1{,}0\ \mathrm{mL}\).</li>
+              <li>Protocole :
+                <ul>
+                  <li>verser un peu de solution \(S\) dans un bécher ;</li>
+                  <li>prélever 1,0 mL de \(S\) avec une pipette jaugée de 1,0 mL munie d’une propipette ;</li>
+                  <li>le verser dans une fiole jaugée de 100,0 mL ;</li>
+                  <li>ajouter de l’eau distillée aux 2/3, boucher et agiter ;</li>
+                  <li>compléter jusqu’au trait de jauge, boucher et agiter.</li>
+                </ul>
+              </li>
+            </ol>
+            <p class="note">La solution est diluée 100 fois : \(F = \dfrac{\q{C}{c}}{\q{C}{C_1}} = \dfrac{0{,}20}{0{,}0020} = 100\), et \(\dfrac{\q{V}{V_1}}{\QV} = \dfrac{100}{1{,}0} = 100\).</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example" id="ex-4">
+        <p class="box-title">Exercice 4 : dilution et concentration massique</p>
+        <p>On prélève 20 mL d’une solution de diiode \(\mathrm{I_2}\) de concentration molaire \(\QC = 0{,}01\ \mathrm{mol\cdot L^{-1}}\). On introduit ce prélèvement dans une fiole jaugée de 100 mL et on complète avec de l’eau distillée jusqu’au trait de jauge.</p>
+        <p class="note">Masse molaire de l’iode : \(\QM(\mathrm{I}) = 127\ \mathrm{g\cdot mol^{-1}}\).</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>A-t-on réalisé une dissolution ou une dilution ?</li>
+          <li>Calcule la concentration molaire de la solution fille ainsi réalisée.</li>
+          <li>Déduis-en la concentration massique.</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>Une <b>dilution</b> : on part d’une solution (la solution mère), à laquelle on ajoute de l’eau.</li>
+              <li>\(\QCfille = \dfrac{\QCmere \times \QVp}{\QVf}\), soit \(\QCfille = \dfrac{0{,}01 \times 20}{100} = 2 \times 10^{-3}\ \mathrm{mol\cdot L^{-1}}\).</li>
+              <li>\(\QM(\mathrm{I_2}) = 2 \times 127 = 254\ \mathrm{g\cdot mol^{-1}}\), donc \(\QCm = \QC \times \QM = 2 \times 10^{-3} \times 254 = 0{,}508\ \mathrm{g\cdot L^{-1}}\).</li>
+            </ol>
+            <p class="note">La donnée est la masse molaire de l’<b>atome</b> d’iode : la molécule de diiode \(\mathrm{I_2}\) en contient deux.</p>
+          </div>
+        </details>
+      </article>
+    </div>
+
+    <h3 class="part-title"><span class="roman">B.</span> Les exercices du livre</h3>
+    <div class="bento">
+      <article class="box example" id="ex-14">
+        <p class="box-title">Livre, exercice 14 : concentration massique</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>On dissout \(\Qm = 2{,}50\ \mathrm{g}\) de caféine \(\mathrm{C_8H_{10}N_4O_2}\) dans \(\QV = 250{,}00\ \mathrm{mL}\) d’eau. Quelle est la concentration massique \(\QCm\) de la solution ?</li>
+          <li>La concentration massique d’une solution de glucose \(\mathrm{C_6H_{12}O_6}\) est \(\QCm = 15\ \mathrm{g\cdot L^{-1}}\). Quelle est la masse de glucose dans un volume \(\QV = 500{,}00\ \mathrm{mL}\) ?</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>\(\QV = 0{,}25000\ \mathrm{L}\) : \(\QCm = \dfrac{\Qm}{\QV} = \dfrac{2{,}50}{0{,}25000} = 10{,}0\ \mathrm{g\cdot L^{-1}}\).</li>
+              <li>\(\Qm = \QCm \times \QV = 15 \times 0{,}50000 = 7{,}5\ \mathrm{g}\).</li>
+            </ol>
+            <p class="note">L’énoncé donne le volume d’<b>eau</b> ; on prend 250,00 mL comme volume de la <b>solution</b>, ce que demande la formule : 2,50 g de caféine changent à peine le volume.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example" id="ex-15">
+        <p class="box-title">Livre, exercice 15 : concentration molaire</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Calcule la concentration molaire \(\QC\) lorsqu’on dissout \(\Qn = 0{,}45\ \mathrm{mol}\) d’acide éthanoïque \(\mathrm{C_2H_4O_2}\) dans \(\QV = 50{,}00\ \mathrm{mL}\) d’eau.</li>
+          <li>Quelle est la quantité de matière \(\Qn\) de peroxyde d’hydrogène \(\mathrm{H_2O_2}\) dans un volume \(\QV = 200{,}0\ \mathrm{mL}\) de solution à une concentration \(\QC = 0{,}30\ \mathrm{mol\cdot L^{-1}}\) ?</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>\(\QV = 0{,}05000\ \mathrm{L}\) : \(\QC = \dfrac{\Qn}{\QV} = \dfrac{0{,}45}{0{,}05000} = 9{,}0\ \mathrm{mol\cdot L^{-1}}\).</li>
+              <li>\(\Qn = \QC \times \QV = 0{,}30 \times 0{,}2000 = 0{,}060\ \mathrm{mol}\).</li>
+            </ol>
+            <p class="note">Ici, la nuance « volume d’eau ou volume de solution » compte : 0,45 mol d’acide éthanoïque, c’est 27 g, soit environ 26 mL de liquide. Dissous dans 50 mL d’eau, ils donneraient environ 75 mL de solution. Il faut lire : « dans de l’eau, pour obtenir 50,00 mL de solution ».</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example wide" id="ex-19">
+        <p class="box-title">Livre, exercice 19 : dilution de l’eau oxygénée</p>
+        <p class="measure">Au laboratoire, une technicienne doit préparer 500,0 mL d’une solution de peroxyde d’hydrogène \(\mathrm{H_2O_2}\) de concentration molaire \(\q{C}{C'} = 5{,}0 \times 10^{-3}\ \mathrm{mol\cdot L^{-1}}\). Elle dispose d’une solution de concentration molaire \(\QC = 0{,}50\ \mathrm{mol\cdot L^{-1}}\).</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Quel volume de solution de concentration \(\QC\) doit-elle prélever ?</li>
+          <li>Quelle verrerie va-t-elle utiliser ?</li>
+          <li>Décris succinctement le protocole opératoire.</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>La quantité de matière se conserve : \(\QC \times \QV = \q{C}{C'} \times \q{V}{V'}\), donc \(\QV = \dfrac{\q{C}{C'} \times \q{V}{V'}}{\QC}\), soit \(\QV = \dfrac{5{,}0 \times 10^{-3} \times 500{,}0}{0{,}50} = 5{,}0\ \mathrm{mL}\).</li>
+              <li>Un bécher (pour y verser un peu de solution mère), une pipette jaugée de 5,0 mL et sa propipette, une fiole jaugée de 500,0 mL et son bouchon, une pissette d’eau distillée.</li>
+              <li>Prélever 5,0 mL de solution mère avec la pipette jaugée ; les verser dans la fiole jaugée ; ajouter de l’eau distillée aux 2/3, boucher et agiter ; compléter jusqu’au trait de jauge, boucher et agiter.</li>
+            </ol>
+            <p class="note">La solution est diluée \(F = \dfrac{0{,}50}{5{,}0 \times 10^{-3}} = 100\) fois : 5,0 mL complétés à 500,0 mL.</p>
+          </div>
+        </details>
+      </article>
+    </div>
+
+    <h3 class="part-title"><span class="roman">C.</span> Nouveaux exercices, dans le même esprit</h3>
+    <div class="bento">
+      <article class="box example" id="ex-n1">
+        <p class="box-title">Nouvel exercice : le sérum physiologique</p>
+        <p>Le sérum physiologique est une solution aqueuse de chlorure de sodium \(\mathrm{NaCl}\) de concentration massique \(\QCm = 9{,}0\ \mathrm{g\cdot L^{-1}}\). On veut en préparer \(\QV = 250{,}0\ \mathrm{mL}\) au laboratoire.</p>
+        <p class="note">Données : \(\QM(\mathrm{Na}) = 23\ \mathrm{g\cdot mol^{-1}}\) ; \(\QM(\mathrm{Cl}) = 35{,}5\ \mathrm{g\cdot mol^{-1}}\).</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Quel est le soluté ? Quel est le solvant ?</li>
+          <li>Calcule la masse de chlorure de sodium à peser.</li>
+          <li>Calcule la masse molaire du chlorure de sodium, puis la concentration molaire \(\QC\) du sérum.</li>
+          <li>Quel matériel faut-il pour préparer cette solution ?</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>Le soluté est le chlorure de sodium ; le solvant est l’eau : c’est une solution aqueuse.</li>
+              <li>\(\Qm = \QCm \times \QV = 9{,}0 \times 0{,}2500 = 2{,}25\ \mathrm{g}\).</li>
+              <li>\(\QM(\mathrm{NaCl}) = 23 + 35{,}5 = 58{,}5\ \mathrm{g\cdot mol^{-1}}\), donc \(\QC = \dfrac{\QCm}{\QM} = \dfrac{9{,}0}{58{,}5} = 0{,}154\ \mathrm{mol\cdot L^{-1}}\).</li>
+              <li>Une balance et une coupelle, un entonnoir, une fiole jaugée de 250,0 mL et son bouchon, une pissette d’eau distillée.</li>
+            </ol>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example" id="ex-n2">
+        <p class="box-title">Nouvel exercice : une échelle de teinte</p>
+        <p>Pour comparer la couleur d’une solution inconnue, on prépare trois solutions filles de sulfate de cuivre, de 50,0 mL chacune, à partir d’une solution mère bleue de concentration \(\QCmere = 0{,}100\ \mathrm{mol\cdot L^{-1}}\). Les concentrations voulues sont \(F_1\) : 0,050 mol·L⁻¹ ; \(F_2\) : 0,020 mol·L⁻¹ ; \(F_3\) : 0,010 mol·L⁻¹.</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>S’agit-il de dissolutions ou de dilutions ?</li>
+          <li>Calcule le volume de solution mère à prélever pour chaque solution fille.</li>
+          <li>Quelle verrerie faut-il pour chacune ?</li>
+          <li>Quelle solution fille est la plus foncée ? La plus claire ?</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>Des <b>dilutions</b> : on part d’une solution mère.</li>
+              <li>\(\QVp = \dfrac{\QCfille \times \QVf}{\QCmere}\) : \(F_1\) : \(\dfrac{0{,}050 \times 50{,}0}{0{,}100} = 25{,}0\ \mathrm{mL}\) ; \(F_2\) : \(10{,}0\ \mathrm{mL}\) ; \(F_3\) : \(5{,}0\ \mathrm{mL}\).</li>
+              <li>Des pipettes jaugées de 25,0 mL, 10,0 mL et 5,0 mL, et trois fioles jaugées de 50,0 mL.</li>
+              <li>\(F_1\), la plus concentrée, est la plus foncée ; \(F_3\), diluée 10 fois, est la plus claire.</li>
+            </ol>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example wide" id="ex-n3">
+        <p class="box-title">Nouvel exercice (type DS) : du solide à la solution diluée</p>
+        <p class="measure">On dissout 0,900 g de glucose \(\mathrm{C_6H_{12}O_6}\) dans une fiole jaugée de 100,0 mL : c’est la solution \(S_0\). On prélève ensuite 10,0 mL de \(S_0\), que l’on verse dans une fiole jaugée de 50,0 mL, puis on complète avec de l’eau distillée : c’est la solution \(S_1\).</p>
+        <p class="note">Données : \(\QM(\mathrm{C}) = 12\ \mathrm{g\cdot mol^{-1}}\) ; \(\QM(\mathrm{H}) = 1\ \mathrm{g\cdot mol^{-1}}\) ; \(\QM(\mathrm{O}) = 16\ \mathrm{g\cdot mol^{-1}}\).</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Calcule la masse molaire du glucose.</li>
+          <li>Calcule la quantité de matière de glucose dissous, puis la concentration molaire \(\q{C}{C_0}\) de \(S_0\).</li>
+          <li>Calcule la concentration molaire \(\q{C}{C_1}\) de \(S_1\).</li>
+          <li>Déduis-en la concentration massique de \(S_1\). Vérifie-la avec la masse de glucose présente dans les 50,0 mL de \(S_1\).</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>\(\QM = 6 \times 12 + 12 \times 1 + 6 \times 16 = 180\ \mathrm{g\cdot mol^{-1}}\).</li>
+              <li>\(\Qn = \dfrac{\Qm}{\QM} = \dfrac{0{,}900}{180} = 5{,}00 \times 10^{-3}\ \mathrm{mol}\), puis \(\q{C}{C_0} = \dfrac{\Qn}{\QV} = \dfrac{5{,}00 \times 10^{-3}}{0{,}1000} = 5{,}00 \times 10^{-2}\ \mathrm{mol\cdot L^{-1}}\).</li>
+              <li>Dilution : \(\q{C}{C_1} = \dfrac{\q{C}{C_0} \times 10{,}0}{50{,}0} = 1{,}00 \times 10^{-2}\ \mathrm{mol\cdot L^{-1}}\) (diluée 5 fois).</li>
+              <li>\(\QCm = \q{C}{C_1} \times \QM = 1{,}00 \times 10^{-2} \times 180 = 1{,}80\ \mathrm{g\cdot L^{-1}}\). Vérification : les 10,0 mL prélevés contiennent \(5{,}00 \times 10^{-2} \times 0{,}0100 = 5{,}00 \times 10^{-4}\ \mathrm{mol}\), soit \(5{,}00 \times 10^{-4} \times 180 = 0{,}0900\ \mathrm{g}\) de glucose, répartis dans 0,0500 L : \(\dfrac{0{,}0900}{0{,}0500} = 1{,}80\ \mathrm{g\cdot L^{-1}}\).</li>
+            </ol>
+          </div>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================================================== 3. MANIPULER -->
+  <section class="step" id="manipuler">
+    <header class="step-head">
+      <span class="step-badge" aria-hidden="true">3</span>
+      <div>
+        <h2>Manipuler</h2>
+        <p>Bouge les curseurs et prédis le résultat avant de regarder. Les couleurs sont celles du cours : masse en rose, quantité de matière en violet, masse molaire en ambre, concentration molaire en bleu, concentration massique en orange.</p>
+      </div>
+    </header>
+    <div class="bento">
+      <div class="widget" id="w-dissolution">
+        <p class="widget-title">Dissolution : la masse à peser est proportionnelle au volume de la fiole</p>
+        <p class="hint">Choisis le soluté, la concentration voulue et la fiole jaugée. La masse à peser vaut \(\Qm = \QC \times \QV \times \QM\) : pour une concentration donnée, c’est une droite qui passe par l’origine, et sa pente est la concentration massique \(\QCm = \QC \times \QM\).</p>
+        <div class="lab">
+          <div class="lab-stage">
+            <canvas class="plot tall" aria-label="Masse de soluté à peser, en grammes, en fonction du volume de la fiole jaugée, en millilitres : une droite qui passe par l’origine"></canvas>
+            <ul class="legend">
+              <li><i style="background: var(--q-m)"></i><span>masse à peser \(\Qm = \QC \times \QV \times \QM\)</span></li>
+              <li><i style="background: var(--muted)"></i><span>fioles jaugées du laboratoire</span></li>
+            </ul>
+          </div>
+          <div class="lab-side">
+            <div class="lab-formula">\(\Qm = \QC \times \QV \times \QM\)</div>
+            <div class="seg sp-seg" role="group" aria-label="Soluté">
+              <button type="button" data-sp="KMnO4" aria-pressed="false" aria-label="Permanganate de potassium">KMnO₄</button>
+              <button type="button" data-sp="I2" aria-pressed="true" aria-label="Diiode">I₂</button>
+              <button type="button" data-sp="NaCl" aria-pressed="false" aria-label="Chlorure de sodium">NaCl</button>
+              <button type="button" data-sp="glucose" aria-pressed="false" aria-label="Glucose">C₆H₁₂O₆</button>
+            </div>
+            <input type="hidden" data-k="sp" value="I2">
+            <div class="sliders">
+              <div class="slider" style="--tone: var(--q-C)">
+                <div class="slider-top"><label class="name" for="sl-c">Concentration \(\QC\)</label><span><output class="v-c" for="sl-c"></output> mol/L</span></div>
+                <input id="sl-c" type="range" data-k="ci" min="0" max="9" step="1" value="4">
+              </div>
+              <div class="slider" style="--tone: var(--q-V)">
+                <div class="slider-top"><label class="name" for="sl-v">Fiole jaugée \(\QV\)</label><span><output class="v-v" for="sl-v"></output> mL</span></div>
+                <input id="sl-v" type="range" data-k="vi" min="0" max="5" step="1" value="1">
+              </div>
+            </div>
+            <div>
+              <p class="presets-label">Préréglages</p>
+              <div class="presets"></div>
+            </div>
+            <div class="kpis"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="widget" id="w-dilution">
+        <p class="widget-title">Dilution : la quantité de matière se conserve, la concentration diminue</p>
+        <p class="hint">On prélève \(\QVp\) de solution mère à la pipette jaugée et on complète à \(\QVf\) dans une fiole jaugée. La quantité de soluté \(\Qn = \QCmere \times \QVp\) ne change pas : plus la fiole est grande, plus la solution fille est diluée. Sur le graphique, \(\QCfille = \dfrac{\Qn}{\QVf}\) décroît quand le volume de la fiole augmente.</p>
+        <div class="lab">
+          <div class="lab-stage">
+            <figure class="fig-wrap dil-live" aria-live="polite"></figure>
+            <canvas class="plot tall" aria-label="Concentration de la solution fille, en moles par litre, en fonction du volume de la fiole jaugée, en millilitres, pour la quantité de soluté prélevée"></canvas>
+            <ul class="legend">
+              <li><i style="background: var(--q-C)"></i><span>concentration de la solution fille \(\QCfille = \dfrac{\Qn}{\QVf}\)</span></li>
+              <li><i class="dash" style="color: var(--q-C)"></i><span>concentration de la solution mère \(\QCmere\)</span></li>
+              <li><i style="background: var(--muted)"></i><span>fioles jaugées du laboratoire</span></li>
+            </ul>
+          </div>
+          <div class="lab-side">
+            <div class="lab-formula">\(\QCmere \times \QVp = \QCfille \times \QVf\)</div>
+            <div class="sliders">
+              <div class="slider" style="--tone: var(--q-C)">
+                <div class="slider-top"><label class="name" for="sl-c0">Solution mère \(\QCmere\)</label><span><output class="v-c0" for="sl-c0"></output> mol/L</span></div>
+                <input id="sl-c0" type="range" data-k="c0i" min="0" max="6" step="1" value="0">
+              </div>
+              <div class="slider" style="--tone: var(--q-V)">
+                <div class="slider-top"><label class="name" for="sl-vp">Pipette jaugée \(\QVp\)</label><span><output class="v-vp" for="sl-vp"></output> mL</span></div>
+                <input id="sl-vp" type="range" data-k="vpi" min="0" max="6" step="1" value="4">
+              </div>
+              <div class="slider" style="--tone: var(--q-V)">
+                <div class="slider-top"><label class="name" for="sl-vf">Fiole jaugée \(\QVf\)</label><span><output class="v-vf" for="sl-vf"></output> mL</span></div>
+                <input id="sl-vf" type="range" data-k="vfi" min="0" max="5" step="1" value="1">
+              </div>
+            </div>
+            <div>
+              <p class="presets-label">Préréglages</p>
+              <div class="presets"></div>
+            </div>
+            <div class="kpis"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 4. ENTRAÎNEMENT -->
+  <section class="step" id="entrainement">
+    <header class="step-head">
+      <span class="step-badge" aria-hidden="true">4</span>
+      <div>
+        <h2>Entraînement</h2>
+        <p>Des questions qui se renouvellent à l’infini. Réussis <b>5 réponses de suite du premier coup</b> pour débloquer l’évaluation. Le brouillon et la calculatrice restent à portée de main pendant que tu réponds.</p>
+      </div>
+    </header>
+    <div class="bento work">
+      <div class="widget" id="w-drill"></div>
+      <div class="workspace-host" id="ws-train"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 5. ÉVALUATION -->
+  <section class="step" id="evaluation">
+    <header class="step-head">
+      <span class="step-badge" aria-hidden="true">5</span>
+      <div>
+        <h2>Évaluation</h2>
+        <p>Une copie sur 20 points, corrigée à la fin, sans limite de temps. La calculatrice passe en mode examen : seulement les calculs d’une calculatrice standard.</p>
+      </div>
+    </header>
+    <div class="bento work">
+      <div class="widget exam-card" id="exam"></div>
+      <div class="workspace-host" id="ws-exam"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 6. VALIDATION -->
+  <section class="step" id="validation">
+    <header class="step-head">
+      <span class="step-badge" aria-hidden="true">6</span>
+      <div>
+        <h2>Validation</h2>
+        <p>Au moins 15/20 : le chapitre est validé et le suivant s’ouvre. En dessous : retour à l’entraînement pour une nouvelle série de 5.</p>
+      </div>
+    </header>
+    <div class="widget valid-card" id="validation-card"></div>
+  </section>
+</main>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var C = window.CourseCore, CB = window.ChapterBank, Bank = CB.make(), F = CB.FIG, SP = CB.SPECIES;
+  /** Nombre à la française, 3 chiffres significatifs. */
+  function num(x, sig) { return Math.abs(x) < 1e-12 ? '0' : C.fmtNum(x, sig || 3).replace('-', '−'); }
+
+  /* ---------- dessins du cours (faits par solutions-aqueuses.js) ---------- */
+  var FIGS = {
+    dissolution: function () { return F.dissolution(); },
+    dilution: function () { return F.dilution(); },
+    verrerie: function () { return F.verrerie(); },
+    menisque: function () { return F.menisque(); }
+  };
+  document.querySelectorAll('figure[data-fig]').forEach(function (f) { f.innerHTML = FIGS[f.dataset.fig](); });
+
+  /** Boutons-bascules d'un widget reliés à un champ caché (data-k). */
+  function bindSeg(widget, sel, attr, input, onChange) {
+    var btns = widget.querySelectorAll(sel);
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var val = b.getAttribute(attr);
+        if (input.value === val) return;
+        input.value = val;
+        if (onChange) onChange(val);
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    });
+    return function (val) { btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute(attr) === val)); }); };
+  }
+  var FIOLES = CB.FIOLES, PIPETTES = CB.PIPETTES;
+  /**
+   * Abscisse minimale qui laisse environ 52 px à gauche de l'origine, quelle que soit la largeur du graphique :
+   * les graduations de l'axe vertical restent à gauche de l'axe, loin des courbes (téléphone compris).
+   */
+  function leftPad(canvas, xmax) { var w = canvas.clientWidth || 600, f = Math.min(0.3, 52 / w); return -f * xmax / (1 - f); }
+
+  /* ---------- Manipuler 1 : dissolution, m = C × V × M ---------- */
+  var CS = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.154, 0.2, 0.5];
+  var wD = document.getElementById('w-dissolution'), spIn = wD.querySelector('[data-k="sp"]');
+  var cvD = wD.querySelector('canvas');
+  var GD = Course.plot(cvD, { xmin: -100, xmax: 1160, ymin: -1, ymax: 10, xlabel: 'V (mL)', ylabel: 'm (g)', positive: true });
+  var kpiD = Course.kpis(wD.querySelector('.kpis'), [
+    { id: 'M', label: '<span>Masse molaire \\(\\QM\\)</span>', tone: '--q-M' },
+    { id: 'n', label: '<span>Quantité de matière \\(\\Qn = \\QC \\times \\QV\\)</span>', tone: '--q-n' },
+    { id: 'm', label: '<span>Masse à peser \\(\\Qm = \\Qn \\times \\QM\\)</span>', tone: '--q-m' },
+    { id: 'cm', label: '<span>Pente : \\(\\QCm = \\QC \\times \\QM\\)</span>', tone: '--q-Cm' }
+  ]);
+  var presetD = Course.presets(wD.querySelector('.presets'), [
+    { label: 'Cours · 100 mL de I₂ à 0,02 mol/L', values: { sp: 'I2', ci: 4, vi: 1 } },
+    { label: 'Exercice 2 · 50 mL de KMnO₄ à 0,05 mol/L', values: { sp: 'KMnO4', ci: 5, vi: 0 } },
+    { label: 'Sérum physiologique · 1 L de NaCl à 0,154 mol/L', values: { sp: 'NaCl', ci: 7, vi: 5 } }
+  ]);
+  var markSp = bindSeg(wD, '.sp-seg button', 'data-sp', spIn, function () { presetD.forEach(function (p) { p.setAttribute('aria-pressed', 'false'); }); });
+  Course.onInput(wD, function (v) {
+    var s = SP[v.sp], c = CS[v.ci], V = FIOLES[v.vi], M = s.M, n = c * V / 1000, mass = n * M, slope = c * M / 1000;
+    markSp(v.sp);
+    wD.querySelector('.v-c').textContent = num(c);
+    wD.querySelector('.v-v').textContent = num(V, 4);
+    var top = Math.max(slope * 1000 * 1.32, 0.02);
+    GD.draw = function (g) {
+      g.fn(function (x) { return slope * x; }, '--q-m', { width: 2.4, from: 0, to: 1060 });
+      FIOLES.forEach(function (f) { if (f !== V) g.point(f, slope * f, '--muted', null, { r: 4 }); });
+      g.seg(V, 0, V, mass, '--muted', { dash: [4, 4], width: 1.3 });
+      g.seg(0, mass, V, mass, '--muted', { dash: [4, 4], width: 1.3 });
+      g.point(V, mass, '--q-m', null, { r: 6.5 });
+      var right = V <= 500;
+      g.text(V, mass, 'm = ' + num(mass) + ' g', '--text', { align: right ? 'left' : 'right', dx: right ? 10 : -10, dy: right ? 8 : -10, baseline: right ? 'top' : 'bottom', size: 12.5, bold: true, halo: true });
+    };
+    GD.redraw({ xmin: leftPad(cvD, 1160), xmax: 1160, ymin: -top * 0.07, ymax: top });
+    kpiD({
+      M: { value: num(M, 4), unit: 'g/mol', sub: CB.atoms(s.f).map(function (a) { return (a[1] > 1 ? a[1] + ' × ' : '') + num(CB.MA[a[0]], 4); }).join(' + ') },
+      n: { value: num(n), unit: 'mol', sub: num(c) + ' mol/L × ' + num(V / 1000, 4) + ' L' },
+      m: { value: num(mass), unit: 'g', sub: num(n) + ' mol × ' + num(M, 4) + ' g/mol' },
+      cm: { value: num(c * M), unit: 'g/L', sub: 'la masse à peser par litre de solution' }
+    });
+  });
+
+  /* ---------- Manipuler 2 : dilution, C_mère × V_prélevé = C_fille × V_fille ---------- */
+  var C0S = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1];
+  var wL = document.getElementById('w-dilution'), figL = wL.querySelector('.dil-live');
+  // la courbe s'arrête à 1 000 mL : le nom de l'axe, en bas à droite, ne la chevauche pas
+  var cvL = wL.querySelector('canvas');
+  var GL = Course.plot(cvL, { xmin: -100, xmax: 1200, ymin: -0.1, ymax: 1, xlabel: 'V (mL)', ylabel: 'C (mol/L)', positive: true });
+  var kpiL = Course.kpis(wL.querySelector('.kpis'), [
+    { id: 'n', label: '<span>Soluté prélevé \\(\\Qn = \\QCmere \\times \\QVp\\)</span>', tone: '--q-n' },
+    { id: 'c', label: '<span>Solution fille \\(\\QCfille = \\dfrac{\\Qn}{\\QVf}\\)</span>', tone: '--q-C' },
+    { id: 'f', label: 'Facteur de dilution F', tone: '--text' }
+  ]);
+  Course.presets(wL.querySelector('.presets'), [
+    { label: 'Cours · 5 mL de 0,01 mol/L complétés à 50 mL', values: { c0i: 0, vpi: 2, vfi: 0 } },
+    { label: 'Exercice 4 · 20 mL de 0,01 mol/L complétés à 100 mL', values: { c0i: 0, vpi: 4, vfi: 1 } },
+    { label: 'Livre 19 · 5 mL de 0,5 mol/L complétés à 500 mL', values: { c0i: 5, vpi: 2, vfi: 4 } }
+  ]);
+  Course.onInput(wL, function (v) {
+    var c0 = C0S[v.c0i], vp = PIPETTES[v.vpi], vf = FIOLES[v.vfi], n = c0 * vp / 1000, ok = vf > vp, cf = ok ? n / (vf / 1000) : c0;
+    wL.querySelector('.v-c0').textContent = num(c0);
+    wL.querySelector('.v-vp').textContent = num(vp);
+    wL.querySelector('.v-vf').textContent = num(vf, 4);
+    figL.innerHTML = F.dilutionLive({ c0: c0, vp: vp, vf: vf, cf: cf });
+    var top = c0 * 1.3;
+    GL.draw = function (g) {
+      g.seg(0, c0, 1010, c0, '--q-C', { dash: [7, 5], width: 2 });
+      g.text(1010, c0, 'C mère = ' + num(c0) + ' mol/L', '--text', { align: 'right', baseline: 'bottom', dy: -5, size: 12.5, bold: true, halo: true });
+      g.fn(function (x) { return x >= vp ? n / (x / 1000) : NaN; }, '--q-C', { width: 2.4, from: vp, to: 1010 });
+      FIOLES.forEach(function (f) { if (f > vp && f !== vf) g.point(f, n / (f / 1000), '--muted', null, { r: 4 }); });
+      if (ok) {
+        g.seg(vf, 0, vf, cf, '--muted', { dash: [4, 4], width: 1.3 });
+        g.point(vf, cf, '--q-C', null, { r: 6.5 });
+        var right = vf <= 500;
+        g.text(vf, cf, 'C fille = ' + num(cf) + ' mol/L', '--text', { align: right ? 'left' : 'right', dx: right ? 10 : -10, dy: -10, baseline: 'bottom', size: 12.5, bold: true, halo: true });
+      }
+    };
+    GL.redraw({ xmin: leftPad(cvL, 1200), xmax: 1200, ymin: -top * 0.07, ymax: top });
+    kpiL({
+      n: { value: num(n), unit: 'mol', badge: { cls: 'info', text: 'la même quantité dans la fiole : l’eau n’apporte pas de soluté' } },
+      c: ok ? { value: num(cf), unit: 'mol/L', sub: num(n) + ' mol ÷ ' + num(vf / 1000, 4) + ' L' } : { value: '—', badge: { cls: 'mid', icon: 'alert', text: 'la fiole doit être plus grande que le volume prélevé' } },
+      f: ok ? { value: num(vf / vp, 4), sub: num(vf, 4) + ' mL ÷ ' + num(vp) + ' mL : diluée ' + num(vf / vp, 4) + ' fois' } : { value: '—', sub: 'pas de dilution' }
+    });
+  });
+
+  // largeur changée (rotation du téléphone, fenêtre) : on recalcule la marge de gauche des deux graphiques
+  var rz;
+  window.addEventListener('resize', function () {
+    clearTimeout(rz);
+    rz = setTimeout(function () { [wD, wL].forEach(function (w) { w.dispatchEvent(new Event('input')); }); }, 150);
+  });
+
+  /* ---------- Entraînement, évaluation, validation ---------- */
+  var train = document.getElementById('ws-train');
+  Course.trainer('#w-drill', Bank.training, { workspace: train });
+  Course.exam('#exam', { build: Bank.exam, count: CB.EXAM_QUESTIONS, workspace: document.getElementById('ws-exam'), trainWorkspace: train });
+  Course.validation('#validation-card');
+});
+</script>
+</body>
+</html>
