@@ -8,10 +8,12 @@ argument-hint: <subject-level> <chapter-number> "<title>" <source-files-paths>
 
 Request: `$ARGUMENTS`
 
-Format: `<subject-level> <chapter-number> "<title>" <source-files-paths>`
-Example: `physique-1re 10 "Notion d'onde" ./sources/ch10-cours.txt ./sources/ch10-exos.txt`
+Format: `<subject-level> <chapter-number> "<title>" <source-files-or-folder>`
+Examples: `physique-1re 10 "Notion d'onde" ./sources/physique-1re/` (folder) or
+`physique-1re 10 "Notion d'onde" ./sources/ch10-cours.txt ./sources/ch10-exos.txt` (files).
 
-If an argument is missing or a source file does not exist, say which one and stop.
+If an argument is missing, a source path does not exist, or a folder holds no file of the chapter,
+say which one and stop.
 
 | subject-level | folder | kind |
 |---|---|---|
@@ -30,7 +32,7 @@ Read ONLY:
 2. the target chapter page and its bank, if they already exist (find the slug with
    `grep -n '"slug"\|"title"' assets/chapters.js`; reuse the existing slug when a page already covers
    the topic);
-3. the source files in the arguments;
+3. the source files in the arguments (for a folder: its `ch<n>-*` files, see below);
 4. for STEM: `templates/chapitre-sciences-modele.html`, `templates/chapitre-sciences-modele.js`,
    `tests/js/modele-sciences.test.js`, `tests/e2e/modele-sciences.spec.js`.
 
@@ -39,9 +41,27 @@ Shared wiring files (`assets/chapters.js`, `assets/app.js`, `assets/style.css`,
 `tests/test_site.py`, `tests/e2e/chapitre-6-etapes.spec.js`) are large: `grep -n`, then read only the
 lines you must edit.
 
-Sources: if a PDF is passed directly, use the `pdf` skill. Text is cheaper:
-`python3 scripts/pdf2txt.py <folder>`. A scanned PDF has no text layer: extract its embedded JPEG
-images with a short stdlib script (`python3 -I`) into the scratchpad and Read them. Course files stay
+### Source files (permanent rules)
+
+1. **Standard names.** First run `python3 scripts/pdf2txt.py <folder> --chapter <n>` on the folder that
+   holds the chapter's files. It renames them `ch<n>-cours.<ext>`, `ch<n>-exos.<ext>` (or
+   `ch<n>-exos-1`, `ch<n>-exos-2`… when there are several exercise sheets; other files become
+   `ch<n>-doc`), a `.txt` always keeping the same name as its `.pdf`; it never overwrites a file.
+   It then writes the missing `.txt` files and lists every `ch<n>-*` file.
+2. **Folder argument.** When a folder is given, load **all** `ch<n>-*` files it lists: the course and
+   every exercise sheet. Merge the notions they cover: one exercise that appears on two sheets is
+   solved once in *Exemples concrets*, and the question bank has one generator per notion, never two
+   for the same notion.
+3. **Hybrid `.txt` + `.pdf` reading.** Read the `.txt` first (cheap). Then look at the pages of the
+   matching `.pdf` whenever the document holds diagrams, graphs or tables, or when the `.txt` says
+   so (`[N image(s) dans le PDF…]`, `[aucun texte…]`, a numbered section missing, a table or formula
+   that is broken up): render the pages with `pdftoppm -r 70 -png <pdf> <scratchpad>/page` and Read
+   them, and zoom on a figure with `-r 150 -f <page> -l <page>` or by extracting its embedded JPEG
+   (`/DCTDecode` streams, a short stdlib script run with `python3 -I`). A scanned PDF (no `.txt`
+   written) is read from its page images only. Rebuild every diagram and graph faithfully, as static
+   SVG or as an interactive canvas, with the course's labels, axes and units.
+
+If only PDFs are passed and no `pdftoppm`/`pdftotext` exists, use the `pdf` skill. Course files stay
 out of git (`sources/` is ignored).
 
 ## 2. Dedicated page

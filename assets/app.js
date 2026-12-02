@@ -135,7 +135,9 @@
     // chapitre 8 : solutions aqueuses (concentration molaire bleue, massique orange ; volumes verts comme V)
     '\\QC': '\\htmlClass{q-C}{C}', '\\QCm': '\\htmlClass{q-Cm}{C_m}',
     '\\QCmere': '\\htmlClass{q-C}{C_{\\text{mère}}}', '\\QCfille': '\\htmlClass{q-C}{C_{\\text{fille}}}',
-    '\\QVp': '\\htmlClass{q-V}{V_{\\text{prélevé}}}', '\\QVf': '\\htmlClass{q-V}{V_{\\text{fille}}}'
+    '\\QVp': '\\htmlClass{q-V}{V_{\\text{prélevé}}}', '\\QVf': '\\htmlClass{q-V}{V_{\\text{fille}}}',
+    // chapitre 10 : notion d'onde (période \QTp et fréquence \Qf du chapitre 6, durée \Qt du chapitre 1)
+    '\\Qlambda': '\\htmlClass{q-lambda}{\\lambda}', '\\Qcel': '\\htmlClass{q-cel}{c}', '\\Qdist': '\\htmlClass{q-dist}{d}'
   };
   function katexOptions(extra) {
     return Object.assign({

@@ -37,7 +37,7 @@ Chaque chapitre est réécrit et amélioré à partir des PDF de cours et d'exer
 - [x] 7. Puissance électrique
 - [x] 8. Solution aqueuse
 - [x] 9. Oxydoréduction et piles
-- [ ] 10. Notion d'onde
+- [x] 10. Notion d'onde
 - [ ] 11. Ondes sonores
 - [ ] 12. Ondes électromagnétiques
 - [ ] 13. Cinématique
@@ -71,7 +71,8 @@ Chaque chapitre est réécrit et amélioré à partir des PDF de cours et d'exer
 - Chaque chapitre passe par une pull request, relue sur le site affiché, avant toute fusion.
 - Un nouveau chapitre se lance avec la commande locale `/new-chapter`
   (`.claude/skills/new-chapter/SKILL.md`) :
-  `/new-chapter physique-1re 10 "Notion d'onde" ./sources/ch10-cours.txt ./sources/ch10-exos.txt`.
+  `/new-chapter physique-1re 10 "Notion d'onde" ./sources/physique-1re/` (un dossier) ou avec la liste
+  des fichiers.
 
 ### Économie de tokens et périmètre
 
@@ -80,9 +81,13 @@ Chaque chapitre est réécrit et amélioré à partir des PDF de cours et d'exer
   les autres pages de chapitres**, sauf demande explicite.
 - Les fichiers partagés à raccorder (`assets/chapters.js`, `assets/app.js`, `assets/style.css`,
   `tests/`) ne se lisent pas en entier : on cherche (`grep`) et on ouvre seulement les lignes à modifier.
-- Fournir les sources en texte : `python3 scripts/pdf2txt.py sources/` convertit tous les PDF d'un
-  dossier (PyMuPDF ou `pdftotext`). Un PDF scanné est signalé : il faut alors le donner tel quel.
-  Le dossier `sources/` n'est pas versionné.
+- Sources : `python3 scripts/pdf2txt.py sources/physique-1re --chapter 10` renomme les fichiers du
+  chapitre selon la convention `ch10-cours.pdf`, `ch10-exos.pdf` (ou `ch10-exos-1`, `ch10-exos-2`…), le
+  `.txt` gardant le nom de son `.pdf`, puis les convertit en texte (PyMuPDF ou `pdftotext`). Avec un
+  dossier, tous les fichiers `ch<n>-*` sont chargés et leurs notions fusionnées, sans exercice en double.
+- Lecture hybride : le `.txt` d'abord ; les pages du `.pdf` dès qu'il contient des schémas, graphiques
+  ou tableaux (signalés dans le `.txt`), pour les redessiner fidèlement en SVG ou sur un graphique
+  interactif. Un PDF scanné n'a pas de `.txt` : on lit ses pages. `sources/` n'est pas versionné.
 - Tests navigateur **ciblés** sur le chapitre en cours :
   `npx playwright test -g "<matière>/<slug>(\.html| )"`, pas la suite complète (la CI la lance sur la
   pull request).
@@ -328,6 +333,13 @@ somme, simplification de H⁺ et H₂O). Les tests vérifient la conservation de
 équations de la banque et de toutes celles écrites dans la page. Les questions « équation à compléter » (`fillQ`)
 diagnostiquent la réponse de l'élève dans l'ordre de la méthode. Les piles (deux compartiments, pile à combustible) sont
 dessinées en SVG par `FIG.pile` et `FIG.pac`.
+
+Au chapitre 10, la perturbation (une courbe) est bleue (`--q-onde`), les durées ambre (période `\QTp`, retard `\Qt`), la
+fréquence rose (`\Qf`), les distances vertes (longueur d'onde `\Qlambda`, distance parcourue `\Qdist`) et la célérité violette
+(`\Qcel`, jamais une courbe). Le graphique du retard montre le signal de la source en bleu, celui du point M en rose et les
+durées en ambre : trio validé dans les deux thèmes. Les ressorts (ondes longitudinale et transversale) et les graphiques
+(amplitude en fonction de la distance ou du temps, signaux de deux capteurs) sont dessinés en SVG par `FIG` dans
+`physique-1re/ondes.js` ; les tests relisent la longueur d'onde, la période et le retard sur chaque dessin.
 
 Automatique, sans rien écrire dans les pages :
 

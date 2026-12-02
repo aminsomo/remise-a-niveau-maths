@@ -220,6 +220,15 @@ window.COURSE = /* BEGIN-JSON */ {
           ]
         },
         {
+          "slug": "ondes",
+          "title": "Notion d'onde",
+          "summary": "Onde : perturbation qui transporte de l’énergie sans matière, ondes mécaniques et électromagnétiques, transversales et longitudinales, période T, fréquence f, longueur d’onde λ, célérité c = λ / T = d / Δt, retard.",
+          "tags": [
+            "ondes",
+            "essentiel"
+          ]
+        },
+        {
           "slug": "mesures-incertitudes",
           "title": "Mesures et incertitudes",
           "summary": "Unités SI, chiffres significatifs, erreurs, incertitude-type, écart normalisé.",
@@ -259,15 +268,6 @@ window.COURSE = /* BEGIN-JSON */ {
           "summary": "Atome, isotopes, Lewis, concentrations, dilution, propriétés des matériaux.",
           "tags": [
             "matière",
-            "essentiel"
-          ]
-        },
-        {
-          "slug": "ondes",
-          "title": "Introduction à la notion d'onde",
-          "summary": "Ondes mécaniques et électromagnétiques, célérité, période, λ = v/f.",
-          "tags": [
-            "ondes",
             "essentiel"
           ]
         },
