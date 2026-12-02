@@ -202,6 +202,15 @@ window.COURSE = /* BEGIN-JSON */ {
           ]
         },
         {
+          "slug": "solutions-aqueuses",
+          "title": "Préparations de solutions aqueuses",
+          "summary": "Mole et masse molaire n = m / M, concentrations massique Cm = m / V et molaire C = n / V, Cm = C × M, dissolution d’un solide, dilution, verrerie et protocoles.",
+          "tags": [
+            "matière",
+            "essentiel"
+          ]
+        },
+        {
           "slug": "mesures-incertitudes",
           "title": "Mesures et incertitudes",
           "summary": "Unités SI, chiffres significatifs, erreurs, incertitude-type, écart normalisé.",

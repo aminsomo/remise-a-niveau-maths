@@ -308,8 +308,9 @@ test.describe('exercices de Première : réponses finies et arrondis acceptés',
               continue;
             }
             if (typeof a !== 'number' || !isFinite(a)) { bad.push(`${root.id}: réponse non finie pour « ${q} »`); continue; }
-            // ce qu'un élève taperait : 3 chiffres significatifs (physique) ou arrondi au centième (maths)
-            const typed = (sig || Math.abs(a) < 0.1) ? Number(a.toPrecision(3)) : Math.round(a * 100) / 100;
+            // ce qu'un élève taperait : un entier tel quel (5 273 K), sinon 3 chiffres significatifs (physique)
+            // ou un arrondi au centième (maths)
+            const typed = Number.isInteger(a) ? a : (sig || Math.abs(a) < 0.1) ? Number(a.toPrecision(3)) : Math.round(a * 100) / 100;
             input.value = String(typed).replace('.', ',');
             check.click();
             if (!fb.classList.contains('ok')) bad.push(`${root.id}: « ${input.value} » refusé pour « ${q} » (attendu ${a})`);

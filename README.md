@@ -29,8 +29,8 @@ Chaque chapitre est réécrit et amélioré à partir des PDF de cours et d'exer
 - [x] 4. Équation de réaction et molécules (PDF de cours et d'exercices fournis)
 - [x] 5. Électricité régime continu (PDF de cours et d'exercices fournis)
 - [x] 6. Électricité régime variable (PDF de cours, de cours 2 et d'exercices fournis)
-- [ ] 7. Puissance électrique (PDF de cours et d'exercices fournis)
-- [ ] 8. Solution aqueuse
+- [x] 7. Puissance électrique (PDF de cours et d'exercices fournis)
+- [ ] 8. Solution aqueuse (PDF de cours, de la fiche et des exercices du livre fournis)
 - [ ] 9. Oxydoréduction et piles
 - [ ] 10. Notion d'onde
 - [ ] 11. Ondes sonores
@@ -82,8 +82,15 @@ Elle s'applique à **tous** les chapitres, toutes matières et tous niveaux (mat
    formules associées (dans la grille bento à 2 colonnes quand c'est pertinent). Même
    vocabulaire technique, mêmes définitions et mêmes notations que les PDF de cours fournis.
    Formules, variables, exposants et unités rendus proprement avec KaTeX.
-2. **Exemples concrets** : exemples résolus pas à pas (inspirés des PDF d'exercices) pour
-   comprendre comment les notions et les formules s'utilisent en pratique.
+2. **Exemples concrets** : exemples résolus pas à pas pour comprendre comment les notions et les
+   formules s'utilisent en pratique. La qualité des exercices est la priorité, dans **tous** les
+   chapitres :
+   - **tous** les exercices des PDF fournis (fiche, livre, « pour s'entraîner », types DS) sont
+     repris et corrigés pas à pas ; une erreur du corrigé fourni est corrigée et signalée ;
+   - s'y ajoutent de **nouveaux exercices dans le même esprit** que ceux du professeur : même
+     structure (court contexte, questions numérotées, mêmes verbes « Calculer », « Écrire »,
+     « Justifier »), avec de nouveaux contextes, pas seulement de nouvelles valeurs ;
+   - chaque exercice s'appuie sur le cours (mêmes notions, mêmes méthodes, mêmes notations).
 3. **Manipuler** : graphiques interactifs dont les variables sont **toujours** liées
    directement aux formules du cours (par exemple l'énergie en fonction du temps, dont la pente
    est la puissance).
@@ -92,9 +99,10 @@ Elle s'applique à **tous** les chapitres, toutes matières et tous niveaux (mat
      monospace (avec pastilles de statut colorées quand c'est utile).
    - 2 ou 3 boutons de préréglages pédagogiques sous les curseurs.
    - Même code couleur entre formules, curseurs et graphiques.
-4. **Entraînement** : exercices paramétrés inspirés des PDF d'exercices (valeurs aléatoires
-   propres, consigne adaptée au type exact de question, retour pédagogique sur les erreurs
-   fréquentes avant d'afficher la solution complète).
+4. **Entraînement** : exercices paramétrés inspirés du cours et des PDF d'exercices, sur chaque
+   notion du cours (valeurs aléatoires propres et réalistes, contextes de la vie courante, consigne
+   adaptée au type exact de question, retour pédagogique sur les erreurs fréquentes avant
+   d'afficher la solution complète). Les tests unitaires refont chaque calcul de chaque question.
    - **Espace de travail partagé (`Brouillon / Calc`)** : la feuille noire de brouillon et une
      calculatrice compacte côte à côte, en écran partagé.
    - **Aiguillage des symboles** : un petit sélecteur choisit où s'insèrent les symboles
@@ -222,7 +230,7 @@ flowchart LR
 Formules en couleur : les macros KaTeX `\QE`, `\QEr`, `\QEu`, `\QEp`, `\QP`, `\Qt`, `\Qeta` (chapitre 1),
 `\QU`, `\QQ`, `\QT`, `\QdT`, `\QTi`, `\QTf`, `\QTeq`, `\Qm`, `\Qc`, `\QL` (chapitre 2), `\QPC`, `\Qdm`, `\Qrho`, `\Qd`,
 `\QV` (chapitre 3), `\Qn`, `\QM`, `\QVm` (chapitre 4), `\Qu`, `\QEg`, `\QI`, `\QR` (chapitre 5), `\QTp`, `\Qf`, `\QUmax`, `\Qmoy`, `\QUeff`, `\QUalt`, `\Qut` (chapitre 6),
-`\Qit`, `\Qpt`, `\Qpm`, `\QUe`, `\QIe`, `\Qk` (chapitre 7) et `\q{classe}{…}`
+`\Qit`, `\Qpt`, `\Qpm`, `\QUe`, `\QIe`, `\Qk` (chapitre 7), `\QC`, `\QCm`, `\QCmere`, `\QCfille`, `\QVp`, `\QVf` (chapitre 8) et `\q{classe}{…}`
 donnent à chaque grandeur la couleur `--q-*` utilisée par ses curseurs, ses cartes et ses courbes. Deux grandeurs
 qui partagent un graphique ont toujours des teintes validées ensemble (daltonisme et vision normale) ; la masse
 `--q-m` ne sert qu'aux formules et aux curseurs, jamais à une courbe.
@@ -247,6 +255,16 @@ graphique, sous le chronogramme SVG de u(t) et i(t). Sur les schémas, toutes le
 convention se lit sur le sens des flèches, jamais sur leur couleur. Les schémas (`dipole`, exercices 3 à 5) et les
 chronogrammes sont dessinés en SVG dans `physique-1re/energie-electrique.js` ; les tests relisent le sens des flèches et les
 valeurs de chaque énoncé pour refaire les calculs (lois des nœuds, des mailles, d'Ohm, P = U × I, bilans de puissance).
+
+Au chapitre 8, la quantité de matière reste violette (`\Qn`), la masse rose (`\Qm`), la masse molaire ambre (`\QM`) et
+les volumes verts (`\QV`, `\QVp`, `\QVf`) ; la concentration molaire est bleue (`\QC`, `\QCmere`, `\QCfille`) et la
+concentration massique orange (`\QCm`). Chaque graphique ne trace qu'une courbe (la masse à peser en rose, ou la
+concentration de la solution fille en bleu). La verrerie (fiole jaugée, pipette jaugée, bécher, éprouvette, balance) est
+dessinée en SVG par `FIG` dans `physique-1re/solutions-aqueuses.js` (classe `.fig.verre`, distincte de la mise en page
+`.lab` des widgets) : une solution est teintée du bleu de la concentration mélangé à l'eau (`--water`), d'autant plus
+claire qu'elle est diluée, dans les deux thèmes. Les tests relisent chaque énoncé (formule, masses molaires données,
+volumes, concentrations) et refont le calcul ; les volumes tirés sont ceux des pipettes et des fioles jaugées du
+laboratoire.
 
 Automatique, sans rien écrire dans les pages :
 
