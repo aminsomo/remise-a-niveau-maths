@@ -117,6 +117,15 @@
   --q-new: #3cc8dc;          /* terme ajouté à cette étape */
   --q-Cu: #4f95ec;           /* ions cuivre Cu²⁺ */
   --q-Zn: #e46a39;           /* ions zinc Zn²⁺ */
+  /* chapitre 10 (notion d'onde) : la perturbation (une courbe) en bleu ; les durées (période T, retard Δt) ambre comme
+     au chapitre 6, la fréquence rose ; les distances (longueur d'onde λ, distance parcourue d) vertes ; la célérité violette
+     (formules, curseurs, indicateurs : jamais une courbe). Graphiques validés : bleu + ambre, bleu + vert, et pour le
+     retard signal A bleu + signal B rose + Δt ambre, deux thèmes. */
+  --q-onde: #4f95ec;         /* perturbation (élongation) */
+  --q-sigB: #e0638f;         /* signal reçu au point B */
+  --q-lambda: #22ad7c;       /* longueur d'onde λ */
+  --q-dist: #22ad7c;         /* distance parcourue d */
+  --q-cel: #9085e9;          /* célérité c */
 
   /* noms historiques (pages non encore refondues) */
   --accent-2: var(--rose);
@@ -211,6 +220,11 @@
   --q-new: #0b7f91;
   --q-Cu: #2a78d6;
   --q-Zn: #c24a17;
+  --q-onde: #2a78d6;
+  --q-sigB: #c2336a;
+  --q-lambda: #0e8a5f;
+  --q-dist: #0e8a5f;
+  --q-cel: #6250d6;
   --plot-grid: rgba(13, 18, 30, .07);
   --plot-axis: #6b7080;
   --shadow: 0 1px 2px rgba(13, 18, 30, .05), 0 10px 30px -18px rgba(13, 18, 30, .25);
@@ -364,6 +378,8 @@ section > p, section > ul, section > ol { max-width: 72ch; }
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: .2rem 0; margin: .8rem 0; -webkit-overflow-scrolling: touch; }
 .katex-display > .katex { max-width: 100%; }
 .katex { font-size: 1.08em; }
+/* solutions : une formule avec fraction coupée en fin de ligne ne touche pas la ligne suivante (téléphone) */
+.sol-body .katex-html > .base { margin-block: .22em; }
 /* Zones défilantes positionnées : sinon le MathML caché de KaTeX (position absolue) s'en échappe
    et élargit toute la page sur téléphone. */
 .katex-display, .table-scroll, .drill-q, .readout, pre, .sheet-q, .kpi, .chain { position: relative; }
@@ -422,6 +438,11 @@ section > p, section > ul, section > ol { max-width: 72ch; }
 .q-new { color: var(--q-new); }
 .q-Cu { color: var(--q-Cu); }
 .q-Zn { color: var(--q-Zn); }
+.q-onde { color: var(--q-onde); }
+.q-sigB { color: var(--q-sigB); }
+.q-lambda { color: var(--q-lambda); }
+.q-dist { color: var(--q-dist); }
+.q-cel { color: var(--q-cel); }
 
 /* bouton « Solution » : toute la largeur, cliquable */
 details.solution { margin-top: 1rem; border-top: 0; padding-top: 0; }
@@ -901,6 +922,27 @@ main.chapter.v2 { padding-top: 2.25rem; }
   .chrono:not(.mini) .ax, .chrono:not(.mini) .cap { font-size: 16.5px; }
   .chrono:not(.mini) .sub { font-size: 13px; }
   .chrono:not(.mini) .sym { font-size: 30px; }
+}
+/* ondes (chapitre 10) : ressorts à l'encre du texte, perturbation et flèches de propagation à la couleur de l'onde,
+   compressions et dilatations repérées par une accolade ; les graphiques réutilisent les classes .chrono */
+.fig.ressort { max-width: 30rem; }
+.chrono .dim path { fill: none; stroke: var(--c); stroke-width: 2; }
+.chrono .dim .hd { fill: var(--c); stroke: none; }
+.chrono .dim text { fill: var(--c); font-size: 16px; }
+.chrono .gd { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; }
+@media (max-width: 560px) { .chrono:not(.mini) .dim text { font-size: 18px; } }
+.ressort text { fill: var(--text); font-size: 15px; }
+.ressort .spr { fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linejoin: round; }
+.ressort .wall { fill: color-mix(in srgb, var(--muted) 35%, transparent); stroke: var(--muted); }
+.ressort .arr path { fill: none; stroke: var(--c); stroke-width: 2; stroke-linecap: round; }
+.ressort .arr .hd { fill: var(--c); stroke: none; }
+.ressort .arr text { fill: var(--c); font-weight: 600; }
+.ressort .br { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+.ressort .lab { font-weight: 600; }
+.ressort .cap { font-size: 13.5px; fill: var(--muted); }
+@media (max-width: 560px) {
+  .box > .fig-wrap:has(> .ressort) { margin-inline: -1.1rem; }
+  .ressort text, .ressort .cap { font-size: 18px; }
 }
 /* QCM dont les choix sont des chronogrammes : un tracé lisible par choix */
 .choices-grid:has(.chrono) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }

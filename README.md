@@ -334,6 +334,13 @@ somme, simplification de H⁺ et H₂O). Les tests vérifient la conservation de
 diagnostiquent la réponse de l'élève dans l'ordre de la méthode. Les piles (deux compartiments, pile à combustible) sont
 dessinées en SVG par `FIG.pile` et `FIG.pac`.
 
+Au chapitre 10, la perturbation (une courbe) est bleue (`--q-onde`), les durées ambre (période `\QTp`, retard `\Qt`), la
+fréquence rose (`\Qf`), les distances vertes (longueur d'onde `\Qlambda`, distance parcourue `\Qdist`) et la célérité violette
+(`\Qcel`, jamais une courbe). Le graphique du retard montre le signal de la source en bleu, celui du point M en rose et les
+durées en ambre : trio validé dans les deux thèmes. Les ressorts (ondes longitudinale et transversale) et les graphiques
+(amplitude en fonction de la distance ou du temps, signaux de deux capteurs) sont dessinés en SVG par `FIG` dans
+`physique-1re/ondes.js` ; les tests relisent la longueur d'onde, la période et le retard sur chaque dessin.
+
 Automatique, sans rien écrire dans les pages :
 
 - **Plein écran** : chaque `.widget` qui contient un `<canvas>` reçoit un bouton plein écran

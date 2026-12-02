@@ -1,5 +1,5 @@
 // Chapitres en 6 étapes (physique-1re : energie-enjeux, energie-interne, energie-chimique, combustions, electricite-continu,
-// electricite-variable, energie-electrique, solutions-aqueuses, oxydoreduction) : parcours complet,
+// electricite-variable, energie-electrique, solutions-aqueuses, oxydoreduction, ondes) : parcours complet,
 // widgets « Manipuler », brouillon intégré, calculatrice d'entraînement / d'examen, aucune erreur dans la console.
 const { test, expect } = require('@playwright/test');
 const fs = require('fs');
@@ -17,7 +17,8 @@ const CHAPTERS = [
   { url: 'physique-1re/electricite-variable.html', key: 'physique-1re/electricite-variable', widget: '#w-creneau', next: /energie-electrique\.html$/ },
   { url: 'physique-1re/energie-electrique.html', key: 'physique-1re/energie-electrique', widget: '#w-sinus', next: /solutions-aqueuses\.html$/ },
   { url: 'physique-1re/solutions-aqueuses.html', key: 'physique-1re/solutions-aqueuses', widget: '#w-dilution', next: /oxydoreduction\.html$/ },
-  { url: 'physique-1re/oxydoreduction.html', key: 'physique-1re/oxydoreduction', widget: '#w-demi', next: /mesures-incertitudes\.html$/ }
+  { url: 'physique-1re/oxydoreduction.html', key: 'physique-1re/oxydoreduction', widget: '#w-demi', next: /ondes\.html$/ },
+  { url: 'physique-1re/ondes.html', key: 'physique-1re/ondes', widget: '#w-onde', next: /mesures-incertitudes\.html$/ }
 ];
 const SIX_STEPS = CHAPTERS.map((c) => c.url);
 const ROOT = path.resolve(__dirname, '..', '..');
