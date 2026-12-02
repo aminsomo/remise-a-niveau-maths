@@ -229,6 +229,15 @@ window.COURSE = /* BEGIN-JSON */ {
           ]
         },
         {
+          "slug": "ondes-sonores",
+          "title": "Ondes sonores",
+          "summary": "Onde sonore mécanique longitudinale, célérité selon le milieu, écho d = c × Δt / 2, hauteur, timbre et intensité, intensité sonore I = P / S, niveau sonore L = 10 log(I / I0), 20 Hz – 20 kHz, infrasons, ultrasons, dangers du bruit (75, 85, 120 dB), réflexion, absorption, transmission.",
+          "tags": [
+            "ondes",
+            "essentiel"
+          ]
+        },
+        {
           "slug": "mesures-incertitudes",
           "title": "Mesures et incertitudes",
           "summary": "Unités SI, chiffres significatifs, erreurs, incertitude-type, écart normalisé.",
@@ -269,14 +278,6 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "matière",
             "essentiel"
-          ]
-        },
-        {
-          "slug": "ondes-sonores",
-          "title": "Ondes sonores et ultrasonores",
-          "summary": "Propagation, écho et distances, hauteur, intensité et puissance acoustiques.",
-          "tags": [
-            "ondes"
           ]
         },
         {
