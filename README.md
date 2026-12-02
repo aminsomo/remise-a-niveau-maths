@@ -19,19 +19,24 @@ auto-générés, quiz corrigé et liens vers des vidéos en français.
 
 Cette section fait foi pour la refonte. Toute nouvelle version de chapitre la respecte.
 
-### Feuille de route : Physique-chimie 1re STI2D (15 chapitres)
+### Feuille de route multi-matières
+
+Les pages déjà présentes dans `maths-1re/`, `maths/`, `physique/` et `prepa/` sont les versions
+d'avant la refonte. Un chapitre n'est coché qu'une fois réécrit **et validé** sur le site affiché.
+
+#### Physique-chimie 1re STI2D (15 chapitres)
 
 Chaque chapitre est réécrit et amélioré à partir des PDF de cours et d'exercices fournis.
 
-- [x] 1. L'énergie et ses enjeux (PDF de cours et d'exercices fournis)
-- [x] 2. Énergie interne (PDF de cours et d'exercices fournis)
-- [x] 3. Énergie chimique (PDF de cours et d'exercices fournis)
-- [x] 4. Équation de réaction et molécules (PDF de cours et d'exercices fournis)
-- [x] 5. Électricité régime continu (PDF de cours et d'exercices fournis)
-- [x] 6. Électricité régime variable (PDF de cours, de cours 2 et d'exercices fournis)
-- [x] 7. Puissance électrique (PDF de cours et d'exercices fournis)
-- [ ] 8. Solution aqueuse (PDF de cours, de la fiche et des exercices du livre fournis)
-- [ ] 9. Oxydoréduction et piles (PDF de cours, de la fiche d'exercices et de la feuille « Pour s'entraîner » fournis)
+- [x] 1. L'énergie et ses enjeux
+- [x] 2. Énergie interne
+- [x] 3. Énergie chimique
+- [x] 4. Équation de réaction et molécules
+- [x] 5. Électricité régime continu
+- [x] 6. Électricité régime variable
+- [x] 7. Puissance électrique
+- [x] 8. Solution aqueuse
+- [x] 9. Oxydoréduction et piles
 - [ ] 10. Notion d'onde
 - [ ] 11. Ondes sonores
 - [ ] 12. Ondes électromagnétiques
@@ -39,12 +44,49 @@ Chaque chapitre est réécrit et amélioré à partir des PDF de cours et d'exer
 - [ ] 14. Forces
 - [ ] 15. Travaux des forces et énergie mécanique
 
+#### Physique-chimie Terminale STI2D (`physique/`)
+
+- [ ] *Liste des chapitres à remplir d'après la progression du professeur.*
+
+#### Mathématiques 1re STI2D (`maths-1re/`)
+
+- [ ] *Liste des chapitres à remplir d'après la progression du professeur.*
+
+#### Mathématiques Terminale STI2D (`maths/`)
+
+- [ ] *Liste des chapitres à remplir d'après la progression du professeur.*
+
+#### Matières à venir
+
+- [ ] Ingénierie / I2D (scientifique : structure en 6 étapes).
+- [ ] Philosophie (dissertation : structure propre, à proposer et à faire valider).
+- [ ] *Autres matières à ajouter.*
+
 ### Méthode de travail
 
-- Les chapitres se font **un par un**. On ne passe pas au suivant tant que le précédent n'a pas
-  été testé et confirmé.
-- Une case de la feuille de route ci-dessus est cochée seulement après cette validation.
+- Les chapitres se valident **un par un**.
+- **Un chapitre = une page HTML à lui** (et sa banque `<slug>.js`), même quand deux chapitres sont
+  demandés en même temps.
+- Une case de la feuille de route est cochée seulement après la validation sur le site affiché.
 - Chaque chapitre passe par une pull request, relue sur le site affiché, avant toute fusion.
+- Un nouveau chapitre se lance avec la commande locale `/new-chapter`
+  (`.claude/skills/new-chapter/SKILL.md`) :
+  `/new-chapter physique-1re 10 "Notion d'onde" ./sources/ch10-cours.txt ./sources/ch10-exos.txt`.
+
+### Économie de tokens et périmètre
+
+- Pour un nouveau chapitre, lire **seulement** ce `README.md`, le modèle concerné (page, banque,
+  test), la page du chapitre visé si elle existe et les fichiers sources fournis. **Ne pas parcourir
+  les autres pages de chapitres**, sauf demande explicite.
+- Les fichiers partagés à raccorder (`assets/chapters.js`, `assets/app.js`, `assets/style.css`,
+  `tests/`) ne se lisent pas en entier : on cherche (`grep`) et on ouvre seulement les lignes à modifier.
+- Fournir les sources en texte : `python3 scripts/pdf2txt.py sources/` convertit tous les PDF d'un
+  dossier (PyMuPDF ou `pdftotext`). Un PDF scanné est signalé : il faut alors le donner tel quel.
+  Le dossier `sources/` n'est pas versionné.
+- Tests navigateur **ciblés** sur le chapitre en cours :
+  `npx playwright test -g "<matière>/<slug>(\.html| )"`, pas la suite complète (la CI la lance sur la
+  pull request).
+- Pas de passe `/impeccable` sur un chapitre standard, sauf demande explicite d'une retouche visuelle.
 
 ### Direction visuelle, mise en page et interactivité
 
@@ -73,10 +115,17 @@ Chaque chapitre est réécrit et amélioré à partir des PDF de cours et d'exer
   compteur de série visible, barres de progression claires, micro-animations et retours fluides
   sur les bonnes et les mauvaises réponses.
 
-### Structure obligatoire en 6 étapes
+### Structure par matière
 
-Elle s'applique à **tous** les chapitres, toutes matières et tous niveaux (maths et physique,
-1re et Terminale), dans cet ordre exact :
+| Matières | Structure | Modèle |
+|---|---|---|
+| Mathématiques, physique-chimie, ingénierie (scientifiques) | les **6 étapes** ci-dessous, strictement | `templates/chapitre-sciences-modele.html` (+ `.js`) |
+| Philosophie et matières rédactionnelles | **pas** de modèle scientifique : une structure propre est proposée puis validée avant d'écrire | à créer avec le premier chapitre |
+
+### Structure obligatoire en 6 étapes (matières scientifiques)
+
+Elle s'applique à **tous** les chapitres scientifiques, tous niveaux (1re et Terminale), dans cet
+ordre exact :
 
 1. **Cours** : explication complète et bien structurée de chaque notion, avec toutes les
    formules associées (dans la grille bento à 2 colonnes quand c'est pertinent). Même
@@ -124,8 +173,11 @@ Elle s'applique à **tous** les chapitres, toutes matières et tous niveaux (mat
 
 ### Contrôle qualité en fin de chapitre
 
-- Tests Playwright : zéro erreur dans la console, affichage propre sur ordinateur et mobile.
-- `/impeccable critique` puis `/impeccable polish` si besoin, avant de demander la relecture.
+- Tests unitaires de la banque de questions (chaque calcul refait) et tests de cohérence
+  (`python3 -m unittest discover -s tests`).
+- Tests Playwright ciblés sur le chapitre : zéro erreur dans la console, affichage propre sur
+  ordinateur et mobile.
+- `/impeccable` seulement si une retouche visuelle est demandée.
 
 ## Utilisation
 
@@ -314,17 +366,24 @@ assets/brouillon.js   brouillon plein écran + palette de symboles + calculatric
 assets/style.css      styles communs (thème clair/sombre)
 maths-1re/ physique-1re/  Première : un fichier HTML par chapitre
 maths/ physique/ prepa/   Terminale et pont vers la prépa
-templates/chapitre.html   modèle pour écrire un nouveau chapitre
+templates/chapitre-sciences-modele.html / .js   modèle des chapitres scientifiques en 6 étapes
+templates/chapitre.html   ancien modèle (pages d'avant la refonte)
+scripts/pdf2txt.py        convertit les PDF d'un dossier en .txt
+.claude/skills/new-chapter/   commande /new-chapter
 tests/                tests de cohérence (Python), tests/js/ (unitaires, node --test),
                       tests/e2e/ (navigateur : ordinateur, Android, iPhone, iPad)
 ```
 
 ## Ajouter un chapitre
 
-1. Copier `templates/chapitre.html` vers `<matière>/<slug>.html`.
-2. Ajouter l'entrée `{ "slug", "title", "summary", "tags" }` dans `assets/chapters.js`
+Chapitre scientifique (le plus simple : la commande `/new-chapter`) :
+
+1. Copier `templates/chapitre-sciences-modele.html` vers `<matière>/<slug>.html`, le `.js` voisin vers
+   `<matière>/<slug>.js`, et `tests/js/modele-sciences.test.js` vers `tests/js/chapitre-<slug>.test.js`.
+2. Ajouter ou mettre à jour l'entrée `{ "slug", "title", "summary", "tags" }` dans `assets/chapters.js`
    (chaque matière porte un `level` : `1re`, `tle` ou `prepa`, décrit dans `levels`).
-3. Lancer les tests.
+3. Inscrire le chapitre dans la liste `CHAPTERS` de `tests/e2e/chapitre-6-etapes.spec.js`.
+4. Lancer les tests unitaires et les tests navigateur ciblés.
 
 ## Tests
 
