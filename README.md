@@ -37,7 +37,7 @@ Chaque chapitre est réécrit et amélioré à partir des PDF de cours et d'exer
 - [x] 7. Puissance électrique
 - [x] 8. Solution aqueuse
 - [x] 9. Oxydoréduction et piles
-- [ ] 10. Notion d'onde
+- [x] 10. Notion d'onde
 - [ ] 11. Ondes sonores
 - [ ] 12. Ondes électromagnétiques
 - [ ] 13. Cinématique
