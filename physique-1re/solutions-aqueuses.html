@@ -652,7 +652,8 @@ window.addEventListener('DOMContentLoaded', function () {
     var top = c0 * 1.3;
     GL.draw = function (g) {
       g.seg(0, c0, 1010, c0, '--q-C', { dash: [7, 5], width: 2 });
-      g.text(1010, c0, 'C mère = ' + num(c0) + ' mol/L', '--text', { align: 'right', baseline: 'bottom', dy: -5, size: 12.5, bold: true, halo: true });
+      // sous la ligne : le coin haut-droit du graphique est occupé par les boutons de zoom
+      g.text(1010, c0, 'C mère = ' + num(c0) + ' mol/L', '--text', { align: 'right', baseline: 'top', dy: 6, size: 12.5, bold: true, halo: true });
       g.fn(function (x) { return x >= vp ? n / (x / 1000) : NaN; }, '--q-C', { width: 2.4, from: vp, to: 1010 });
       FIOLES.forEach(function (f) { if (f > vp && f !== vf) g.point(f, n / (f / 1000), '--muted', null, { r: 4 }); });
       if (ok) {
@@ -664,7 +665,7 @@ window.addEventListener('DOMContentLoaded', function () {
     };
     GL.redraw({ xmin: leftPad(cvL, 1200), xmax: 1200, ymin: -top * 0.07, ymax: top });
     kpiL({
-      n: { value: num(n), unit: 'mol', badge: { cls: 'info', text: 'la même quantité dans la fiole : l’eau n’apporte pas de soluté' } },
+      n: { value: num(n), unit: 'mol', badge: { cls: 'info', text: 'la même dans la fiole' } },
       c: ok ? { value: num(cf), unit: 'mol/L', sub: num(n) + ' mol ÷ ' + num(vf / 1000, 4) + ' L' } : { value: '—', badge: { cls: 'mid', icon: 'alert', text: 'la fiole doit être plus grande que le volume prélevé' } },
       f: ok ? { value: num(vf / vp, 4), sub: num(vf, 4) + ' mL ÷ ' + num(vp) + ' mL : diluée ' + num(vf / vp, 4) + ' fois' } : { value: '—', sub: 'pas de dilution' }
     });
