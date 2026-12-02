@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ondes électromagnétiques · STI2D → Prépa</title>
+<meta name="description" content="Physique-chimie 1re STI2D, chapitre 12 : domaines des ondes électromagnétiques, visible 400 – 800 nm, λ = c / ν, spectres continus et de raies, loi de Wien, irradiance I = P / S, laser et risques. Cours, exercices corrigés, graphiques à manipuler, entraînement et évaluation sur 20.">
+<link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -12,191 +14,775 @@
 <script defer src="../assets/chapters.js"></script>
 <script defer src="../assets/app.js"></script>
 <script defer src="../assets/brouillon.js"></script>
+<script defer src="ondes-electromagnetiques.js"></script>
 </head>
 <body data-root="../" data-chapter="physique-1re/ondes-electromagnetiques">
-<main class="chapter">
+<main class="chapter v2">
   <header class="chapter-head">
-    <p class="kicker">Physique-chimie 1re · Ondes et informations</p>
     <h1>Ondes électromagnétiques</h1>
-    <p class="lead">Ondes radio, micro-ondes, infrarouge, lumière visible, ultraviolet, rayons X et gamma : c'est le même type d'onde, l'onde électromagnétique, à des fréquences différentes.
-      Plus la fréquence est grande, plus chaque « grain » de lumière (le photon) transporte d'énergie, et plus le rayonnement peut être dangereux.</p>
-    <p class="prereq">Prérequis : <a href="ondes.html">\(\lambda = v/f\)</a>, notation scientifique.</p>
+    <p class="lead">La radio, le Wi-Fi, la lumière d’une lampe, le faisceau d’un laser et les rayons X d’une radiographie sont la même onde, l’onde électromagnétique, à des longueurs d’onde différentes. Dans ce chapitre : les domaines des ondes électromagnétiques, \(\Qlambda = \dfrac{\Qcel}{\Qnu}\), les sources lumineuses (spectres continus, loi de Wien, spectres de raies) et le laser, avec son irradiance \(\QIr = \dfrac{\QP}{\QS}\).</p>
+    <ul class="meta">
+      <li>Physique-chimie · 1re STI2D</li>
+      <li>Chapitre 12</li>
+      <li>6 étapes : cours, exemples, manipulation, entraînement, évaluation, validation</li>
+    </ul>
   </header>
 
-  <section>
-    <h2>1. Le spectre électromagnétique</h2>
-    <div class="box prop"><p class="box-title">Célérité dans le vide</p>
-      <p>Toutes les ondes électromagnétiques se propagent dans le vide (et presque aussi vite dans l'air) à la même célérité, la « vitesse de la lumière » :
-        \[c = 3{,}00 \times 10^8\ \mathrm{m\,s^{-1}}, \qquad \lambda = \frac{c}{f}.\]
-        Dans un milieu transparent (eau, verre), elles vont moins vite : \(v = \dfrac{c}{n}\), où \(n\) est l'indice de réfraction.</p>
-    </div>
-    <div class="box def"><p class="box-title">Les domaines, du moins au plus énergétique</p>
-      <div class="table-scroll"><table>
-        <thead><tr><th>domaine</th><th>longueur d'onde (ordre de grandeur)</th><th>exemples d'usage</th></tr></thead>
-        <tbody>
-          <tr><td>ondes radio (dont micro-ondes)</td><td>du km au mm</td><td>radio, TV, Wi-Fi, téléphone, four à micro-ondes, radar</td></tr>
-          <tr><td>infrarouge (IR)</td><td>800 nm à 1 mm</td><td>télécommande, caméra thermique, chauffage</td></tr>
-          <tr><td>visible</td><td>400 nm (violet) à 800 nm (rouge)</td><td>vision, éclairage</td></tr>
-          <tr><td>ultraviolet (UV)</td><td>10 nm à 400 nm</td><td>bronzage, stérilisation, lampes de détection</td></tr>
-          <tr><td>rayons X</td><td>de 10 nm à 10 pm</td><td>radiographie, contrôle des bagages</td></tr>
-          <tr><td>rayons gamma (γ)</td><td>moins de 10 pm</td><td>radioactivité, radiothérapie</td></tr>
-        </tbody>
-      </table></div>
-      <p>Les limites exactes entre domaines ne sont pas à connaître ; il faut savoir les <b>ranger</b> par fréquence, longueur d'onde ou énergie croissante.</p>
-    </div>
-    <div class="box example"><p class="box-title">Exemple 1 — four à micro-ondes</p>
-      <p>Un four fonctionne à 2,45 GHz. Longueur d'onde ? Domaine ?</p>
-      <details class="solution"><summary>Solution</summary>
-        <p>\(\lambda = \dfrac{3{,}00 \times 10^8}{2{,}45 \times 10^9} \approx 0{,}122\) m = 12,2 cm : domaine des ondes radio (micro-ondes).</p>
-      </details>
-    </div>
-  </section>
-
-  <section>
-    <h2>2. Énergie et fréquence : le photon</h2>
-    <div class="box prop"><p class="box-title">Relation de Planck-Einstein</p>
-      <p>La lumière se comporte aussi comme un flux de « grains d'énergie », les <b>photons</b>. L'énergie d'un photon est proportionnelle à la fréquence :
-        \[E = h\,f = \frac{h\,c}{\lambda}, \qquad h = 6{,}63 \times 10^{-34}\ \mathrm{J\,s} \ (\text{constante de Planck}).\]
-        Comme ces énergies sont minuscules, on utilise souvent l'électronvolt : \(1\ \mathrm{eV} = 1{,}60 \times 10^{-19}\) J.</p>
-    </div>
-    <div class="box example"><p class="box-title">Exemple 2 — photon rouge et photon UV</p>
-      <p>Énergie d'un photon de 650 nm ? d'un photon de 250 nm ?</p>
-      <details class="solution"><summary>Solution</summary>
-        <p>\(E = \dfrac{6{,}63 \times 10^{-34} \times 3{,}00 \times 10^8}{650 \times 10^{-9}} \approx 3{,}06 \times 10^{-19}\) J ≈ 1,91 eV.</p>
-        <p>À 250 nm : \(\approx 7{,}96 \times 10^{-19}\) J ≈ 4,97 eV, assez pour casser des molécules comme l'ADN : les UV-C détruisent les microbes… et abîment la peau.</p>
-      </details>
-    </div>
-  </section>
-
-  <section>
-    <h2>3. Laser, LED et risques</h2>
-    <div class="box def"><p class="box-title">Caractéristiques d'un laser</p>
-      <p>Sur une fiche technique, on relève la <b>longueur d'onde</b> (donc la couleur et le domaine), la <b>puissance</b> et la <b>directivité</b> (divergence du faisceau, en mrad).
-        Usages : télémétrie (on mesure une distance par l'aller-retour d'une impulsion), transmission par fibre optique, découpe, chirurgie.
-        Voir aussi <a href="lumiere-energie.html">Énergie transportée par la lumière</a>.</p>
-    </div>
-    <div class="box warning"><p class="box-title">Risques et précautions</p>
-      <ul>
-        <li><b>UV</b> : coups de soleil, cancers de la peau, lésions des yeux → crème solaire, lunettes filtrantes, éviter les heures les plus ensoleillées.</li>
-        <li><b>Rayons X et gamma</b> : rayonnements <b>ionisants</b> (ils arrachent des électrons aux atomes) → expositions limitées et contrôlées (dosimètres), écrans de plomb.</li>
-        <li><b>Laser</b> : ne jamais viser l'œil, lunettes adaptées à la longueur d'onde ; <b>LED</b> très lumineuses (riches en bleu) : ne pas fixer la source.</li>
-        <li>Ondes radio : une enveloppe métallique (<b>cage de Faraday</b>) les arrête — c'est la grille de la porte du four à micro-ondes.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section>
-    <h2>4. L'essentiel à retenir</h2>
-    <div class="box prop"><p class="box-title">Formulaire</p>
-      <ul>
-        <li>\(c = 3{,}00 \times 10^8\) m/s ; \(\lambda = \dfrac{c}{f}\) ; visible : 400 – 800 nm.</li>
-        <li>Ordre croissant de fréquence et d'énergie : radio, IR, visible, UV, X, γ.</li>
-        <li>\(E = hf = \dfrac{hc}{\lambda}\), \(h = 6{,}63 \times 10^{-34}\) J·s ; \(1\ \mathrm{eV} = 1{,}60 \times 10^{-19}\) J.</li>
-        <li>Plus \(f\) est grande, plus le rayonnement est dangereux (UV, X, γ).</li>
-      </ul>
-    </div>
-  </section>
-
-  <section>
-    <h2>5. Manipuler</h2>
-    <div class="widget" id="w-spec">
-      <p class="widget-title">Se déplacer dans le spectre</p>
-      <p class="hint">Le curseur règle \(\log_{10}\lambda\) : chaque cran multiplie la longueur d'onde par 10. Dans le visible, la couleur s'affiche.</p>
-      <div class="controls">
-        <label>\(\log_{10}(\lambda\ \text{en m})\) <input type="range" data-k="l" min="-16" max="6" step="0.02" value="-6.3"> <output data-show="l" data-digits="2"></output></label>
+  <!-- ===================================================== 1. COURS -->
+  <section class="step" id="cours">
+    <header class="step-head">
+      <span class="step-badge" aria-hidden="true">1</span>
+      <div>
+        <h2>Cours</h2>
+        <p>Les définitions, les formules et les méthodes, dans l’ordre du cours « Différentes sources lumineuses ». Chaque grandeur a sa couleur : longueur d’onde en vert, fréquence en rose, célérité en violet, température en orange, irradiance en bleu, puissance en rose.</p>
       </div>
-      <canvas class="plot short"></canvas>
-      <div class="readout" aria-live="polite"></div>
+    </header>
+
+    <h3 class="part-title"><span class="roman">I.</span> Présentation des ondes électromagnétiques</h3>
+    <div class="bento">
+      <article class="box def wide" id="c-domaines">
+        <p class="box-title">1. Les différents domaines des ondes électromagnétiques</p>
+        <p>Les ondes électromagnétiques peuvent être décomposées en différents <b>domaines</b>, classés selon leur longueur d’onde \(\Qlambda\) dans le vide. Ce spectre est à connaître.</p>
+        <figure class="fig-wrap" data-fig="spectre"></figure>
+        <table class="fit">
+          <thead><tr><th>Domaine</th><th>Longueur d’onde \(\Qlambda\) dans le vide, exemples</th></tr></thead>
+          <tbody>
+            <tr><td>rayons γ (gamma)</td><td>\(\Qlambda &lt; 10\ \mathrm{pm}\) : radioactivité</td></tr>
+            <tr><td>rayons X</td><td>de 10 pm à 10 nm : radiographie</td></tr>
+            <tr><td>ultraviolets (UV)</td><td>de 10 nm à 400 nm : bronzage, lampe germicide</td></tr>
+            <tr><td><b>visible</b></td><td><b>de 400 nm à 800 nm</b> : lumière perçue par l’œil</td></tr>
+            <tr><td>infrarouges (IR)</td><td>de 800 nm à 1 mm : télécommande, caméra thermique</td></tr>
+            <tr><td>micro-ondes</td><td>de 1 mm à 1 m : four, Wi-Fi, téléphone portable</td></tr>
+            <tr><td>ondes radio</td><td>\(\Qlambda &gt; 1\ \mathrm{m}\) : radio FM, grandes ondes</td></tr>
+          </tbody>
+        </table>
+        <p class="formula-units">Les bornes entre domaines sont des ordres de grandeur : selon les ouvrages, le visible va de 380 nm à 780 nm environ. On retient les valeurs du cours : 400 nm et 800 nm.</p>
+      </article>
+
+      <article class="box def" id="c-visible">
+        <p class="box-title">Le domaine du visible</p>
+        <p>L’œil humain perçoit les ondes électromagnétiques de longueurs d’onde comprises entre <b>400 nm et 800 nm</b>.</p>
+        <p>Le spectre du visible est délimité par les domaines des <b>ultraviolets</b> (\(\Qlambda &lt; 400\ \mathrm{nm}\), du côté du violet) et des <b>infrarouges</b> (\(\Qlambda &gt; 800\ \mathrm{nm}\), du côté du rouge).</p>
+        <p>Du violet au rouge : violet (400 – 450 nm), bleu (450 – 500 nm), vert (500 – 570 nm), jaune (570 – 590 nm), orange (590 – 620 nm), rouge (620 – 800 nm).</p>
+      </article>
+
+      <article class="box prop" id="c-celerite">
+        <p class="box-title">2. Célérité et longueur d’onde</p>
+        <p>Dans le vide, <b>toutes</b> les ondes électromagnétiques se propagent à la même célérité :</p>
+        <div class="formula">\[\Qcel = 3{,}00\times 10^{8}\ \mathrm{m\cdot s^{-1}}\]</div>
+        <p>Dans l’air, la célérité des ondes électromagnétiques est quasiment identique à celle dans le vide.</p>
+        <p>Comme toutes les ondes périodiques, une onde électromagnétique est caractérisée par sa <b>longueur d’onde</b> \(\Qlambda\) et sa <b>fréquence</b> \(\Qnu\) (lettre grecque « nu ») :</p>
+        <div class="formula">\[\Qlambda = \frac{\Qcel}{\Qnu} = \Qcel \times \QTp\]<p class="formula-units">\(\Qlambda\) en m, \(\Qcel\) en m·s⁻¹, \(\Qnu\) en Hz, période \(\QTp = \dfrac{1}{\Qnu}\) en s</p></div>
+        <p>Plus la fréquence est grande, plus la longueur d’onde est petite : les rayons X ont une très grande fréquence, les ondes radio une petite.</p>
+      </article>
+
+      <article class="box method" id="c-methode">
+        <p class="box-title">Méthode : calculer une fréquence ou une longueur d’onde</p>
+        <ol class="steps-list">
+          <li>Convertir \(\Qlambda\) en mètres et \(\Qnu\) en hertz : \(1\ \mathrm{nm} = 10^{-9}\ \mathrm{m}\), \(1\ \mathrm{\mu m} = 10^{-6}\ \mathrm{m}\), \(1\ \mathrm{MHz} = 10^{6}\ \mathrm{Hz}\), \(1\ \mathrm{GHz} = 10^{9}\ \mathrm{Hz}\).</li>
+          <li>Écrire la formule littérale : \(\Qnu = \dfrac{\Qcel}{\Qlambda}\) ou \(\Qlambda = \dfrac{\Qcel}{\Qnu}\).</li>
+          <li>Remplacer, calculer en notation scientifique, puis convertir le résultat dans l’unité demandée.</li>
+        </ol>
+        <p>Exemple : un laser vert, \(\Qlambda = 532\ \mathrm{nm} = 5{,}32\times 10^{-7}\ \mathrm{m}\), a une fréquence \(\Qnu = \dfrac{3{,}00\times 10^{8}}{5{,}32\times 10^{-7}} = 5{,}64\times 10^{14}\ \mathrm{Hz}\).</p>
+      </article>
     </div>
-    <div class="widget" id="w-drill">
-      <p class="widget-title">Entraînement : \(\lambda\), \(f\), \(E\)</p>
-      <p class="hint">3 chiffres significatifs ; notation 1,23e-19 acceptée.</p>
+
+    <h3 class="part-title"><span class="roman">II.</span> Caractéristiques de différentes sources lumineuses</h3>
+    <div class="bento">
+      <article class="box def" id="c-solide">
+        <p class="box-title">1. Rayonnement émis par un solide chaud : Soleil, lampe à filament</p>
+        <p>Un corps solide chauffé émet un rayonnement <b>continu polychromatique</b> (toutes les longueurs d’onde, sans interruption), qui dépend de la <b>température</b> du corps.</p>
+        <p>Plus la température est grande, plus le spectre de la lumière émise s’enrichit vers le <b>violet</b> (longueurs d’onde plus petites) : un filament chauffé passe du rouge sombre à l’orange, puis au blanc.</p>
+        <p class="formula-units">Le Soleil n’est pas un solide, mais un gaz très chaud et très dense : il émet lui aussi un spectre continu.</p>
+      </article>
+
+      <article class="box warning" id="c-led">
+        <p class="box-title">Correction du cours : la LED n’est pas un solide chaud</p>
+        <p>Le cours range la LED avec le Soleil et la lampe à filament. C’est une erreur : une LED reste presque froide. Elle émet de la lumière par <b>électroluminescence</b> (passage du courant dans un semi-conducteur), sans être chauffée, et la loi de Wien ne s’applique pas à elle.</p>
+        <p>Une LED blanche associe une LED bleue et un luminophore jaune : son spectre est continu sur le visible, avec un pic bleu vers 450 nm et presque pas d’infrarouge (voir le nouvel exercice 4).</p>
+      </article>
+
+      <article class="box prop wide" id="c-wien">
+        <p class="box-title">La loi de Wien</p>
+        <p>D’après la loi de Wien, l’intensité lumineuse émise par un corps chaud est maximale pour une longueur d’onde notée \(\Qlmax\). Cette longueur d’onde \(\Qlmax\) se déplace vers les <b>courtes</b> longueurs d’onde quand la température augmente :</p>
+        <div class="formula">\[\Qlmax = \frac{B}{\QT} \quad\text{avec}\quad B = 2{,}90\times 10^{-3}\ \mathrm{m\cdot K}\]<p class="formula-units">\(\Qlmax\) en m, température \(\QT\) en kelvins (K) : \(\QT(\mathrm{K}) = \theta(^{\circ}\mathrm{C}) + 273\)</p></div>
+        <figure class="fig-wrap" data-fig="wienCours"></figure>
+        <p>À 6 000 K (surface du Soleil), \(\Qlmax = \dfrac{2{,}90\times 10^{-3}}{6\,000} = 4{,}83\times 10^{-7}\ \mathrm{m} = 483\ \mathrm{nm}\) : dans le visible. À 3 000 K (filament de lampe), \(\Qlmax = 967\ \mathrm{nm}\) : dans l’infrarouge, la lampe chauffe plus qu’elle n’éclaire.</p>
+        <p class="formula-units">Graphique redessiné avec la loi exacte du rayonnement. La courbe à 3 000 K est agrandie 10 fois : à la même échelle, son maximum serait 32 fois plus bas que celui à 6 000 K. Sur le document du cours, les deux courbes ne sont pas à la même échelle et tombent à zéro vers 2 000 nm, ce qui est faux : l’émission continue dans l’infrarouge.</p>
+      </article>
+
+      <article class="box def" id="c-gaz">
+        <p class="box-title">2. Rayonnement émis par un gaz chaud : tube fluocompact, lampe à vapeur de gaz</p>
+        <p>Un gaz chaud émet un <b>spectre de raies</b> caractéristique du gaz : seulement quelques longueurs d’onde, des raies fines séparées par du noir. Chaque gaz a ses raies, comme une empreinte.</p>
+        <figure class="fig-wrap" data-fig="raiesCours"></figure>
+        <p class="formula-units">Spectre de raies du document du cours, raies redessinées à leur position (426, 497, 562, 672, 770 et 806 nm), avec la couleur de leur longueur d’onde.</p>
+      </article>
+
+      <article class="box prop" id="c-spectres">
+        <p class="box-title">Trois spectres à comparer</p>
+        <figure class="fig-wrap" data-fig="bandes"></figure>
+        <ul class="steps-list">
+          <li><b>Solide chaud</b> : spectre continu, lumière <b>polychromatique</b>.</li>
+          <li><b>Gaz chaud</b> : spectre de raies, lumière polychromatique (plusieurs raies) ; ici la vapeur de mercure.</li>
+          <li><b>Laser</b> : une seule raie, lumière pratiquement <b>monochromatique</b>.</li>
+        </ul>
+      </article>
+
+      <article class="box warning" id="c-risques">
+        <p class="box-title">Risques et précautions associés aux sources lumineuses</p>
+        <p>Les rayonnements optiques (UV, visible, IR) sont parfois nocifs pour les yeux et la peau, en fonction de leur <b>longueur d’onde</b> et de leur <b>irradiance</b>. On les classe donc suivant <b>4 groupes de dangerosité</b> : groupe exempt de risque, groupe 1 (risque faible), groupe 2 (risque modéré), groupe 3 (risque élevé).</p>
+        <ul class="steps-list">
+          <li>Les UV et les IR sont invisibles : l’œil ne se ferme pas par réflexe. Lunettes filtrantes, crème solaire contre les UV.</li>
+          <li>Ne jamais regarder le Soleil, une LED puissante ou un faisceau laser, même par réflexion sur un miroir.</li>
+        </ul>
+      </article>
+    </div>
+
+    <h3 class="part-title"><span class="roman">III.</span> Lumière émise par un laser</h3>
+    <div class="bento">
+      <article class="box prop" id="c-irradiance">
+        <p class="box-title">1. Irradiance et puissance lumineuse</p>
+        <p>L’<b>irradiance</b>, notée \(\QIr\), quantifie la puissance d’un rayonnement d’une source lumineuse reçue par unité de surface. Elle s’exprime en \(\mathrm{W\cdot m^{-2}}\).</p>
+        <div class="formula">\[\QIr = \frac{\QP}{\QS}\]<p class="formula-units">\(\QIr\) en W·m⁻², puissance \(\QP\) en W, surface \(\QS\) en m²</p></div>
+        <p>Pour un faisceau circulaire de diamètre \(\Qdist\) : \(\QS = \pi \Qr^2\) avec le rayon \(\Qr = \dfrac{\Qdist}{2}\) en mètres. Ordre de grandeur : le Soleil de midi apporte environ \(1\,000\ \mathrm{W\cdot m^{-2}}\) au sol.</p>
+      </article>
+
+      <article class="box prop" id="c-energie">
+        <p class="box-title">Énergie déposée par un faisceau</p>
+        <p>Un faisceau de puissance \(\QP\) qui éclaire une surface pendant une durée \(\Qt\) y dépose l’énergie :</p>
+        <div class="formula">\[\QE = \QP \times \Qt\]<p class="formula-units">\(\QE\) en joules (J), \(\QP\) en watts (W), \(\Qt\) en secondes (s)</p></div>
+        <p>Un pointeur de 200 mW qui éclaire un tableau pendant 2 s y dépose \(\QE = 0{,}200 \times 2 = 0{,}400\ \mathrm{J}\).</p>
+      </article>
+
+      <article class="box def wide" id="c-laser">
+        <p class="box-title">2. Caractéristiques de la lumière émise par un laser</p>
+        <ul class="steps-list">
+          <li>La lumière émise par un laser est <b>pratiquement monochromatique</b> : une seule longueur d’onde.</li>
+          <li>Le faisceau laser est <b>directif</b> (il diverge très peu) et il concentre une <b>grande quantité d’énergie</b> sur une petite surface.</li>
+          <li>Les lasers ont des champs d’application très variés (lecture optique, télécommunications, chirurgie, découpe), qui dépendent entre autres de leur irradiance, qui peut atteindre \(10^{12}\ \mathrm{W\cdot cm^{-2}}\), soit \(10^{16}\ \mathrm{W\cdot m^{-2}}\) (\(1\ \mathrm{cm^2} = 10^{-4}\ \mathrm{m^2}\)).</li>
+          <li>Le laser fait l’objet d’une réglementation précise en matière de sécurité et doit posséder une <b>étiquette</b> présentant ses principales caractéristiques et sa <b>classe</b>.</li>
+        </ul>
+        <figure class="fig-wrap" data-fig="etiquette"></figure>
+        <table class="fit">
+          <thead><tr><th>Classe</th><th>Danger (norme NF EN 60825-1)</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>sans danger dans les conditions normales d’utilisation</td></tr>
+            <tr><td>2</td><td>visible, P ≤ 1 mW : le réflexe de fermer les yeux protège</td></tr>
+            <tr><td>3R</td><td>P ≤ 5 mW : vision directe du faisceau à éviter</td></tr>
+            <tr><td>3B (« III B »)</td><td>P ≤ 500 mW : vision directe dangereuse, même brève</td></tr>
+            <tr><td>4</td><td>P &gt; 500 mW : dangereux pour l’œil et la peau, même par réflexion diffuse ; risque d’incendie</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="box method" id="c-panneau">
+        <p class="box-title">Méthode : rendement d’un panneau photovoltaïque</p>
+        <ol class="steps-list">
+          <li>Puissance électrique délivrée (utile) : \(\QPel = \Qu \times \QI\) (chapitre 7).</li>
+          <li>Puissance lumineuse reçue : \(\QPlum = \QIr \times \QS\), surface en m².</li>
+          <li>Rendement (chapitre 1) : \(\Qeta = \dfrac{\QPel}{\QPlum}\), sans unité, souvent en %.</li>
+        </ol>
+      </article>
+
+      <article class="box warning" id="c-erreurs">
+        <p class="box-title">Les erreurs fréquentes</p>
+        <ul class="steps-list">
+          <li>Oublier de convertir les nm en m (\(10^{-9}\)) ou les mm en m (\(10^{-3}\)) avant de calculer.</li>
+          <li>Calculer l’aire du faisceau avec le diamètre au lieu du rayon : \(\QS = \pi \Qr^2\), pas \(\pi \Qdist^2\).</li>
+          <li>Garder la température en °C dans la loi de Wien : elle doit être en kelvins.</li>
+          <li>Croire que la célérité change avec le domaine : dans le vide, toutes les ondes électromagnétiques vont à \(\Qcel\).</li>
+        </ul>
+      </article>
+
+      <aside class="box def" id="videos">
+        <p class="box-title">Les vidéos du cours</p>
+        <ul class="video-links">
+          <li><a href="https://www.youtube.com/results?search_query=spectre+ondes+%C3%A9lectromagn%C3%A9tiques+domaines+longueur+d%27onde+lyc%C3%A9e"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10.3 9.3v5.4l4.5-2.7z"/></svg><span>Le spectre électromagnétique<small>Partie I · recherche YouTube</small></span></a></li>
+          <li><a href="https://www.youtube.com/results?search_query=loi+de+Wien+spectre+continu+spectre+de+raies+premi%C3%A8re"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10.3 9.3v5.4l4.5-2.7z"/></svg><span>Loi de Wien, spectres continus et de raies<small>Partie II · recherche YouTube</small></span></a></li>
+          <li><a href="https://www.youtube.com/results?search_query=laser+irradiance+calcul+STI2D"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10.3 9.3v5.4l4.5-2.7z"/></svg><span>Laser et irradiance<small>Partie III · recherche YouTube</small></span></a></li>
+        </ul>
+      </aside>
     </div>
   </section>
 
-  <section>
-    <h2>Quiz</h2>
-    <div class="quiz">
-      <div class="q" data-answer="3">
-        <p>Parmi ces rayonnements, lequel a la plus grande fréquence ?</p>
-        <ol class="choices"><li>infrarouge</li><li>radio</li><li>visible</li><li>rayons X</li></ol>
-        <p class="explain">Ordre croissant : radio, IR, visible, UV, X, gamma.</p>
+  <!-- ===================================================== 2. EXEMPLES -->
+  <section class="step" id="exemples">
+    <header class="step-head">
+      <span class="step-badge" aria-hidden="true">2</span>
+      <div>
+        <h2>Exemples concrets</h2>
+        <p>Les exercices du chapitre, puis de nouveaux exercices dans le même esprit, résolus pas à pas. Cherche d’abord sur une feuille, puis ouvre la solution. Donnée pour tous : \(\Qcel = 3{,}00\times 10^{8}\ \mathrm{m\cdot s^{-1}}\).</p>
       </div>
-      <div class="q" data-answer="1">
-        <p>La lumière visible correspond à des longueurs d'onde d'environ :</p>
-        <ol class="choices"><li>400 à 800 m</li><li>400 à 800 nm</li><li>4 à 8 mm</li><li>400 à 800 pm</li></ol>
-        <p class="explain">Du violet (400 nm) au rouge (800 nm).</p>
+    </header>
+
+    <h3 class="part-title"><span class="roman">A.</span> La fiche d’exercices du chapitre</h3>
+    <div class="bento">
+      <article class="box example" id="ex-1">
+        <p class="box-title">Exercice 1 : deux ampoules</p>
+        <p>On souhaite comparer les spectres de deux ampoules.</p>
+        <figure class="fig-wrap" data-fig="halogene"></figure>
+        <figure class="fig-wrap" data-fig="fluo"></figure>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>S’agit-il de spectres de raies ou de spectres continus ?</li>
+          <li>Pour chaque ampoule, préciser si la lumière est monochromatique ou polychromatique.</li>
+          <li>Préciser à quel type de lampe (lampe spectrale ou lampe à corps solide chauffé) correspond chaque ampoule.</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>Ampoule halogène : l’intensité n’est jamais nulle de 400 nm à 800 nm, c’est un <b>spectre continu</b>. Ampoule fluocompacte : quelques pics fins séparés par une intensité presque nulle, c’est un <b>spectre de raies</b>.</li>
+              <li>Les deux lumières sont <b>polychromatiques</b> : l’halogène émet toutes les longueurs d’onde du visible, la fluocompacte plusieurs raies (405, 436, 545, 612 nm…). Une lumière monochromatique n’aurait qu’une seule raie.</li>
+              <li>Halogène : lampe à <b>corps solide chauffé</b> (filament de tungstène). Fluocompacte : <b>lampe spectrale</b> (vapeur de mercure, un gaz chaud, dont les raies UV sont converties en lumière visible par une poudre fluorescente).</li>
+            </ol>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example" id="ex-2">
+        <p class="box-title">Exercice 2 : loi de Wien</p>
+        <p>On considère l’intensité émise par deux corps chauds (1) et (2) en fonction de la longueur d’onde.</p>
+        <figure class="fig-wrap" data-fig="wienEx"></figure>
+        <p>La loi de Wien établit une relation entre la longueur d’onde correspondant au maximum d’intensité émise \(\Qlmax\) (en m) et la température \(\QT\) (en K) du corps chaud : \(\Qlmax = \dfrac{B}{\QT}\) avec \(B = 2{,}90\times 10^{-3}\ \mathrm{m\cdot K}\).</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Déterminer \(\Qlmax\) du corps (1).</li>
+          <li>En déduire sa température.</li>
+          <li>Comparer la température du corps (1) et celle du corps (2) en justifiant.</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <figure class="fig-wrap" data-fig="wienExSol"></figure>
+            <ol class="steps-list">
+              <li>On lit l’abscisse du sommet de la courbe (1) : \(\Qlmax \approx 725\ \mathrm{nm} = 7{,}25\times 10^{-7}\ \mathrm{m}\).</li>
+              <li>\(\QT = \dfrac{B}{\Qlmax}\), soit \(\QT = \dfrac{2{,}90\times 10^{-3}}{7{,}25\times 10^{-7}} = 4{,}00\times 10^{3}\ \mathrm{K}\) (4 000 K).</li>
+              <li>Le maximum de la courbe (2) est vers 967 nm, à une longueur d’onde plus grande : \(\QT_2 = \dfrac{2{,}90\times 10^{-3}}{9{,}67\times 10^{-7}} \approx 3{,}00\times 10^{3}\ \mathrm{K}\). Comme \(\Qlmax\) et \(\QT\) varient en sens inverse, le corps (1) est <b>plus chaud</b> que le corps (2).</li>
+            </ol>
+            <p class="formula-units">Remarque : sur le document, les deux courbes ne sont pas à la même échelle. À la même échelle, le maximum du corps (1) serait \(\left(\frac{4\,000}{3\,000}\right)^5 \approx 4{,}2\) fois plus haut que celui du corps (2).</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example" id="ex-3">
+        <p class="box-title">Exercice 3 : laser de chirurgie</p>
+        <p>Un laser à diode utilisé en chirurgie émet un rayonnement monochromatique de longueur d’onde dans le vide \(\Qlambda = 810\ \mathrm{nm}\). La puissance du faisceau émis est de 10 mW et la durée de tir est réglable de 0,01 s à 100 s. Le faisceau laser obtenu a une forme circulaire et un diamètre de 3 mm.</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Quelles sont les deux principales caractéristiques d’un faisceau laser ?</li>
+          <li>Quelle est la fréquence de cette radiation ?</li>
+          <li>Calculer la puissance émise par unité de surface (irradiance), en W/m².</li>
+          <li>Calculer l’énergie, en J, déposée sur la peau d’un patient en 20 s.</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>La lumière est <b>pratiquement monochromatique</b> et le faisceau est <b>directif</b> (il concentre une grande énergie sur une petite surface).</li>
+              <li>\(\Qnu = \dfrac{\Qcel}{\Qlambda} = \dfrac{3{,}00\times 10^{8}}{8{,}10\times 10^{-7}} = 3{,}70\times 10^{14}\ \mathrm{Hz}\). Avec 810 nm &gt; 800 nm, c’est de l’<b>infrarouge</b> : un faisceau invisible, donc dangereux.</li>
+              <li>\(\Qr = 1{,}5\ \mathrm{mm} = 1{,}5\times 10^{-3}\ \mathrm{m}\), \(\QS = \pi \Qr^2 = 7{,}07\times 10^{-6}\ \mathrm{m^2}\), puis \(\QIr = \dfrac{\QP}{\QS} = \dfrac{0{,}010}{7{,}07\times 10^{-6}} = 1{,}41\times 10^{3}\ \mathrm{W\cdot m^{-2}}\).</li>
+              <li>\(\QE = \QP \times \Qt = 0{,}010 \times 20 = 0{,}20\ \mathrm{J}\).</li>
+            </ol>
+            <p class="formula-units">La donnée de la fiche « c = 3.10 8 m/s » se lit \(3\times 10^{8}\ \mathrm{m\cdot s^{-1}}\).</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example" id="ex-4">
+        <p class="box-title">Exercice 4 : le laser en ophtalmologie</p>
+        <p>Des lasers sont utilisés en médecine ophtalmologique. Ces lasers ont une longueur d’onde \(\Qlambda = 10{,}6\ \mathrm{\mu m}\) et une irradiance \(\QIr = 3{,}4\times 10^{10}\ \mathrm{W\cdot m^{-2}}\). Le faisceau laser est circulaire, de diamètre 2 mm.</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Calculer la fréquence de la radiation émise par ce laser.</li>
+          <li>Donner l’expression littérale permettant de calculer la puissance lumineuse du laser.</li>
+          <li>Calculer la puissance lumineuse du laser.</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>\(\Qlambda = 10{,}6\times 10^{-6}\ \mathrm{m}\), donc \(\Qnu = \dfrac{3{,}00\times 10^{8}}{1{,}06\times 10^{-5}} = 2{,}83\times 10^{13}\ \mathrm{Hz}\) (infrarouge).</li>
+              <li>De \(\QIr = \dfrac{\QP}{\QS}\), on tire \(\QP = \QIr \times \QS = \QIr \times \pi \Qr^2\), avec \(\Qr = \dfrac{\Qdist}{2}\).</li>
+              <li>\(\Qr = 1{,}0\times 10^{-3}\ \mathrm{m}\), \(\QS = \pi \times (1{,}0\times 10^{-3})^2 = 3{,}14\times 10^{-6}\ \mathrm{m^2}\), et \(\QP = 3{,}4\times 10^{10} \times 3{,}14\times 10^{-6} = 1{,}1\times 10^{5}\ \mathrm{W}\), soit environ 107 kW.</li>
+            </ol>
+            <p class="formula-units">Remarque : 107 kW, c’est la puissance d’un moteur de voiture. Elle n’est atteinte que pendant des impulsions extrêmement brèves (puissance crête), l’énergie de chaque tir restant faible. La longueur d’onde de 10,6 µm est celle du laser CO₂, plutôt utilisé en chirurgie de la peau.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example" id="ex-5">
+        <p class="box-title">Exercice 5 : panneaux solaires (numéroté « 4 » sur sa fiche)</p>
+        <p>Un panneau photovoltaïque fixé sur le pont d’un bateau présente les caractéristiques suivantes sous un éclairement optimal de \(1\,000\ \mathrm{W\cdot m^{-2}}\) : dimensions 620 mm × 535 mm ; intensité du courant à puissance maximale 3,0 A ; tension à puissance maximale 20 V.</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Calculer la puissance électrique maximale que peut délivrer le panneau.</li>
+          <li>Calculer la puissance lumineuse reçue par le panneau.</li>
+          <li>En déduire le rendement de ce panneau solaire.</li>
+          <li>Une famille consomme 8 000 kWh d’électricité par an. Elle décide de poser ces panneaux sur le toit de sa maison pour couvrir 50 % de ses besoins. Calculer le nombre de panneaux à poser.</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>\(\QPel = \Qu \times \QI = 20 \times 3{,}0 = 60\ \mathrm{W}\).</li>
+              <li>\(\QS = 0{,}620 \times 0{,}535 = 0{,}332\ \mathrm{m^2}\), donc \(\QPlum = \QIr \times \QS = 1\,000 \times 0{,}3317 = 332\ \mathrm{W}\).</li>
+              <li>\(\Qeta = \dfrac{\QPel}{\QPlum} = \dfrac{60}{331{,}7} = 0{,}181\), soit <b>18,1 %</b>.</li>
+              <li>Il manque une donnée dans l’énoncé : l’énergie produite par un panneau en un an, qui dépend de l’ensoleillement. On suppose 1 000 h par an de fonctionnement à pleine puissance (ordre de grandeur en France). Besoin : \(50\ \% \times 8\,000 = 4\,000\ \mathrm{kWh}\). Un panneau produit \(\QE = \QP \times \Qt = 60\ \mathrm{W} \times 1\,000\ \mathrm{h} = 60\ \mathrm{kWh}\). Nombre de panneaux : \(\dfrac{4\,000}{60} = 66{,}7\), donc <b>67 panneaux</b> (on arrondit au-dessus), soit environ 22 m² de toit.</li>
+            </ol>
+          </div>
+        </details>
+      </article>
+    </div>
+
+    <h3 class="part-title"><span class="roman">B.</span> Exercice d’application : le pointeur laser</h3>
+    <div class="bento">
+      <article class="box example wide" id="ex-app">
+        <p class="box-title">Exercice d’application (fiches 1 et 2, identiques)</p>
+        <p>Le tableau ci-dessous donne une partie des caractéristiques d’un pointeur laser.</p>
+        <table class="fit">
+          <tbody>
+            <tr><td>Puissance</td><td>200 mW</td></tr>
+            <tr><td>Longueur d’onde</td><td>532 nm</td></tr>
+            <tr><td>Diamètre du faisceau</td><td>2 mm</td></tr>
+            <tr><td>Matériel</td><td>cuivre</td></tr>
+            <tr><td>Dimensions</td><td>13 mm × 147 mm</td></tr>
+            <tr><td>Distance d’émission</td><td>7 km</td></tr>
+            <tr><td>Classe</td><td>III B</td></tr>
+          </tbody>
+        </table>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Quelle est la longueur d’onde du rayonnement émis par le laser ?</li>
+          <li>En déduire sa fréquence \(\Qnu\).</li>
+          <li>Quelle est la puissance \(\QP\) du rayonnement ?</li>
+          <li>Lorsque le laser est pointé perpendiculairement sur une surface très proche, quelle est l’aire de la tache lumineuse ?</li>
+          <li>En déduire l’irradiance \(\QIr\) en W·m⁻² de ce rayonnement.</li>
+          <li>Ce faisceau laser pointe un tableau. Calculer l’énergie déposée sur le tableau en 2 s.</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>\(\Qlambda = 532\ \mathrm{nm} = 5{,}32\times 10^{-7}\ \mathrm{m}\) : lumière visible verte.</li>
+              <li>\(\Qnu = \dfrac{\Qcel}{\Qlambda} = \dfrac{3{,}00\times 10^{8}}{5{,}32\times 10^{-7}} = 5{,}64\times 10^{14}\ \mathrm{Hz}\).</li>
+              <li>\(\QP = 200\ \mathrm{mW} = 0{,}200\ \mathrm{W}\).</li>
+              <li>Près du laser, la tache a le diamètre du faisceau : \(\Qr = 1\ \mathrm{mm} = 1{,}00\times 10^{-3}\ \mathrm{m}\), \(\QS = \pi \Qr^2 = 3{,}14\times 10^{-6}\ \mathrm{m^2}\) (3,14 mm²).</li>
+              <li>\(\QIr = \dfrac{\QP}{\QS} = \dfrac{0{,}200}{3{,}14\times 10^{-6}} = 6{,}37\times 10^{4}\ \mathrm{W\cdot m^{-2}}\) : environ 64 fois l’irradiance du Soleil.</li>
+              <li>\(\QE = \QP \times \Qt = 0{,}200 \times 2 = 0{,}400\ \mathrm{J}\).</li>
+            </ol>
+            <p class="formula-units">Le matériel, les dimensions et la distance d’émission ne servent à rien : un énoncé peut donner des données inutiles. Classe III B (notée 3B aujourd’hui) : la vision directe du faisceau est dangereuse.</p>
+          </div>
+        </details>
+      </article>
+    </div>
+
+    <h3 class="part-title"><span class="roman">C.</span> Nouveaux exercices, dans le même esprit</h3>
+    <div class="bento">
+      <article class="box example" id="ex-n1">
+        <p class="box-title">Nouveau 1 : le four à micro-ondes et la box Wi-Fi</p>
+        <p>Un four à micro-ondes émet une onde électromagnétique de fréquence \(\Qnu = 2{,}45\ \mathrm{GHz}\). Une box Wi-Fi émet aussi sur la bande des 5 GHz.</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Calculer la longueur d’onde de l’onde du four, en cm.</li>
+          <li>À quel domaine appartient-elle ?</li>
+          <li>Calculer la longueur d’onde de la box à 5 GHz.</li>
+          <li>Les deux ondes se propagent-elles à la même vitesse dans l’air ? Justifier.</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>\(\Qnu = 2{,}45\times 10^{9}\ \mathrm{Hz}\), \(\Qlambda = \dfrac{\Qcel}{\Qnu} = \dfrac{3{,}00\times 10^{8}}{2{,}45\times 10^{9}} = 0{,}122\ \mathrm{m} = 12{,}2\ \mathrm{cm}\).</li>
+              <li>1 mm &lt; 12,2 cm &lt; 1 m : domaine des <b>micro-ondes</b>.</li>
+              <li>\(\Qlambda = \dfrac{3{,}00\times 10^{8}}{5{,}00\times 10^{9}} = 0{,}0600\ \mathrm{m} = 6{,}00\ \mathrm{cm}\).</li>
+              <li>Oui : toutes les ondes électromagnétiques ont la même célérité \(\Qcel = 3{,}00\times 10^{8}\ \mathrm{m\cdot s^{-1}}\) dans le vide, et presque la même dans l’air. Seules la fréquence et la longueur d’onde changent.</li>
+            </ol>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example" id="ex-n2">
+        <p class="box-title">Nouveau 2 : la couleur des étoiles</p>
+        <p>Dans la constellation d’Orion, l’étoile Bételgeuse a une température de surface de 3 500 K et l’étoile Rigel de 12 000 K. Le Soleil a une température de surface de 5 800 K.</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Calculer \(\Qlmax\) pour chacune des trois étoiles, en nm.</li>
+          <li>Préciser le domaine de chaque \(\Qlmax\).</li>
+          <li>Justifier que Bételgeuse paraît rouge et Rigel bleutée.</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>\(\Qlmax = \dfrac{B}{\QT}\) : Bételgeuse \(\dfrac{2{,}90\times 10^{-3}}{3\,500} = 8{,}29\times 10^{-7}\ \mathrm{m} = 829\ \mathrm{nm}\) ; Soleil \(500\ \mathrm{nm}\) ; Rigel \(\dfrac{2{,}90\times 10^{-3}}{12\,000} = 2{,}42\times 10^{-7}\ \mathrm{m} = 242\ \mathrm{nm}\).</li>
+              <li>Bételgeuse : 829 nm &gt; 800 nm, <b>infrarouge</b> ; Soleil : <b>visible</b> ; Rigel : 242 nm &lt; 400 nm, <b>ultraviolet</b>.</li>
+              <li>Le spectre de Bételgeuse culmine juste après le rouge : dans le visible, elle émet surtout du rouge. Celui de Rigel culmine dans l’UV : dans le visible, elle émet davantage de bleu et de violet que de rouge. Plus une étoile est chaude, plus son spectre s’enrichit vers le violet.</li>
+            </ol>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example" id="ex-n3">
+        <p class="box-title">Nouveau 3 : le laser de découpe industrielle</p>
+        <p>Un laser CO₂ de découpe de tôles émet un rayonnement de longueur d’onde \(\Qlambda = 10{,}6\ \mathrm{\mu m}\) et de puissance \(\QP = 2{,}0\ \mathrm{kW}\). Sur la tôle, le faisceau est concentré sur un disque de diamètre 0,20 mm.</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>À quel domaine appartient ce rayonnement ? En déduire un danger particulier.</li>
+          <li>Calculer l’irradiance sur la tôle, en W·m⁻² puis en W·cm⁻².</li>
+          <li>Comparer à l’irradiance maximale des lasers donnée dans le cours.</li>
+          <li>Calculer l’énergie déposée en 3,0 s.</li>
+          <li>À quelle classe appartient ce laser ?</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>\(10{,}6\ \mathrm{\mu m} = 1{,}06\times 10^{-5}\ \mathrm{m}\), entre 800 nm et 1 mm : <b>infrarouge</b>. Le faisceau est invisible : on ne le voit pas et l’œil ne se ferme pas par réflexe.</li>
+              <li>\(\Qr = 0{,}10\ \mathrm{mm} = 1{,}0\times 10^{-4}\ \mathrm{m}\), \(\QS = \pi \Qr^2 = 3{,}14\times 10^{-8}\ \mathrm{m^2}\), \(\QIr = \dfrac{2\,000}{3{,}14\times 10^{-8}} = 6{,}37\times 10^{10}\ \mathrm{W\cdot m^{-2}}\). Comme \(1\ \mathrm{m^2} = 10^{4}\ \mathrm{cm^2}\) : \(\QIr = 6{,}37\times 10^{6}\ \mathrm{W\cdot cm^{-2}}\).</li>
+              <li>\(6{,}37\times 10^{6}\ \mathrm{W\cdot cm^{-2}}\) est bien inférieur à \(10^{12}\ \mathrm{W\cdot cm^{-2}}\) : cette valeur reste dans la gamme des lasers.</li>
+              <li>\(\QE = \QP \times \Qt = 2\,000 \times 3{,}0 = 6{,}0\times 10^{3}\ \mathrm{J}\) (6,0 kJ).</li>
+              <li>\(\QP = 2{,}0\ \mathrm{kW} &gt; 500\ \mathrm{mW}\) : <b>classe 4</b>, dangereux même par réflexion, risque de brûlure et d’incendie.</li>
+            </ol>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example" id="ex-n4">
+        <p class="box-title">Nouveau 4 : la lampe de bureau à LED blanche</p>
+        <p>Voici le spectre de la lumière d’une lampe de bureau à LED blanche.</p>
+        <figure class="fig-wrap" data-fig="led"></figure>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>S’agit-il d’un spectre de raies ou d’un spectre continu ?</li>
+          <li>La lumière est-elle monochromatique ou polychromatique ?</li>
+          <li>Lire la longueur d’onde du pic le plus intense. À quelle couleur correspond-il ?</li>
+          <li>Comparer avec le spectre de l’ampoule halogène de l’exercice 1 : pourquoi la LED chauffe-t-elle beaucoup moins ?</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>L’intensité n’est jamais nulle de 400 nm à 800 nm : c’est un <b>spectre continu</b> (avec un pic étroit).</li>
+              <li><b>Polychromatique</b> : toutes les couleurs du visible sont présentes.</li>
+              <li>Le pic est vers 450 nm : du <b>bleu</b>. C’est la lumière de la LED bleue ; la large bande jaune vient du luminophore qui l’entoure.</li>
+              <li>Le spectre de la LED s’arrête presque vers 750 nm : elle n’émet pas d’infrarouge. L’halogène, un solide chaud, a son maximum d’émission dans l’infrarouge (loi de Wien) : une grande partie de sa puissance part en chaleur. La LED n’est pas un corps chauffé.</li>
+            </ol>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example" id="ex-n5">
+        <p class="box-title">Nouveau 5 : le panneau du camping-car</p>
+        <p>Un panneau photovoltaïque posé sur le toit d’un camping-car mesure 1 200 mm × 540 mm. Sous un éclairement de \(1\,000\ \mathrm{W\cdot m^{-2}}\), il délivre un courant de 5,5 A sous une tension de 18 V.</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Calculer la puissance électrique délivrée.</li>
+          <li>Calculer la puissance lumineuse reçue, puis le rendement du panneau.</li>
+          <li>Calculer l’énergie électrique produite pendant 5 h de plein soleil, en Wh.</li>
+          <li>Le camping-car consomme 1,2 kWh par jour. Combien de panneaux faut-il installer ?</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>\(\QPel = \Qu \times \QI = 18 \times 5{,}5 = 99\ \mathrm{W}\).</li>
+              <li>\(\QS = 1{,}200 \times 0{,}540 = 0{,}648\ \mathrm{m^2}\), \(\QPlum = 1\,000 \times 0{,}648 = 648\ \mathrm{W}\), \(\Qeta = \dfrac{99}{648} = 0{,}153\), soit <b>15,3 %</b>.</li>
+              <li>\(\QE = \QPel \times \Qt = 99 \times 5 = 495\ \mathrm{Wh}\).</li>
+              <li>\(\dfrac{1\,200}{495} = 2{,}42\) : il faut <b>3 panneaux</b> (2 ne suffisent pas).</li>
+            </ol>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example" id="ex-n6">
+        <p class="box-title">Nouveau 6 : le pointeur de présentation</p>
+        <p>Un pointeur de présentation de classe 2 émet une lumière rouge de longueur d’onde 650 nm, avec une puissance de 1,0 mW et un faisceau de diamètre 1,0 mm.</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Calculer la fréquence de la radiation.</li>
+          <li>Calculer l’irradiance du faisceau et la comparer à celle du Soleil (1 000 W·m⁻²).</li>
+          <li>Le réflexe de fermer les yeux prend 0,25 s. Calculer l’énergie reçue par l’œil pendant ce temps.</li>
+          <li>Pourquoi un pointeur de 200 mW (classe 3B) est-il interdit dans une salle de cours ?</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>\(\Qnu = \dfrac{3{,}00\times 10^{8}}{6{,}50\times 10^{-7}} = 4{,}62\times 10^{14}\ \mathrm{Hz}\).</li>
+              <li>\(\Qr = 5{,}0\times 10^{-4}\ \mathrm{m}\), \(\QS = \pi \Qr^2 = 7{,}85\times 10^{-7}\ \mathrm{m^2}\), \(\QIr = \dfrac{1{,}0\times 10^{-3}}{7{,}85\times 10^{-7}} = 1{,}27\times 10^{3}\ \mathrm{W\cdot m^{-2}}\) : environ 1,3 fois le Soleil, sur une toute petite tache.</li>
+              <li>\(\QE = \QP \times \Qt = 1{,}0\times 10^{-3} \times 0{,}25 = 2{,}5\times 10^{-4}\ \mathrm{J}\).</li>
+              <li>Avec 200 fois plus de puissance, l’irradiance et l’énergie reçue en 0,25 s sont 200 fois plus grandes : le réflexe ne protège plus l’œil, la vision directe est dangereuse.</li>
+            </ol>
+          </div>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================================================== 3. MANIPULER -->
+  <section class="step" id="manipuler">
+    <header class="step-head">
+      <span class="step-badge" aria-hidden="true">3</span>
+      <div>
+        <h2>Manipuler</h2>
+        <p>Bouge les curseurs et prédis le résultat avant de regarder. Les couleurs sont celles du cours.</p>
       </div>
-      <div class="q" data-answer="0">
-        <p>Si la longueur d'onde est divisée par 2, l'énergie d'un photon est :</p>
-        <ol class="choices"><li>multipliée par 2</li><li>divisée par 2</li><li>inchangée</li><li>multipliée par 4</li></ol>
-        <p class="explain">\(E = hc/\lambda\).</p>
+    </header>
+    <div class="bento">
+      <div class="widget" id="w-spectre">
+        <p class="widget-title">Fréquence et longueur d’onde : \(\Qnu = \dfrac{\Qcel}{\Qlambda}\)</p>
+        <p class="hint">La fréquence est inversement proportionnelle à la longueur d’onde. La bande colorée est le visible, entre les ultraviolets et les infrarouges.</p>
+        <div class="lab">
+          <div class="lab-stage">
+            <canvas class="plot tall" aria-label="Fréquence, en 10 puissance 14 hertz, en fonction de la longueur d’onde, en nanomètres : une courbe décroissante, avec le domaine visible coloré entre 400 et 800 nanomètres"></canvas>
+            <ul class="legend">
+              <li><i style="background: var(--q-f)"></i><span>fréquence \(\Qnu = \dfrac{\Qcel}{\Qlambda}\)</span></li>
+            </ul>
+          </div>
+          <div class="lab-side">
+            <div class="lab-formula">\(\Qnu = \dfrac{\Qcel}{\Qlambda}\)</div>
+            <div class="sliders">
+              <div class="slider" style="--tone: var(--q-lambda)">
+                <div class="slider-top"><label class="name" for="sl-l">Longueur d’onde \(\Qlambda\)</label><span><output class="v-l" for="sl-l"></output> nm</span></div>
+                <input id="sl-l" type="range" data-k="l" min="200" max="1200" step="1" value="532">
+              </div>
+            </div>
+            <div>
+              <p class="presets-label">Préréglages</p>
+              <div class="presets"></div>
+            </div>
+            <div class="kpis"></div>
+          </div>
+        </div>
       </div>
-      <div class="q" data-answer="2">
-        <p>La célérité d'une onde radio dans le vide est :</p>
-        <ol class="choices"><li>340 m/s</li><li>plus faible que celle de la lumière</li><li>\(3{,}00 \times 10^8\) m/s</li><li>nulle</li></ol>
-        <p class="explain">Toutes les ondes électromagnétiques vont à \(c\) dans le vide.</p>
+
+      <div class="widget" id="w-wien">
+        <p class="widget-title">Loi de Wien : le maximum se déplace avec la température</p>
+        <p class="hint">\(\Qlmax = \dfrac{B}{\QT}\) : quand la température monte, le maximum glisse vers le violet. Chaque courbe est ramenée à son maximum (intensité en unité arbitraire).</p>
+        <div class="lab">
+          <div class="lab-stage">
+            <canvas class="plot tall" aria-label="Intensité relative émise par un corps chaud en fonction de la longueur d’onde, en nanomètres, avec la longueur d’onde du maximum en pointillés et le domaine visible coloré"></canvas>
+            <ul class="legend">
+              <li><i style="background: var(--q-T)"></i><span>intensité émise à la température \(\QT\)</span></li>
+              <li><i style="background: var(--q-lambda)"></i><span>\(\Qlmax = \dfrac{B}{\QT}\)</span></li>
+            </ul>
+          </div>
+          <div class="lab-side">
+            <div class="lab-formula">\(\Qlmax = \dfrac{2{,}90\times 10^{-3}}{\QT}\)</div>
+            <div class="sliders">
+              <div class="slider" style="--tone: var(--q-T)">
+                <div class="slider-top"><label class="name" for="sl-T">Température \(\QT\)</label><span><output class="v-T" for="sl-T"></output> K</span></div>
+                <input id="sl-T" type="range" data-k="T" min="1000" max="12000" step="100" value="5800">
+              </div>
+            </div>
+            <div>
+              <p class="presets-label">Préréglages</p>
+              <div class="presets"></div>
+            </div>
+            <div class="kpis"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="widget" id="w-laser">
+        <p class="widget-title">Irradiance d’un faisceau laser : \(\QIr = \dfrac{\QP}{\QS}\)</p>
+        <p class="hint">À puissance égale, un faisceau deux fois plus fin a une irradiance quatre fois plus grande : \(\QS = \pi \Qr^2\). Le pointillé gris est l’irradiance du Soleil de midi.</p>
+        <div class="lab">
+          <div class="lab-stage">
+            <canvas class="plot tall" aria-label="Irradiance, en kilowatts par mètre carré, en fonction du diamètre du faisceau, en millimètres : une courbe qui décroît très vite, avec l’irradiance du Soleil en pointillés"></canvas>
+            <ul class="legend">
+              <li><i style="background: var(--q-Is)"></i><span>irradiance \(\QIr = \dfrac{\QP}{\pi \Qr^2}\)</span></li>
+              <li><i style="background: var(--muted)"></i><span>Soleil : 1 kW·m⁻²</span></li>
+            </ul>
+          </div>
+          <div class="lab-side">
+            <div class="lab-formula">\(\QIr = \dfrac{\QP}{\QS}\), \(\QE = \QP \times \Qt\)</div>
+            <div class="sliders">
+              <div class="slider" style="--tone: var(--q-P)">
+                <div class="slider-top"><label class="name" for="sl-P">Puissance \(\QP\)</label><span><output class="v-P" for="sl-P"></output> mW</span></div>
+                <input id="sl-P" type="range" data-k="P" min="1" max="500" step="1" value="200">
+              </div>
+              <div class="slider" style="--tone: var(--q-dist)">
+                <div class="slider-top"><label class="name" for="sl-d">Diamètre \(\Qdist\)</label><span><output class="v-d" for="sl-d"></output> mm</span></div>
+                <input id="sl-d" type="range" data-k="d" min="0.5" max="5" step="0.1" value="2">
+              </div>
+              <div class="slider" style="--tone: var(--q-t)">
+                <div class="slider-top"><label class="name" for="sl-t">Durée \(\Qt\)</label><span><output class="v-t" for="sl-t"></output> s</span></div>
+                <input id="sl-t" type="range" data-k="t" min="0.25" max="30" step="0.25" value="2">
+              </div>
+            </div>
+            <div>
+              <p class="presets-label">Préréglages</p>
+              <div class="presets"></div>
+            </div>
+            <div class="kpis"></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="videos">
-    <h2>Pour aller plus loin en vidéo</h2>
-    <ul class="videos">
-      <li><a href="https://www.youtube.com/results?search_query=spectre+ondes+electromagnetiques+domaines+lycee">Le spectre électromagnétique<small>Recherche YouTube</small></a></li>
-      <li><a href="https://www.youtube.com/results?search_query=energie+photon+E%3Dhf+hc%2Flambda+exercice">Énergie d'un photon E = hf<small>Recherche YouTube</small></a></li>
-      <li><a href="https://www.youtube.com/results?search_query=dangers+laser+UV+rayons+X+protection">Risques des rayonnements<small>Recherche YouTube</small></a></li>
-    </ul>
+  <!-- ===================================================== 4. ENTRAÎNEMENT -->
+  <section class="step" id="entrainement">
+    <header class="step-head">
+      <span class="step-badge" aria-hidden="true">4</span>
+      <div>
+        <h2>Entraînement</h2>
+        <p>Des questions qui se renouvellent à l’infini. Réussis <b>5 réponses de suite du premier coup</b> pour débloquer l’évaluation. Le brouillon et la calculatrice restent à portée de main pendant que tu réponds.</p>
+      </div>
+    </header>
+    <div class="bento work">
+      <div class="widget" id="w-drill"></div>
+      <div class="workspace-host" id="ws-train"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 5. ÉVALUATION -->
+  <section class="step" id="evaluation">
+    <header class="step-head">
+      <span class="step-badge" aria-hidden="true">5</span>
+      <div>
+        <h2>Évaluation</h2>
+        <p>Une copie sur 20 points, corrigée à la fin, sans limite de temps. La calculatrice passe en mode examen : seulement les calculs d’une calculatrice standard.</p>
+      </div>
+    </header>
+    <div class="bento work">
+      <div class="widget exam-card" id="exam"></div>
+      <div class="workspace-host" id="ws-exam"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 6. VALIDATION -->
+  <section class="step" id="validation">
+    <header class="step-head">
+      <span class="step-badge" aria-hidden="true">6</span>
+      <div>
+        <h2>Validation</h2>
+        <p>Au moins 15/20 : le chapitre est validé et le suivant s’ouvre. En dessous : retour à l’entraînement pour une nouvelle série de 5.</p>
+      </div>
+    </header>
+    <div class="widget valid-card" id="validation-card"></div>
   </section>
 </main>
 <script>
 window.addEventListener('DOMContentLoaded', function () {
-  var R = Course.rand, P = Course.pick, A = Course.approx;
-  var DOM = [[-16, -11, 'γ'], [-11, -8, 'X'], [-8, -6.4, 'UV'], [-6.4, -6.1, 'vis.'], [-6.1, -3, 'IR'], [-3, 6, 'radio']];
-  function rgb(nm) { // couleur approchée d'une longueur d'onde visible
-    var r = 0, g = 0, b = 0;
-    if (nm < 440) { r = (440 - nm) / 60; b = 1; } else if (nm < 490) { g = (nm - 440) / 50; b = 1; } else if (nm < 510) { g = 1; b = (510 - nm) / 20; }
-    else if (nm < 580) { r = (nm - 510) / 70; g = 1; } else if (nm < 645) { r = 1; g = (645 - nm) / 65; } else { r = 1; }
-    return 'rgb(' + [r, g, b].map(function (x) { return Math.round(255 * Math.max(0, Math.min(1, x))); }).join(',') + ')';
+  var C = window.CourseCore, CB = window.ChapterBank, Bank = CB.make();
+  /** Nombre à la française, 3 chiffres significatifs (notation scientifique si très grand). */
+  function num(x, sig) { return Math.abs(x) < 1e-12 ? '0' : C.fmtNum(x, sig || 3).replace('-', '−'); }
+  /** Abscisse minimale qui laisse environ 52 px à gauche de l'axe vertical (graduations lisibles sur téléphone). */
+  function leftPad(canvas, x0, x1) { var w = canvas.clientWidth || 600, f = Math.min(0.3, 52 / w); return x0 - f * (x1 - x0) / (1 - f); }
+  /** Bande du visible (400 → 800 nm) en fond d'un graphique dont l'abscisse est λ en nm. */
+  function visible(g, top, alpha) {
+    for (var nm = 400; nm < 800; nm += 5) g.area(function () { return top; }, nm, nm + 5, CB.wlRGB(nm + 2.5), { alpha: alpha || 0.22 });
   }
-  var w = document.getElementById('w-spec'), out = w.querySelector('.readout');
-  var G = Course.plot(w.querySelector('canvas'), { grid: false, axes: false });
-  Course.onInput(w, function (v) {
-    var lam = Math.pow(10, v.l), f = 3e8 / lam, E = 6.63e-34 * f, nm = lam * 1e9;
-    var dom = DOM.filter(function (d) { return v.l >= d[0] && v.l < d[1]; })[0] || DOM[DOM.length - 1];
-    G.draw = function (g) {
-      DOM.forEach(function (d, i) {
-        g.poly([[d[0], 0], [d[0], 1], [d[1], 1], [d[1], 0]], i % 2 ? '--c1' : '--c3', { close: true, fill: true, alpha: d === dom ? 0.45 : 0.15 });
-        if (d[2] !== 'vis.') g.text((d[0] + d[1]) / 2, 0.5, d[2], '--text', { align: 'center', bold: true });
+
+  /* ---------- figures SVG ---------- */
+  document.querySelectorAll('[data-fig]').forEach(function (f) { f.innerHTML = CB.FIG[f.getAttribute('data-fig')](); });
+
+  var widgets = [];
+  /* ---------- Manipuler 1 : ν = c / λ ---------- */
+  (function () {
+    var w = document.getElementById('w-spectre'), cv = w.querySelector('canvas'), X0 = 200, X1 = 1250, TOP = 15 * 1.45;
+    var G = Course.plot(cv, { xmin: 150, xmax: X1, ymin: -1, ymax: TOP, xlabel: 'λ (nm)', ylabel: 'ν (×10¹⁴ Hz)', positive: true });
+    var kpi = Course.kpis(w.querySelector('.kpis'), [
+      { id: 'nu', label: '<span>Fréquence \\(\\Qnu\\)</span>', tone: '--q-f' },
+      { id: 'dom', label: '<span>Domaine</span>', tone: '--q-lambda' },
+      { id: 'col', label: '<span>Couleur perçue</span>', tone: '--accent' }
+    ]);
+    Course.presets(w.querySelector('.presets'), [
+      { label: 'Application · pointeur vert 532 nm', values: { l: 532 } },
+      { label: 'Exercice 3 · laser de chirurgie 810 nm', values: { l: 810 } },
+      { label: 'Lampe UV 365 nm', values: { l: 365 } }
+    ]);
+    Course.onInput(w, function (v) {
+      var l = v.l, nu = CB.CEL / (l * 1e-9), d = CB.domaine(l * 1e-9), col = CB.couleur(l);
+      w.querySelector('.v-l').textContent = num(l, 4);
+      G.draw = function (g) {
+        visible(g, TOP, 0.2);
+        // noms des domaines en bas, loin des boutons de zoom (coin en haut à droite)
+        g.text(300, TOP * 0.06, 'UV', '--muted', { align: 'center', size: 12.5, bold: true, halo: true });
+        g.text(600, TOP * 0.06, 'visible', '--muted', { align: 'center', size: 12.5, bold: true, halo: true });
+        g.text(900, TOP * 0.06, 'IR', '--muted', { align: 'center', size: 12.5, bold: true, halo: true });
+        g.fn(function (x) { return 3000 / x; }, '--q-f', { width: 2.4, from: X0, to: X1 });
+        var y = 3000 / l;
+        g.seg(l, 0, l, y, '--q-lambda', { dash: [4, 4], width: 1.6 });
+        g.seg(X0, y, l, y, '--muted', { dash: [4, 4], width: 1.3 });
+        g.point(l, y, '--q-f', null, { r: 6.5 });
+        var right = l < 800;
+        g.text(l, y, 'ν = ' + num(nu) + ' Hz', '--text', { align: right ? 'left' : 'right', dx: right ? 10 : -10, dy: -12, baseline: 'bottom', size: 12.5, bold: true, halo: true });
+      };
+      G.redraw({ xmin: leftPad(cv, X0, X1), xmax: X1, ymin: -TOP * 0.07, ymax: TOP });
+      kpi({
+        nu: { value: num(nu), unit: 'Hz', sub: '3,00 × 10⁸ ÷ ' + num(l, 4) + ' × 10⁻⁹' },
+        dom: { value: d.id === 'vis' ? 'visible' : d.short, unit: '', sub: d.lim },
+        col: { value: col || 'invisible', unit: '', sub: col ? 'entre 400 et 800 nm' : 'hors du visible : l’œil ne le voit pas' }
       });
-      var grad = g.ctx.createLinearGradient(g.X(-6.4), 0, g.X(-6.1), 0);
-      for (var q = 0; q <= 10; q++) grad.addColorStop(q / 10, rgb(Math.pow(10, -6.4 + 0.03 * q) * 1e9));
-      g.ctx.fillStyle = grad; g.ctx.fillRect(g.X(-6.4), g.Y(1), g.X(-6.1) - g.X(-6.4), g.Y(0) - g.Y(1));
-      g.text(-6.25, 1.25, 'visible', '--text', { align: 'center' });
-      g.seg(v.l, -0.25, v.l, 1.4, '--ko', { width: 2.5 });
-      var SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
-      var ticks = g.w < 520 ? [-15, -9, -3, 3] : [-15, -12, -9, -6, -3, 0, 3, 6];
-      ticks.forEach(function (t) { var e = String(t).split('').map(function (ch) { return SUP[ch]; }).join('');
-        g.text(t, -0.45, '10' + e + ' m', '--muted', { align: 'center', size: 12 }); });
-    };
-    G.redraw({ xmin: -16, xmax: 6, ymin: -0.7, ymax: 1.5 });
-    var lamTxt = nm < 1e3 ? Course.fmt(nm, 2) + ' nm' : lam < 1 ? Course.fmt(lam * 1000, 3) + ' mm' : Course.fmt(lam, 3) + ' m';
-    out.textContent = 'λ = ' + lamTxt + '   domaine : ' + (dom[2] === 'vis.' ? 'visible' : dom[2]) +
-      '\nf = c / λ = ' + f.toExponential(2).replace('.', ',').replace('e+', ' × 10^').replace('e-', ' × 10^-') + ' Hz' +
-      '\nE = h f = ' + E.toExponential(2).replace('.', ',').replace('e+', ' × 10^').replace('e-', ' × 10^-') + ' J = ' + (E / 1.6e-19).toPrecision(3).replace('.', ',') + ' eV';
+    });
+    widgets.push(w);
+  })();
+
+  /* ---------- Manipuler 2 : loi de Wien ---------- */
+  (function () {
+    var w = document.getElementById('w-wien'), cv = w.querySelector('canvas'), X1 = 3200, TOP = 1.45;
+    var G = Course.plot(cv, { xmin: 0, xmax: X1, ymin: -0.1, ymax: TOP, xlabel: 'λ (nm)', ylabel: 'intensité', positive: true });
+    var kpi = Course.kpis(w.querySelector('.kpis'), [
+      { id: 'lm', label: '<span>\\(\\Qlmax = \\dfrac{B}{\\QT}\\)</span>', tone: '--q-lambda' },
+      { id: 'dom', label: '<span>Domaine du maximum</span>', tone: '--q-lambda' },
+      { id: 'th', label: '<span>Température en °C</span>', tone: '--q-T' }
+    ]);
+    Course.presets(w.querySelector('.presets'), [
+      { label: 'Soleil · 5 800 K', values: { T: 5800 } },
+      { label: 'Lampe à filament · 2 800 K', values: { T: 2800 } },
+      { label: 'Exercice 2 · corps (1) 4 000 K', values: { T: 4000 } }
+    ]);
+    Course.onInput(w, function (v) {
+      var T = v.T, lm = CB.lmaxNm(T), d = CB.domaine(lm * 1e-9);
+      w.querySelector('.v-T').textContent = num(T, 5);
+      G.draw = function (g) {
+        visible(g, TOP, 0.2);
+        g.fn(function (x) { return CB.planckNorm(x, T); }, '--q-T', { width: 2.4, from: 20, to: X1 });
+        g.seg(lm, 0, lm, 1, '--q-lambda', { dash: [5, 4], width: 2 });
+        g.point(lm, 1, '--q-T', null, { r: 5.5 });
+        var right = lm < X1 * 0.55;
+        g.text(lm, 1, 'λmax = ' + num(lm) + ' nm', '--text', { align: right ? 'left' : 'right', dx: right ? 10 : -10, dy: -10, baseline: 'bottom', size: 12.5, bold: true, halo: true });
+      };
+      G.redraw({ xmin: leftPad(cv, 0, X1), xmax: X1, ymin: -TOP * 0.07, ymax: TOP });
+      kpi({
+        lm: { value: num(lm), unit: 'nm', sub: '2,90 × 10⁻³ ÷ ' + num(T, 5) + ' K' },
+        dom: { value: d.id === 'vis' ? 'visible' : d.short, unit: '', sub: d.id === 'vis' ? 'couleur ' + CB.couleur(lm) : d.lim },
+        th: { value: num(T - 273, 5), unit: '°C', sub: 'θ = T − 273' }
+      });
+    });
+    widgets.push(w);
+  })();
+
+  /* ---------- Manipuler 3 : irradiance d'un laser ---------- */
+  (function () {
+    var w = document.getElementById('w-laser'), cv = w.querySelector('canvas'), X1 = 6;
+    var G = Course.plot(cv, { xmin: 0, xmax: X1, ymin: -1, ymax: 10, xlabel: 'd (mm)', ylabel: 'I (kW·m⁻²)', positive: true });
+    var kpi = Course.kpis(w.querySelector('.kpis'), [
+      { id: 's', label: '<span>Surface \\(\\QS = \\pi \\Qr^2\\)</span>', tone: '--q-S' },
+      { id: 'i', label: '<span>Irradiance \\(\\QIr\\)</span>', tone: '--q-Is' },
+      { id: 'e', label: '<span>Énergie \\(\\QE = \\QP \\times \\Qt\\)</span>', tone: '--q-E' }
+    ]);
+    Course.presets(w.querySelector('.presets'), [
+      { label: 'Application · pointeur 200 mW, 2 mm, 2 s', values: { P: 200, d: 2, t: 2 } },
+      { label: 'Exercice 3 · chirurgie 10 mW, 3 mm, 20 s', values: { P: 10, d: 3, t: 20 } },
+      { label: 'Nouveau 6 · classe 2, 1 mW, 1 mm, 0,25 s', values: { P: 1, d: 1, t: 0.25 } }
+    ]);
+    Course.onInput(w, function (v) {
+      var P = v.P * 1e-3, r = v.d / 2 * 1e-3, S = Math.PI * r * r, I = P / S, E = P * v.t;
+      var Ik = I / 1000, top = Math.max(Ik * 2, 2.2); // point à mi-hauteur : les boutons de zoom couvrent le coin en haut à droite
+      w.querySelector('.v-P').textContent = num(v.P, 3);
+      w.querySelector('.v-d').textContent = num(v.d, 2);
+      w.querySelector('.v-t').textContent = num(v.t, 4);
+      G.draw = function (g) {
+        g.seg(0, 1, X1, 1, '--muted', { dash: [6, 5], width: 1.6 });
+        g.fn(function (x) { return P / (Math.PI * Math.pow(x / 2 * 1e-3, 2)) / 1000; }, '--q-Is', { width: 2.4, from: 0.05, to: X1 });
+        g.seg(v.d, 0, v.d, Ik, '--q-dist', { dash: [4, 4], width: 1.4 });
+        g.point(v.d, Ik, '--q-Is', null, { r: 6.5 });
+        var right = v.d < X1 * 0.6;
+        g.text(v.d, Ik, 'I = ' + num(I) + ' W·m⁻²', '--text', { align: right ? 'left' : 'right', dx: right ? 12 : -12, dy: 8, baseline: 'top', size: 12.5, bold: true, halo: true });
+      };
+      G.redraw({ xmin: leftPad(cv, 0, X1), xmax: X1, ymin: -top * 0.07, ymax: top });
+      kpi({
+        s: { value: num(S), unit: 'm²', sub: 'soit ' + num(S * 1e6) + ' mm²' },
+        i: { value: num(I), unit: 'W·m⁻²', sub: num(I / 1000) + ' fois le Soleil' },
+        e: { value: num(E), unit: 'J', sub: num(P, 3) + ' W × ' + num(v.t, 4) + ' s' }
+      });
+    });
+    widgets.push(w);
+  })();
+
+  // largeur changée (rotation du téléphone, fenêtre) : on recalcule la marge de gauche
+  var rz;
+  window.addEventListener('resize', function () {
+    clearTimeout(rz);
+    rz = setTimeout(function () { widgets.forEach(function (w) { w.dispatchEvent(new Event('input')); }); }, 150);
   });
 
-  Course.drill('#w-drill', function () {
-    var k = R(0, 3), T = function (q) { return String(q).replace('.', '{,}'); };
-    if (k === 0) { var nm = R(38, 80) * 10, E = 6.63e-34 * 3e8 / (nm * 1e-9);
-      return { html: '<p>Énergie (J) d\'un photon de longueur d\'onde ' + nm + ' nm (\\(h = 6{,}63 \\times 10^{-34}\\) J·s, \\(c = 3{,}00 \\times 10^8\\) m/s) ?</p>', answer: E, tol: A(E, true), explain: '\\(E = hc/\\lambda\\), avec \\(\\lambda\\) en m.' }; }
-    if (k === 1) { var fM = P([88, 100, 900, 2450, 5000]), lam = 3e8 / (fM * 1e6);
-      return { html: '<p>Longueur d\'onde (m) d\'une onde de ' + fM + ' MHz ?</p>', answer: lam, tol: A(lam, true), explain: '\\(\\lambda = c/f\\), avec \\(f\\) en Hz.' }; }
-    if (k === 2) { var nm2 = R(40, 80) * 10, f2 = 3e8 / (nm2 * 1e-9);
-      return { html: '<p>Fréquence (Hz) d\'une lumière de ' + nm2 + ' nm ?</p>', answer: f2, tol: A(f2, true), explain: '\\(f = c/\\lambda\\).' }; }
-    var eJ = R(20, 80) / 10 * 1e-19, eV = eJ / 1.6e-19;
-    return { html: '<p>Convertis \\(' + T(Math.round(eJ * 1e20) / 10) + ' \\times 10^{-19}\\) J en électronvolts (\\(1\\ \\mathrm{eV} = 1{,}60 \\times 10^{-19}\\) J).</p>', answer: eV, tol: A(eV, true), explain: 'On divise par \\(1{,}60 \\times 10^{-19}\\).' };
-  });
+  /* ---------- Entraînement, évaluation, validation ---------- */
+  var train = document.getElementById('ws-train');
+  Course.trainer('#w-drill', Bank.training, { workspace: train });
+  Course.exam('#exam', { build: Bank.exam, count: CB.EXAM_QUESTIONS, workspace: document.getElementById('ws-exam'), trainWorkspace: train });
+  Course.validation('#validation-card');
 });
 </script>
 </body>
