@@ -141,6 +141,15 @@
         ],
         "createdAt": "2026-12-02T16:40:00.000Z",
         "reason": "Claude triage: flagged containers are #w-drill, #exam and #validation-card, empty in static markup and filled by app.js at runtime inside .widget padding; rendered-page detect at 1366x900 and 390x844 reports no cramped padding"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "templates/chapitre-sciences-modele.html"
+        ],
+        "createdAt": "2026-12-02T16:15:04.121Z",
+        "reason": "Claude triage: static-scan false positive, flagged .widget containers (#w-drill, #exam, #validation-card) are empty in source and filled by app.js; rendered-page detect at 1366x900 and 390x844 reports no cramped padding"
       }
     ]
   }

@@ -306,6 +306,41 @@ class SixStepsTests(unittest.TestCase):
                 self.assertIsNone(tree.find(cls="kicker"), "pas de surtitre au-dessus du h1")
 
 
+class TemplateSixStepsTests(SixStepsTests):
+    """Le modèle scientifique respecte les mêmes règles que les chapitres en 6 étapes."""
+    TEMPLATE = ROOT / "templates" / "chapitre-sciences-modele.html"
+    # propres aux chapitres publiés
+    test_chapitres_de_physique_refondus = None
+    test_banque_de_questions_chargee_par_la_page = None
+
+    def six_step_chapters(self):
+        tree = parse(self.TEMPLATE.read_text(encoding="utf-8")).root
+        self.assertTrue(is_six_steps(tree))
+        yield "templates/chapitre-sciences-modele", self.TEMPLATE, tree
+
+    def test_modele_bien_forme_avec_sa_banque(self):
+        src = self.TEMPLATE.read_text(encoding="utf-8")
+        self.assertEqual(parse(src).errors, [])
+        self.assertIn('src="chapitre-sciences-modele.js"', src)
+        self.assertTrue(self.TEMPLATE.with_suffix(".js").exists())
+
+
+class NewChapterSkillTests(unittest.TestCase):
+    SKILL = ROOT / ".claude" / "skills" / "new-chapter" / "SKILL.md"
+
+    def test_frontmatter_et_chemins_cites(self):
+        src = self.SKILL.read_text(encoding="utf-8")
+        head = re.match(r"---\n(.*?)\n---\n", src, re.S)
+        self.assertIsNotNone(head, "frontmatter YAML manquant")
+        self.assertRegex(head.group(1), r"(?m)^name: new-chapter$")
+        self.assertRegex(head.group(1), r"(?m)^description: \S.+$")
+        self.assertIn("$ARGUMENTS", src)
+        for rel in ("templates/chapitre-sciences-modele.html", "templates/chapitre-sciences-modele.js",
+                    "tests/js/modele-sciences.test.js", "scripts/pdf2txt.py", "README.md"):
+            self.assertIn(rel, src)
+            self.assertTrue((ROOT / rel).exists(), rel)
+
+
 class ScriptTests(unittest.TestCase):
     def test_pages_use_existing_course_api(self):
         api = course_api()

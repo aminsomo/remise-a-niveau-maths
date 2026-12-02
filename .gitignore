@@ -5,3 +5,5 @@ __pycache__/
 node_modules
 test-results/
 playwright-report/
+# PDF et textes du professeur (jamais publiés)
+sources/

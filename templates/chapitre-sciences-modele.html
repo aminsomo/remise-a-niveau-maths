@@ -1,0 +1,308 @@
+<!doctype html>
+<!--
+  MODÈLE DE CHAPITRE SCIENTIFIQUE (maths, physique-chimie, ingénierie) — structure en 6 étapes.
+  La page fonctionne telle quelle (exemple factice E = P × Δt) : ouvrir templates/chapitre-sciences-modele.html.
+
+  Pour créer un chapitre :
+    1. copier ce fichier vers <matière>/<slug>.html et chapitre-sciences-modele.js vers <matière>/<slug>.js ;
+    2. remplacer TITRE DU CHAPITRE, MATIÈRE · NIVEAU, « Chapitre N », la description,
+       data-chapter="<matière>/<slug>" et le nom du script de la banque (<slug>.js) ;
+    3. remplacer tout le contenu d'exemple ; garder les classes, les identifiants des 6 sections,
+       #w-drill, #ws-train, #exam, #ws-exam, #validation-card.
+  Supprimer ce commentaire dans la copie.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TITRE DU CHAPITRE · STI2D → Prépa</title>
+<meta name="description" content="MATIÈRE · NIVEAU, chapitre N : notions et formules du chapitre. Cours, exercices corrigés, graphiques à manipuler, entraînement et évaluation sur 20.">
+<link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/core.js"></script>
+<script defer src="../assets/chapters.js"></script>
+<script defer src="../assets/app.js"></script>
+<script defer src="../assets/brouillon.js"></script>
+<script defer src="chapitre-sciences-modele.js"></script>
+</head>
+<body data-root="../" data-chapter="templates/chapitre-sciences-modele">
+<main class="chapter v2">
+  <header class="chapter-head">
+    <h1>TITRE DU CHAPITRE</h1>
+    <p class="lead">Une situation concrète en une ou deux phrases. Dans ce chapitre : les notions et les formules clés, par exemple \(\QE = \QP \times \Qt\).</p>
+    <ul class="meta">
+      <li>MATIÈRE · NIVEAU</li>
+      <li>Chapitre N</li>
+      <li>6 étapes : cours, exemples, manipulation, entraînement, évaluation, validation</li>
+    </ul>
+  </header>
+
+  <!-- ===================================================== 1. COURS
+       Vocabulaire, définitions et notations exacts du PDF de cours. Cartes : .def (violet), .prop,
+       .method (vert), .warning ; .wide = pleine largeur. Chaque carte a un id (liens « À revoir »). -->
+  <section class="step" id="cours">
+    <header class="step-head">
+      <span class="step-badge" aria-hidden="true">1</span>
+      <div>
+        <h2>Cours</h2>
+        <p>Les définitions, les formules et les méthodes, dans l’ordre du cours. Chaque grandeur a sa couleur : énergie en bleu, puissance en rose, durée en ambre.</p>
+      </div>
+    </header>
+
+    <h3 class="part-title"><span class="roman">I.</span> Première partie du cours</h3>
+    <div class="bento">
+      <article class="box def" id="c-notion">
+        <p class="box-title">Une définition</p>
+        <p>La <b>puissance</b> \(\QP\) d’un appareil mesure l’énergie qu’il transfère chaque seconde.</p>
+      </article>
+
+      <article class="box prop" id="c-formule">
+        <p class="box-title">La formule principale</p>
+        <div class="formula">\[\QE = \QP \times \Qt\]<p class="formula-units">\(\QE\) en Wh, \(\QP\) en W, \(\Qt\) en h</p></div>
+        <p>Un radiateur de 1 000 W allumé 3 h transfère \(\QE = 1\,000 \times 3 = 3\,000\ \mathrm{Wh}\).</p>
+      </article>
+
+      <article class="box method" id="c-methode">
+        <p class="box-title">Une méthode</p>
+        <ol class="steps-list">
+          <li>Relever les données et leurs unités.</li>
+          <li>Convertir dans les unités de la formule.</li>
+          <li>Écrire la formule littérale, puis remplacer par les valeurs.</li>
+        </ol>
+      </article>
+
+      <article class="box warning" id="c-erreurs">
+        <p class="box-title">Les erreurs fréquentes</p>
+        <ul class="steps-list">
+          <li>Garder des minutes alors que la durée doit être en heures.</li>
+          <li>Confondre la puissance (W) et l’énergie (Wh).</li>
+        </ul>
+      </article>
+
+      <article class="box prop wide" id="c-tableau">
+        <p class="box-title">Un tableau récapitulatif (pleine largeur)</p>
+        <table class="fit">
+          <thead><tr><th>Grandeur</th><th>Unité</th></tr></thead>
+          <tbody>
+            <tr><td>Puissance \(\QP\)</td><td>watt (W)</td></tr>
+            <tr><td>Énergie \(\QE\)</td><td>wattheure (Wh)</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <aside class="box def" id="videos">
+        <p class="box-title">Les vidéos du cours</p>
+        <ul class="video-links">
+          <li><a href="https://www.youtube.com/results?search_query=%C3%A9nergie+puissance+dur%C3%A9e+lyc%C3%A9e"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10.3 9.3v5.4l4.5-2.7z"/></svg><span>Première vidéo<small>Partie I du cours · recherche YouTube</small></span></a></li>
+          <li><a href="https://www.youtube.com/results?search_query=calculer+une+%C3%A9nergie+en+wattheure"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10.3 9.3v5.4l4.5-2.7z"/></svg><span>Seconde vidéo<small>Partie I du cours · recherche YouTube</small></span></a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================================================== 2. EXEMPLES
+       Tous les exercices des PDF, corrigés pas à pas, puis de nouveaux exercices dans le même esprit. -->
+  <section class="step" id="exemples">
+    <header class="step-head">
+      <span class="step-badge" aria-hidden="true">2</span>
+      <div>
+        <h2>Exemples concrets</h2>
+        <p>Les exercices du chapitre, puis de nouveaux exercices dans le même esprit, résolus pas à pas. Cherche d’abord sur une feuille, puis ouvre la solution.</p>
+      </div>
+    </header>
+
+    <h3 class="part-title"><span class="roman">A.</span> La fiche d’exercices du chapitre</h3>
+    <div class="bento">
+      <article class="box example" id="ex-1">
+        <p class="box-title">Exercice 1 : la bouilloire</p>
+        <p>Une bouilloire de 2 000 W fonctionne pendant 0,5 h.</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Calculer l’énergie transférée.</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>\(\QE = \QP \times \Qt\), soit \(\QE = 2\,000 \times 0{,}5 = 1\,000\ \mathrm{Wh}\).</li>
+            </ol>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example" id="ex-2">
+        <p class="box-title">Exercice 2 : retrouver la puissance</p>
+        <p>Un four a transféré 3 000 Wh en 2 h.</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Calculer sa puissance.</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <p>\(\QP = \dfrac{\QE}{\Qt}\), soit \(\QP = \dfrac{3\,000}{2} = 1\,500\ \mathrm{W}\).</p>
+          </div>
+        </details>
+      </article>
+    </div>
+
+    <h3 class="part-title"><span class="roman">B.</span> Nouveaux exercices, dans le même esprit</h3>
+    <div class="bento">
+      <article class="box example" id="ex-n1">
+        <p class="box-title">Nouveau 1 : la console de jeu</p>
+        <p>Une console de 150 W a consommé 600 Wh.</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Calculer la durée de fonctionnement.</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <p>\(\Qt = \dfrac{\QE}{\QP}\), soit \(\Qt = \dfrac{600}{150} = 4\ \mathrm{h}\).</p>
+          </div>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================================================== 3. MANIPULER
+       Axes nommés avec unités, mini-légende, curseurs et courbes de la même couleur, 2 ou 3 préréglages,
+       cartes d'indicateurs (KPI). Une .widget par graphique. -->
+  <section class="step" id="manipuler">
+    <header class="step-head">
+      <span class="step-badge" aria-hidden="true">3</span>
+      <div>
+        <h2>Manipuler</h2>
+        <p>Bouge les curseurs et prédis le résultat avant de regarder. Les couleurs sont celles du cours.</p>
+      </div>
+    </header>
+    <div class="bento">
+      <div class="widget" id="w-demo">
+        <p class="widget-title">L’énergie transférée au cours du temps</p>
+        <p class="hint">\(\QE = \QP \times \Qt\) : une droite qui passe par l’origine, dont la pente est la puissance \(\QP\).</p>
+        <div class="lab">
+          <div class="lab-stage">
+            <canvas class="plot tall" aria-label="Énergie transférée, en wattheures, en fonction de la durée, en heures : une droite qui passe par l’origine"></canvas>
+            <ul class="legend">
+              <li><i style="background: var(--q-E)"></i><span>énergie transférée \(\QE = \QP \times \Qt\)</span></li>
+            </ul>
+          </div>
+          <div class="lab-side">
+            <div class="lab-formula">\(\QE = \QP \times \Qt\)</div>
+            <div class="sliders">
+              <div class="slider" style="--tone: var(--q-P)">
+                <div class="slider-top"><label class="name" for="sl-p">Puissance \(\QP\)</label><span><output class="v-p" for="sl-p"></output> W</span></div>
+                <input id="sl-p" type="range" data-k="p" min="100" max="2000" step="50" value="1000">
+              </div>
+              <div class="slider" style="--tone: var(--q-t)">
+                <div class="slider-top"><label class="name" for="sl-t">Durée \(\Qt\)</label><span><output class="v-t" for="sl-t"></output> h</span></div>
+                <input id="sl-t" type="range" data-k="t" min="0.5" max="8" step="0.5" value="3">
+              </div>
+            </div>
+            <div>
+              <p class="presets-label">Préréglages</p>
+              <div class="presets"></div>
+            </div>
+            <div class="kpis"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 4. ENTRAÎNEMENT (écran partagé, géré par le moteur) -->
+  <section class="step" id="entrainement">
+    <header class="step-head">
+      <span class="step-badge" aria-hidden="true">4</span>
+      <div>
+        <h2>Entraînement</h2>
+        <p>Des questions qui se renouvellent à l’infini. Réussis <b>5 réponses de suite du premier coup</b> pour débloquer l’évaluation. Le brouillon et la calculatrice restent à portée de main pendant que tu réponds.</p>
+      </div>
+    </header>
+    <div class="bento work">
+      <div class="widget" id="w-drill"></div>
+      <div class="workspace-host" id="ws-train"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 5. ÉVALUATION (verrouillée, calculatrice en mode examen) -->
+  <section class="step" id="evaluation">
+    <header class="step-head">
+      <span class="step-badge" aria-hidden="true">5</span>
+      <div>
+        <h2>Évaluation</h2>
+        <p>Une copie sur 20 points, corrigée à la fin, sans limite de temps. La calculatrice passe en mode examen : seulement les calculs d’une calculatrice standard.</p>
+      </div>
+    </header>
+    <div class="bento work">
+      <div class="widget exam-card" id="exam"></div>
+      <div class="workspace-host" id="ws-exam"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 6. VALIDATION -->
+  <section class="step" id="validation">
+    <header class="step-head">
+      <span class="step-badge" aria-hidden="true">6</span>
+      <div>
+        <h2>Validation</h2>
+        <p>Au moins 15/20 : le chapitre est validé et le suivant s’ouvre. En dessous : retour à l’entraînement pour une nouvelle série de 5.</p>
+      </div>
+    </header>
+    <div class="widget valid-card" id="validation-card"></div>
+  </section>
+</main>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var C = window.CourseCore, CB = window.ChapterBank, Bank = CB.make();
+  /** Nombre à la française, 3 chiffres significatifs. */
+  function num(x, sig) { return Math.abs(x) < 1e-12 ? '0' : C.fmtNum(x, sig || 3).replace('-', '−'); }
+  /**
+   * Abscisse minimale qui laisse environ 52 px à gauche de l'origine, quelle que soit la largeur du graphique :
+   * les graduations de l'axe vertical restent à gauche de l'axe, loin des courbes (téléphone compris).
+   */
+  function leftPad(canvas, xmax) { var w = canvas.clientWidth || 600, f = Math.min(0.3, 52 / w); return -f * xmax / (1 - f); }
+
+  /* ---------- Manipuler : E = P × Δt ---------- */
+  var w = document.getElementById('w-demo'), cv = w.querySelector('canvas');
+  var G = Course.plot(cv, { xmin: -1, xmax: 9.5, ymin: -100, ymax: 1000, xlabel: 't (h)', ylabel: 'E (Wh)', positive: true });
+  var kpi = Course.kpis(w.querySelector('.kpis'), [
+    { id: 'p', label: '<span>Pente : \\(\\QP\\)</span>', tone: '--q-P' },
+    { id: 'e', label: '<span>Énergie \\(\\QE = \\QP \\times \\Qt\\)</span>', tone: '--q-E' }
+  ]);
+  Course.presets(w.querySelector('.presets'), [
+    { label: 'Cours · radiateur 1 000 W, 3 h', values: { p: 1000, t: 3 } },
+    { label: 'Exercice 1 · bouilloire 2 000 W, 0,5 h', values: { p: 2000, t: 0.5 } },
+    { label: 'Nouveau 1 · console 150 W, 4 h', values: { p: 150, t: 4 } }
+  ]);
+  Course.onInput(w, function (v) {
+    var e = v.p * v.t, top = Math.max(v.p * 8 * 1.45, 100); // marge en haut : les boutons de zoom couvrent le coin
+    w.querySelector('.v-p').textContent = num(v.p, 4);
+    w.querySelector('.v-t').textContent = num(v.t);
+    G.draw = function (g) {
+      g.fn(function (x) { return v.p * x; }, '--q-E', { width: 2.4, from: 0, to: 8.5 });
+      g.seg(v.t, 0, v.t, e, '--muted', { dash: [4, 4], width: 1.3 });
+      g.seg(0, e, v.t, e, '--muted', { dash: [4, 4], width: 1.3 });
+      g.point(v.t, e, '--q-E', null, { r: 6.5 });
+      var right = v.t <= 4;
+      g.text(v.t, e, 'E = ' + num(e, 4) + ' Wh', '--text', { align: right ? 'left' : 'right', dx: right ? 10 : -10, dy: right ? 8 : -10, baseline: right ? 'top' : 'bottom', size: 12.5, bold: true, halo: true });
+    };
+    G.redraw({ xmin: leftPad(cv, 9.5), xmax: 9.5, ymin: -top * 0.07, ymax: top });
+    kpi({
+      p: { value: num(v.p, 4), unit: 'W', sub: 'la pente de la droite' },
+      e: { value: num(e, 4), unit: 'Wh', sub: num(v.p, 4) + ' W × ' + num(v.t) + ' h' }
+    });
+  });
+  // largeur changée (rotation du téléphone, fenêtre) : on recalcule la marge de gauche
+  var rz;
+  window.addEventListener('resize', function () {
+    clearTimeout(rz);
+    rz = setTimeout(function () { w.dispatchEvent(new Event('input')); }, 150);
+  });
+
+  /* ---------- Entraînement, évaluation, validation ---------- */
+  var train = document.getElementById('ws-train');
+  Course.trainer('#w-drill', Bank.training, { workspace: train });
+  Course.exam('#exam', { build: Bank.exam, count: CB.EXAM_QUESTIONS, workspace: document.getElementById('ws-exam'), trainWorkspace: train });
+  Course.validation('#validation-card');
+});
+</script>
+</body>
+</html>
