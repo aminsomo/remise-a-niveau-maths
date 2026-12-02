@@ -137,7 +137,11 @@
     '\\QCmere': '\\htmlClass{q-C}{C_{\\text{mère}}}', '\\QCfille': '\\htmlClass{q-C}{C_{\\text{fille}}}',
     '\\QVp': '\\htmlClass{q-V}{V_{\\text{prélevé}}}', '\\QVf': '\\htmlClass{q-V}{V_{\\text{fille}}}',
     // chapitre 10 : notion d'onde (période \QTp et fréquence \Qf du chapitre 6, durée \Qt du chapitre 1)
-    '\\Qlambda': '\\htmlClass{q-lambda}{\\lambda}', '\\Qcel': '\\htmlClass{q-cel}{c}', '\\Qdist': '\\htmlClass{q-dist}{d}'
+    '\\Qlambda': '\\htmlClass{q-lambda}{\\lambda}', '\\Qcel': '\\htmlClass{q-cel}{c}', '\\Qdist': '\\htmlClass{q-dist}{d}',
+    // chapitre 11 : ondes sonores (intensité sonore bleue, niveau sonore orange, surface violette, distance r verte ;
+    // puissance \QP rose du chapitre 1)
+    '\\QIs': '\\htmlClass{q-Is}{I}', '\\QIo': '\\htmlClass{q-Is}{I_0}', '\\QLs': '\\htmlClass{q-Ls}{L}',
+    '\\QS': '\\htmlClass{q-S}{S}', '\\Qr': '\\htmlClass{q-dist}{r}'
   };
   function katexOptions(extra) {
     return Object.assign({

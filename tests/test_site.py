@@ -243,7 +243,8 @@ class SixStepsTests(unittest.TestCase):
         for key in ("physique-1re/energie-enjeux", "physique-1re/energie-interne", "physique-1re/energie-chimique",
                     "physique-1re/combustions", "physique-1re/electricite-continu",
                     "physique-1re/electricite-variable", "physique-1re/energie-electrique",
-                    "physique-1re/solutions-aqueuses", "physique-1re/oxydoreduction", "physique-1re/ondes"):
+                    "physique-1re/solutions-aqueuses", "physique-1re/oxydoreduction", "physique-1re/ondes",
+                    "physique-1re/ondes-sonores"):
             self.assertIn(key, keys)
 
     def test_banque_de_questions_chargee_par_la_page(self):

@@ -126,6 +126,12 @@
   --q-lambda: #22ad7c;       /* longueur d'onde λ */
   --q-dist: #22ad7c;         /* distance parcourue d */
   --q-cel: #9085e9;          /* célérité c */
+  /* chapitre 11 (ondes sonores) : intensité sonore bleue (l'onde), niveau sonore orange (seule courbe de son graphique,
+     avec des seuils en pointillés neutres), surface violette (formules seulement), distance r verte comme d. Les graphiques
+     reprennent les paires validées au chapitre 10 : impulsion bleue + écho rose + Δt ambre, signal bleu + période ambre. */
+  --q-Is: #4f95ec;           /* intensité sonore I */
+  --q-Ls: #e46a39;           /* niveau sonore L */
+  --q-S: #9085e9;            /* surface S */
 
   /* noms historiques (pages non encore refondues) */
   --accent-2: var(--rose);
@@ -225,6 +231,9 @@
   --q-lambda: #0e8a5f;
   --q-dist: #0e8a5f;
   --q-cel: #6250d6;
+  --q-Is: #2a78d6;
+  --q-Ls: #c24a17;
+  --q-S: #6250d6;
   --plot-grid: rgba(13, 18, 30, .07);
   --plot-axis: #6b7080;
   --shadow: 0 1px 2px rgba(13, 18, 30, .05), 0 10px 30px -18px rgba(13, 18, 30, .25);
@@ -443,6 +452,9 @@ section > p, section > ul, section > ol { max-width: 72ch; }
 .q-lambda { color: var(--q-lambda); }
 .q-dist { color: var(--q-dist); }
 .q-cel { color: var(--q-cel); }
+.q-Is { color: var(--q-Is); }
+.q-Ls { color: var(--q-Ls); }
+.q-S { color: var(--q-S); }
 
 /* bouton « Solution » : toute la largeur, cliquable */
 details.solution { margin-top: 1rem; border-top: 0; padding-top: 0; }
@@ -944,6 +956,31 @@ main.chapter.v2 { padding-top: 2.25rem; }
   .box > .fig-wrap:has(> .ressort) { margin-inline: -1.1rem; }
   .ressort text, .ressort .cap { font-size: 18px; }
 }
+/* ondes sonores (chapitre 11) : figures en classes .chrono ; zones de fréquences et de niveaux sonores teintées,
+   tissus et rein de l'échographie en rose pâle, parois neutres */
+.fig.osc-rec, .fig.echo-rein, .fig.echelle { max-width: 32rem; }
+.chrono .wall { fill: color-mix(in srgb, var(--muted) 35%, transparent); stroke: var(--muted); }
+.chrono .box-em { fill: var(--surface-3); stroke: var(--text); stroke-width: 1.4; }
+.chrono .dim.thin path { stroke-width: 1.4; }
+.chrono .tissu { fill: color-mix(in srgb, var(--q-sigB) 9%, transparent); stroke: color-mix(in srgb, var(--q-sigB) 35%, transparent); stroke-dasharray: 4 4; }
+.chrono .rein { fill: color-mix(in srgb, var(--q-sigB) 30%, transparent); stroke: var(--q-sigB); stroke-width: 1.4; }
+.chrono .peau { stroke: var(--q-sigB); stroke-width: 3; }
+.chrono .sonde { fill: color-mix(in srgb, var(--q-t) 55%, var(--surface)); stroke: var(--text); stroke-width: 1.2; }
+.chrono .gel { fill: color-mix(in srgb, var(--q-t) 70%, transparent); }
+.chrono .zone { stroke: var(--line-3); stroke-width: 1; }
+.chrono .zone.infra { fill: color-mix(in srgb, var(--q-cel) 22%, transparent); }
+.chrono .zone.audible { fill: color-mix(in srgb, var(--ok) 22%, transparent); }
+.chrono .zone.ultra { fill: color-mix(in srgb, var(--q-onde) 22%, transparent); }
+.chrono .zone.z-ok { fill: color-mix(in srgb, var(--ok) 34%, transparent); }
+.chrono .zone.z-mid { fill: color-mix(in srgb, var(--warn) 42%, transparent); }
+.chrono .zone.z-bad { fill: color-mix(in srgb, var(--ko) 38%, transparent); }
+.chrono .zone.z-pain { fill: color-mix(in srgb, var(--ko) 70%, transparent); }
+.chrono .zone.soft { opacity: .45; stroke: none; }
+.slider .select { font: inherit; font-size: .92rem; width: 100%; min-height: 2.5rem; padding: .4rem .6rem; border: 1px solid var(--line-2); border-radius: 8px; background: var(--bg); color: var(--text); }
+@media (max-width: 560px) {
+  .slider .select { font-size: 16px; }
+}
+
 /* QCM dont les choix sont des chronogrammes : un tracé lisible par choix */
 .choices-grid:has(.chrono) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
 .choice:has(.chrono) { flex-direction: column; align-items: stretch; gap: .45rem; }
