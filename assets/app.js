@@ -1020,9 +1020,31 @@
   }
   function answerText(q) {
     if (q.choices) return q.choices[q.answer].html;
+    if (q.equation) return '\\(' + q.answerTex + '\\)';
     return CORE.fmtNum(q.answer, q.sig || 3) + (q.unit ? ' ' + q.unit : '');
   }
   var CHEERS = ['Exact !', 'Bravo !', 'Parfait !', 'Bien vu !', 'Juste !'];
+  var FORMATS = 'Formats acceptés : 2,5 · 3/4 · 7,92e8 · 7,92 × 10^8';
+  /**
+   * Équation à compléter : une case (nombre stœchiométrique) devant chaque espèce.
+   * eqn : { left: [{ tex, name }], right: [{ tex, name }], arrow: '=' | '→' } ; onInput, onEnter : rappels.
+   * Les cases sont hors de l'énoncé : le brouillon recopie l'énoncé sans elles.
+   */
+  function equationRow(eqn, onInput, onEnter) {
+    var row = el('div', { class: 'eq-fill', role: 'group', 'aria-label': 'Équation à compléter : un nombre devant chaque espèce' }), inputs = [];
+    function term(t) {
+      var inp = el('input', { type: 'text', class: 'coef', inputmode: 'numeric', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', maxlength: '3', enterkeyhint: 'done', 'aria-label': 'Nombre devant ' + t.name });
+      inp.addEventListener('input', function () { if (onInput) onInput(); });
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); if (onEnter) onEnter(); } });
+      inputs.push(inp);
+      return el('span', { class: 'eq-term' }, [inp, el('span', { class: 'eq-sp', html: '\\(' + t.tex + '\\)' })]);
+    }
+    // un signe (+, → ou =) reste collé au terme qui le suit : sur un téléphone, une ligne ne finit jamais par un signe
+    function pair(op, t) { return el('span', { class: 'eq-pair' }, [el('span', { class: op === '+' ? 'eq-op' : 'eq-op eq-arrow', text: op }), term(t)]); }
+    eqn.left.forEach(function (t, i) { row.appendChild(i ? pair('+', t) : term(t)); });
+    eqn.right.forEach(function (t, i) { row.appendChild(pair(i ? '+' : (eqn.arrow === '=' ? '=' : '→'), t)); });
+    return { el: row, inputs: inputs };
+  }
 
   /**
    * Course.trainer(racine, générateur, options) : entraînement « à la Duolingo ».
@@ -1050,16 +1072,20 @@
     calc.innerHTML = icon('calc');
     var skip = el('button', { class: 'btn ghost drill-new', type: 'button', text: 'Passer' });
     var answer = el('div', { class: 'answer' }, [el('label', { class: 'field' }, [input, unit]), check, calc, skip]);
-    var formats = el('p', { class: 'formats', text: 'Formats acceptés : 2,5 · 3/4 · 7,92e8 · 7,92 × 10^8' });
+    var formats = el('p', { class: 'formats', text: FORMATS });
     answer.addEventListener('animationend', function () { answer.classList.remove('shake'); });
     input.addEventListener('input', function () { answer.classList.remove('is-ko'); });
     var choices = el('ul', { class: 'choices-grid' });
+    // équation à compléter : les cases, puis « Vérifier » (la calculatrice et « Passer » y sont déplacés)
+    var eqBox = el('div', { class: 'eq-host' }), eqCheck = el('button', { class: 'btn eq-check', type: 'button', text: 'Vérifier' });
+    var eqActions = el('div', { class: 'eq-actions' }, [eqCheck]), eqWrap = el('div', { class: 'eq-wrap', hidden: '' }, [eqBox, eqActions]), eqInputs = [];
+    eqWrap.addEventListener('animationend', function () { eqWrap.classList.remove('shake'); });
     // « Passer » vit dans la ligne de réponse ; pour un QCM (ligne masquée), il passe sous les choix
     var mcqBar = el('div', { class: 'mcq-actions' });
     var verdict = el('div', { class: 'verdict-host', 'aria-live': 'polite' });
     var sol = el('div', { class: 'solution-host' });
     var fb = el('p', { class: 'feedback sr-only', 'aria-live': 'polite' });
-    root.appendChild(el('div', { class: 'trainer-body' }, [el('div', { class: 'q-type' }, [badge]), ask, qEl, answer, formats, choices, mcqBar, verdict, sol, fb]));
+    root.appendChild(el('div', { class: 'trainer-body' }, [el('div', { class: 'q-type' }, [badge]), ask, qEl, answer, eqWrap, formats, choices, mcqBar, verdict, sol, fb]));
 
     var cur = null, attempts = 0, done = false, unlockedBefore = getProgress().unlocked, skipArmed = 0;
     function refreshTop(st, bump) {
@@ -1069,7 +1095,8 @@
       gate.update(st);
       stats.textContent = st.answered ? st.correct + ' juste' + (st.correct > 1 ? 's' : '') + ' sur ' + st.answered : '';
     }
-    function context() { return { question: qEl, input: cur && !cur.choices ? input : null, verify: function () { submit(parseNum(input.value)); }, opener: calc }; }
+    function context() { return { question: qEl, input: cur && !cur.choices && !cur.equation ? input : null, verify: function () { submit(parseNum(input.value)); }, opener: calc }; }
+    function eqValues() { return CORE.parseCoefs(eqInputs.map(function (i) { return i.value; })); }
     function next(focus) {
       cur = gen(); attempts = 0; done = false;
       badge.textContent = cur.type || 'Question';
@@ -1077,18 +1104,29 @@
       if (cur.html) { qEl.innerHTML = cur.html; renderMath(qEl); } else tex(qEl, cur.q || '', true);
       verdict.innerHTML = ''; sol.innerHTML = '';
       fb.textContent = ''; fb.className = 'feedback sr-only';
-      var mcq = !!cur.choices;
-      answer.hidden = mcq; formats.hidden = mcq; choices.hidden = !mcq;
-      mcqBar.hidden = !mcq; (mcq ? mcqBar : answer).appendChild(skip);
-      answer.classList.remove('shake', 'is-ko', 'is-ok');
+      var mcq = !!cur.choices, eq = !!cur.equation;
+      answer.hidden = mcq || eq; formats.hidden = mcq; choices.hidden = !mcq; eqWrap.hidden = !eq;
+      formats.textContent = eq ? 'Un nombre entier par case : 1, 2, 3… Une case vide compte pour 1.' : FORMATS;
+      mcqBar.hidden = !mcq;
+      if (mcq) mcqBar.appendChild(skip);
+      else if (eq) { eqActions.appendChild(calc); eqActions.appendChild(skip); }
+      else { answer.appendChild(calc); answer.appendChild(skip); }
+      answer.classList.remove('shake', 'is-ko', 'is-ok'); eqWrap.classList.remove('shake', 'is-ko', 'is-ok');
       skip.hidden = false; disarmSkip();
       if (mcq) buildChoices();
+      else if (eq) buildEquation();
       else { input.value = ''; input.disabled = false; check.disabled = false; unit.textContent = cur.unit || ''; }
       if (window.CourseSheet && window.CourseSheet.setContext) window.CourseSheet.setContext(context(), 'train');
       if (focus) {
         if (mcq) { var f = choices.querySelector('.choice'); if (f) f.focus({ preventScroll: true }); }
-        else if (!coarse) input.focus({ preventScroll: true });
+        else if (!coarse) (eq ? eqInputs[0] : input).focus({ preventScroll: true });
       }
+    }
+    function buildEquation() {
+      var row = equationRow(cur.equation, function () { eqWrap.classList.remove('is-ko'); }, function () { if (done) next(true); else submit(eqValues()); });
+      eqBox.innerHTML = ''; eqBox.appendChild(row.el); eqInputs = row.inputs;
+      eqCheck.disabled = false;
+      renderMath(eqBox);
     }
     function buildChoices() {
       choices.innerHTML = '';
@@ -1119,15 +1157,24 @@
     }
     function lock() {
       done = true;
-      input.disabled = true; check.disabled = true;
+      input.disabled = true; check.disabled = true; eqCheck.disabled = true;
+      eqInputs.forEach(function (i) { i.disabled = true; });
       skip.hidden = true; // le bouton « Question suivante » est dans le verdict
       choices.querySelectorAll('.choice').forEach(function (b) { b.disabled = true; });
     }
     function submit(value, idx, btn) {
       if (done || !cur) return;
-      var mcq = !!cur.choices, ok;
+      var mcq = !!cur.choices, eq = !!cur.equation, box = eq ? eqWrap : answer, ok;
       if (mcq) ok = idx === cur.answer;
-      else {
+      else if (eq) {
+        // value : les nombres lus dans les cases (null : saisie invalide ; [] : toutes vides)
+        if (!value || !value.length) {
+          verdict.innerHTML = '';
+          verdict.appendChild(verdictEl('hint', 'alert', 'Saisie non reconnue', value ? 'Toutes les cases sont vides. Écris les nombres stœchiométriques ; si tous valent 1, écris <b>1</b> dans au moins une case.' : 'Écris un nombre entier dans chaque case : <b>1</b>, <b>2</b>, <b>3</b>… Une case vide compte pour 1.'));
+          return;
+        }
+        ok = CORE.coefsCorrect(value, cur.answer);
+      } else {
         if (isNaN(value)) {
           verdict.innerHTML = '';
           verdict.appendChild(verdictEl('hint', 'alert', 'Saisie non reconnue', 'Écris un nombre : <b>2,5</b> · <b>3/4</b> · <b>7,92e8</b> ou <b>7,92 × 10^8</b>.'));
@@ -1141,7 +1188,7 @@
       verdict.innerHTML = '';
       if (ok) {
         lock();
-        answer.classList.remove('is-ko'); answer.classList.add('is-ok');
+        box.classList.remove('is-ko'); box.classList.add('is-ok');
         if (btn) btn.classList.add('right');
         fb.className = 'feedback sr-only ok'; fb.textContent = 'Correct';
         var justUnlocked = st.unlocked && !unlockedBefore;
@@ -1167,22 +1214,24 @@
         return;
       }
       fb.className = 'feedback sr-only ko'; fb.textContent = 'Pas tout à fait';
-      answer.classList.remove('shake'); void answer.offsetWidth; answer.classList.add('shake', 'is-ko');
+      box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake', 'is-ko');
       if (btn) { btn.classList.add('wrong'); btn.disabled = true; }
       refreshTop(st, false);
       if (attempts === 1) {
-        var trap = mcq ? (cur.choices[idx].why ? { msg: cur.choices[idx].why } : null) : CORE.matchTrap(value, cur.traps, cur.answer);
+        var diag = eq && cur.diagnose ? cur.diagnose(value) : null;
+        var trap = mcq ? (cur.choices[idx].why ? { msg: cur.choices[idx].why } : null) : eq ? null : CORE.matchTrap(value, cur.traps, cur.answer);
         var retry = el('button', { type: 'button', class: 'btn' });
         retry.innerHTML = icon('retry') + 'Réessayer';
         retry.addEventListener('click', function () {
           verdict.innerHTML = '';
           if (mcq) { var f = choices.querySelector('.choice:not(:disabled)'); if (f) f.focus(); }
+          else if (eq) { eqInputs[0].focus(); }
           else { input.select(); input.focus(); }
         });
-        verdict.appendChild(verdictEl('hint', trap ? 'alert' : 'bulb', trap ? 'Erreur fréquente' : 'Pas tout à fait',
-          (trap ? trap.msg : (cur.hint || 'Relis la consigne : unités, conversions, formule. Puis réessaie.')) + '<p class="note">La série repart à 0 ; tu peux corriger ta réponse.</p>',
+        verdict.appendChild(verdictEl('hint', trap || diag ? 'alert' : 'bulb', trap ? 'Erreur fréquente' : diag ? 'À corriger' : 'Pas tout à fait',
+          (trap ? trap.msg : diag || (cur.hint || 'Relis la consigne : unités, conversions, formule. Puis réessaie.')) + '<p class="note">La série repart à 0 ; tu peux corriger ta réponse.</p>',
           [retry, solBtn()]));
-        if (!mcq && !coarse) { input.select(); }
+        if (!mcq && !eq && !coarse) { input.select(); }
         return;
       }
       lock();
@@ -1193,6 +1242,7 @@
       nb.focus({ preventScroll: true });
     }
     check.addEventListener('click', function () { submit(parseNum(input.value)); });
+    eqCheck.addEventListener('click', function () { submit(eqValues()); });
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); if (done) next(true); else submit(parseNum(input.value)); } });
     // Passer une question coûte la série : on le dit, et on demande de confirmer.
     function disarmSkip() { clearTimeout(skipArmed); skipArmed = 0; skip.textContent = 'Passer'; skip.removeAttribute('aria-describedby'); }
@@ -1240,7 +1290,9 @@
     var SAVE = 'exam:' + CHAPTER;
     function saveCopy() {
       if (state !== 'running') return;
-      store.set(SAVE, JSON.stringify({ qs: qs, answers: cards.map(function (c) { return c.q.choices ? (c.choice === undefined ? null : c.choice) : c.input.value; }) }));
+      store.set(SAVE, JSON.stringify({ qs: qs, answers: cards.map(function (c) {
+        return c.q.choices ? (c.choice === undefined ? null : c.choice) : c.inputs ? c.inputs.map(function (i) { return i.value; }) : c.input.value;
+      }) }));
     }
     function savedCopy() {
       try { var o = JSON.parse(store.get(SAVE) || 'null'); return o && o.qs && o.qs.length && o.answers ? o : null; } catch (e) { return null; }
@@ -1311,6 +1363,14 @@
             return b;
           });
           card.appendChild(list);
+        } else if (q.equation) {
+          // équation à compléter : pas de calculatrice propre (le brouillon reste à côté de la copie)
+          var row = equationRow(q.equation, function () { counter(); saveCopy(); }, null);
+          c.inputs = row.inputs;
+          c.inputs.forEach(function (inp) {
+            inp.addEventListener('focus', function () { if (window.CourseSheet && window.CourseSheet.setContext) window.CourseSheet.setContext({ question: text, input: null }, 'exam'); });
+          });
+          card.appendChild(el('div', { class: 'eq-wrap exam-eq' }, [row.el]));
         } else {
           c.input = el('input', { type: 'text', 'aria-label': 'Réponse à la question ' + (i + 1), placeholder: 'Ta réponse', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
           c.input.addEventListener('input', function () { counter(); saveCopy(); });
@@ -1351,6 +1411,7 @@
       if (saved) cards.forEach(function (c, k) {
         var a = saved.answers[k];
         if (c.q.choices) { if (typeof a === 'number' && c.buttons[a]) { c.choice = a; c.buttons[a].setAttribute('aria-pressed', 'true'); } }
+        else if (c.inputs) { if (Array.isArray(a)) c.inputs.forEach(function (inp, j) { inp.value = typeof a[j] === 'string' ? a[j] : ''; }); }
         else if (typeof a === 'string') c.input.value = a;
       });
       counter();
@@ -1362,10 +1423,16 @@
         title.focus({ preventScroll: true });
       }
     }
-    function answered(c) { return c.q.choices ? c.choice !== undefined : c.input.value.trim() !== ''; }
+    function answered(c) {
+      if (c.q.choices) return c.choice !== undefined;
+      if (c.inputs) return c.inputs.some(function (i) { return i.value.trim() !== ''; });
+      return c.input.value.trim() !== '';
+    }
     function grade() {
       var items = cards.map(function (c) {
-        var ok = c.q.choices ? c.choice === c.q.answer : CORE.isCorrect(parseNum(c.input.value), c.q.answer, c.q.tol);
+        var ok = c.q.choices ? c.choice === c.q.answer
+          : c.inputs ? CORE.coefsCorrect(CORE.parseCoefs(c.inputs.map(function (i) { return i.value; })), c.q.answer)
+          : CORE.isCorrect(parseNum(c.input.value), c.q.answer, c.q.tol);
         return { ok: ok, points: c.q.points, c: c };
       });
       var score = CORE.examScore(items);
@@ -1380,6 +1447,7 @@
         c.card.classList.add(it.ok ? 'is-ok' : 'is-ko');
         c.card.querySelector('.pts').textContent = (it.ok ? c.q.points : 0) + ' / ' + c.q.points + ' pt' + (c.q.points > 1 ? 's' : '');
         if (c.input) c.input.disabled = true;
+        if (c.inputs) c.inputs.forEach(function (i) { i.disabled = true; });
         if (c.buttons) c.buttons.forEach(function (b, j) { b.disabled = true; if (j === c.q.answer) b.classList.add('right'); else if (j === c.choice) b.classList.add('wrong'); });
         var corr = el('div', { class: 'correction', html: '<p>' + (it.ok ? 'Juste.' : 'Réponse attendue : <b>' + answerText(c.q) + '</b>') + '</p>' });
         if (c.q.solution) {

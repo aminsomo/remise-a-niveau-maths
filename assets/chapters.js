@@ -211,6 +211,15 @@ window.COURSE = /* BEGIN-JSON */ {
           ]
         },
         {
+          "slug": "oxydoreduction",
+          "title": "Oxydoréduction et piles",
+          "summary": "Oxydant, réducteur, couple Ox/Red, demi-équation Ox + n e⁻ = Red en milieu acide, équation d’oxydoréduction, piles : anode, cathode, pile Daniell, pile à combustible.",
+          "tags": [
+            "matière",
+            "essentiel"
+          ]
+        },
+        {
           "slug": "mesures-incertitudes",
           "title": "Mesures et incertitudes",
           "summary": "Unités SI, chiffres significatifs, erreurs, incertitude-type, écart normalisé.",
@@ -251,14 +260,6 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "matière",
             "essentiel"
-          ]
-        },
-        {
-          "slug": "oxydoreduction",
-          "title": "Réactions d'oxydoréduction",
-          "summary": "Oxydant, réducteur, demi-équations, équations, corrosion.",
-          "tags": [
-            "matière"
           ]
         },
         {

@@ -1302,6 +1302,26 @@
     }
     return null;
   }
+  /**
+   * Nombres d'une équation à compléter (chapitre 9) : un entier positif par case ; une case vide compte pour 1
+   * (on n'écrit pas le 1). → tableau de nombres ; [] si toutes les cases sont vides ; null si une case est invalide.
+   */
+  function parseCoefs(values) {
+    var out = [], empty = 0;
+    for (var i = 0; i < values.length; i++) {
+      var s = String(values[i] === null || values[i] === undefined ? '' : values[i]).trim();
+      if (s === '') { out.push(1); empty++; continue; }
+      if (!/^\d{1,3}$/.test(s)) return null;
+      var v = parseInt(s, 10);
+      if (v < 1) return null;
+      out.push(v);
+    }
+    return empty === values.length ? [] : out;
+  }
+  /** Tous les nombres de l'équation sont justes (ceux qu'attend la correction, plus petits entiers). */
+  function coefsCorrect(vals, answer) {
+    return Array.isArray(vals) && Array.isArray(answer) && vals.length === answer.length && vals.every(function (v, i) { return v === answer[i]; });
+  }
   function progressDefaults() {
     return { streak: 0, best: 0, answered: 0, correct: 0, unlocked: false, attempts: 0, lastScore: null, bestScore: null, validated: false };
   }
@@ -1356,7 +1376,7 @@
     parseLatex: parseLatex, calcLatex: calcLatex, deriveLatex: deriveLatex, primitiveLatex: primitiveLatex,
     toLatex: toLatex, simplify: simplify, derive: derive, primitive: primitive, evalNode: evalNode,
     roundSig: roundSig, fmtNum: fmtNum, texNum: texNum, splitDuration: splitDuration, fmtDuration: fmtDuration,
-    GATE: GATE, isCorrect: isCorrect, matchTrap: matchTrap, progressDefaults: progressDefaults, progressRead: progressRead,
+    GATE: GATE, isCorrect: isCorrect, matchTrap: matchTrap, parseCoefs: parseCoefs, coefsCorrect: coefsCorrect, progressDefaults: progressDefaults, progressRead: progressRead,
     progressAnswer: progressAnswer, progressSkip: progressSkip, progressExam: progressExam, examScore: examScore
   };
 });

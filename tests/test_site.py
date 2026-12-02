@@ -243,7 +243,7 @@ class SixStepsTests(unittest.TestCase):
         for key in ("physique-1re/energie-enjeux", "physique-1re/energie-interne", "physique-1re/energie-chimique",
                     "physique-1re/combustions", "physique-1re/electricite-continu",
                     "physique-1re/electricite-variable", "physique-1re/energie-electrique",
-                    "physique-1re/solutions-aqueuses"):
+                    "physique-1re/solutions-aqueuses", "physique-1re/oxydoreduction"):
             self.assertIn(key, keys)
 
     def test_banque_de_questions_chargee_par_la_page(self):
@@ -296,7 +296,8 @@ class SixStepsTests(unittest.TestCase):
         for key, path, tree in self.six_step_chapters():
             with self.subTest(chapter=key):
                 src = path.read_text(encoding="utf-8")
-                self.assertRegex(src, r"\\Q[A-Za-z]+", "les grandeurs sont colorées par les macros \\QE, \\QP…")
+                # grandeurs colorées (\QE, \QP…) ou, en chimie, espèces colorées selon leur rôle (\q{ox}, \q{red}, \q{e})
+                self.assertRegex(src, r"\\Q[A-Za-z]+|\\q\{[A-Za-z0-9]+\}", "les formules sont colorées par les macros \\QE, \\QP… ou \\q{…}")
 
     def test_pas_de_quiz_ni_d_encadre_en_prepa(self):
         for key, path, tree in self.six_step_chapters():

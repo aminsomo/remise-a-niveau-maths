@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Réactions d'oxydoréduction · STI2D → Prépa</title>
+<title>Oxydoréduction et piles · STI2D → Prépa</title>
+<meta name="description" content="Physique-chimie 1re STI2D, chapitre 9 : oxydant, réducteur, couple Ox/Red, demi-équation Ox + n e⁻ = Red et sa méthode en 4 étapes, oxydation et réduction, équation d’une réaction d’oxydoréduction, piles : anode, cathode, électrolyte, pile Daniell, pile à combustible. Cours, exercices corrigés, graphiques à manipuler, entraînement et évaluation sur 20.">
+<link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -12,206 +14,1019 @@
 <script defer src="../assets/chapters.js"></script>
 <script defer src="../assets/app.js"></script>
 <script defer src="../assets/brouillon.js"></script>
+<script defer src="oxydoreduction.js"></script>
 </head>
 <body data-root="../" data-chapter="physique-1re/oxydoreduction">
-<main class="chapter">
+<main class="chapter v2">
   <header class="chapter-head">
-    <p class="kicker">Physique-chimie 1re · Matière et matériaux</p>
-    <h1>Réactions d'oxydoréduction</h1>
-    <p class="lead">La rouille, une pile, une pile à combustible, la tôle galvanisée d'un hangar : à chaque fois, des électrons passent d'une espèce chimique à une autre.
-      Tu vas apprendre à repérer qui donne et qui reçoit les électrons, à écrire les demi-équations et l'équation complète, et à comprendre comment on protège les métaux de la corrosion.</p>
-    <p class="prereq">Prérequis : <a href="matiere-materiaux.html">atomes et ions</a>, ajustement d'équations.</p>
+    <h1>Oxydoréduction et piles</h1>
+    <p class="lead">L’eau de Javel qui désinfecte, le fer qui rouille, la pile d’une télécommande, la pile à combustible d’un bus à hydrogène : à chaque fois, des électrons passent d’une espèce chimique à une autre.
+      Dans ce chapitre : reconnaître un oxydant et un réducteur, écrire une demi-équation \(\q{ox}{\mathrm{Ox}} + n\,\q{e}{\mathrm{e^{-}}} = \q{red}{\mathrm{Red}}\), puis l’équation d’une réaction d’oxydoréduction, et comprendre comment une pile transforme l’énergie chimique en énergie électrique.</p>
+    <ul class="meta">
+      <li>Physique-chimie · 1re STI2D</li>
+      <li>Chapitre 9</li>
+      <li>6 étapes : cours, exemples, manipulation, entraînement, évaluation, validation</li>
+    </ul>
   </header>
 
-  <section>
-    <h2>1. Oxydants, réducteurs, couples</h2>
-    <div class="box def"><p class="box-title">Définitions</p>
-      <ul>
-        <li>Un <b>oxydant</b> est une espèce capable de <b>capter</b> un ou plusieurs électrons ; un <b>réducteur</b> est une espèce capable d'en <b>céder</b>.</li>
-        <li>Une <b>oxydation</b> est une <b>perte</b> d'électrons ; une <b>réduction</b> est un <b>gain</b> d'électrons. (Moyen mnémotechnique : « le réducteur s'oxyde, l'oxydant se réduit ».)</li>
-        <li>Un oxydant et un réducteur liés par un échange d'électrons forment un <b>couple oxydant/réducteur</b>, noté Ox/Red (l'oxydant toujours en premier).
-          On passe de l'un à l'autre par une <b>demi-équation électronique</b> : \(\mathrm{Ox} + n\,e^- = \mathrm{Red}\).</li>
-      </ul>
-    </div>
-    <div class="table-scroll"><table>
-      <thead><tr><th>couple</th><th>demi-équation</th></tr></thead>
-      <tbody>
-        <tr><td>\(\mathrm{Cu^{2+}/Cu}\)</td><td>\(\mathrm{Cu^{2+}} + \mathrm{2\,e^-} = \mathrm{Cu}\)</td></tr>
-        <tr><td>\(\mathrm{Fe^{2+}/Fe}\)</td><td>\(\mathrm{Fe^{2+}} + \mathrm{2\,e^-} = \mathrm{Fe}\)</td></tr>
-        <tr><td>\(\mathrm{Fe^{3+}/Fe^{2+}}\)</td><td>\(\mathrm{Fe^{3+}} + \mathrm{e^-} = \mathrm{Fe^{2+}}\)</td></tr>
-        <tr><td>\(\mathrm{Zn^{2+}/Zn}\)</td><td>\(\mathrm{Zn^{2+}} + \mathrm{2\,e^-} = \mathrm{Zn}\)</td></tr>
-        <tr><td>\(\mathrm{Ag^{+}/Ag}\)</td><td>\(\mathrm{Ag^{+}} + \mathrm{e^-} = \mathrm{Ag}\)</td></tr>
-        <tr><td>\(\mathrm{Al^{3+}/Al}\)</td><td>\(\mathrm{Al^{3+}} + \mathrm{3\,e^-} = \mathrm{Al}\)</td></tr>
-        <tr><td>\(\mathrm{H^{+}/H_2}\)</td><td>\(\mathrm{2\,H^{+}} + \mathrm{2\,e^-} = \mathrm{H_2}\)</td></tr>
-        <tr><td>\(\mathrm{O_2/H_2O}\)</td><td>\(\mathrm{O_2} + \mathrm{4\,H^+} + \mathrm{4\,e^-} = \mathrm{2\,H_2O}\)</td></tr>
-      </tbody>
-    </table></div>
-    <div class="box method"><p class="box-title">Écrire une demi-équation (couple donné, en milieu acide)</p>
-      <ol>
-        <li>Écrire Ox à gauche, Red à droite ; équilibrer l'élément principal.</li>
-        <li>Équilibrer les atomes O en ajoutant des molécules d'eau \(\mathrm{H_2O}\).</li>
-        <li>Équilibrer les atomes H en ajoutant des ions \(\mathrm{H^+}\).</li>
-        <li>Équilibrer les charges en ajoutant des électrons \(e^-\) du côté de l'oxydant.</li>
-      </ol>
-      <p>Ex. pour \(\mathrm{MnO_4^-/Mn^{2+}}\) : \(\mathrm{MnO_4^-} + \mathrm{8\,H^+} + \mathrm{5\,e^-} = \mathrm{Mn^{2+}} + \mathrm{4\,H_2O}\) (charges : \(-1 + 8 - 5 = +2\) à gauche, \(+2\) à droite).</p>
-    </div>
-  </section>
-
-  <section>
-    <h2>2. Écrire une équation d'oxydoréduction</h2>
-    <div class="box method"><p class="box-title">Méthode</p>
-      <ol>
-        <li>Écrire la demi-équation de chaque couple dans le sens où il réagit : l'oxydant d'un couple réagit avec le réducteur de l'autre.</li>
-        <li>Multiplier les demi-équations pour que le <b>nombre d'électrons cédés</b> soit égal au <b>nombre d'électrons captés</b> (on prend le plus petit multiple commun).</li>
-        <li>Additionner : les électrons disparaissent de l'équation (ils ne sont jamais libres en solution).</li>
-      </ol>
-    </div>
-    <div class="box example"><p class="box-title">Exemple 1 — lame de zinc dans du sulfate de cuivre</p>
-      <p>Une lame de zinc plonge dans une solution bleue d'ions \(\mathrm{Cu^{2+}}\) : un dépôt rouge de cuivre apparaît et la solution se décolore. Équation ?</p>
-      <details class="solution"><summary>Solution</summary>
-        <p>\(\mathrm{Zn} = \mathrm{Zn^{2+}} + \mathrm{2\,e^-}\) (oxydation du zinc) et \(\mathrm{Cu^{2+}} + \mathrm{2\,e^-} = \mathrm{Cu}\) (réduction des ions cuivre).</p>
-        <p>Bilan : \(\mathrm{Zn} + \mathrm{Cu^{2+}} \longrightarrow \mathrm{Zn^{2+}} + \mathrm{Cu}\).</p>
-      </details>
-    </div>
-    <div class="box example"><p class="box-title">Exemple 2 — aluminium et ions argent</p>
-      <p>Écrire l'équation de la réaction entre l'aluminium Al et les ions \(\mathrm{Ag^+}\).</p>
-      <details class="solution"><summary>Solution</summary>
-        <p>\(\mathrm{Al} = \mathrm{Al^{3+}} + \mathrm{3\,e^-}\) (× 1) et \(\mathrm{Ag^+} + \mathrm{e^-} = \mathrm{Ag}\) (× 3) : \(\mathrm{Al} + \mathrm{3\,Ag^+} \longrightarrow \mathrm{Al^{3+}} + \mathrm{3\,Ag}\).</p>
-      </details>
-    </div>
-    <div class="box prop"><p class="box-title">Piles et pile à combustible</p>
-      <p>Dans une <b>pile</b>, l'oxydation et la réduction ont lieu dans deux compartiments séparés : les électrons passent par le circuit extérieur et créent un courant.
-        Dans une <b>pile à combustible</b>, le dihydrogène est oxydé (\(\mathrm{H_2} = \mathrm{2\,H^+} + \mathrm{2\,e^-}\)) et le dioxygène réduit (\(\mathrm{O_2} + \mathrm{4\,H^+} + \mathrm{4\,e^-} = \mathrm{2\,H_2O}\)) :
-        bilan \(\mathrm{2\,H_2} + \mathrm{O_2} \to \mathrm{2\,H_2O}\), seul rejet : de l'eau.</p>
-    </div>
-  </section>
-
-  <section>
-    <h2>3. Corrosion des matériaux</h2>
-    <div class="box prop"><p class="box-title">Une oxydation des métaux</p>
-      <p>La <b>corrosion</b> d'un métal est son oxydation par son environnement (dioxygène de l'air, eau, sel, acides). Pour le fer : \(\mathrm{Fe} = \mathrm{Fe^{2+}} + \mathrm{2\,e^-}\), les électrons étant captés par le dioxygène dissous dans l'eau.
-        Les ions fer forment ensuite la rouille (oxydes et hydroxydes de fer). Elle est poreuse et se détache : elle n'arrête pas l'attaque. L'eau salée accélère beaucoup la corrosion.</p>
-    </div>
-    <div class="box method"><p class="box-title">Protéger un métal</p>
-      <ul>
-        <li><b>Revêtement</b> isolant : peinture, vernis, plastique, qui empêche le contact avec l'air et l'eau.</li>
-        <li><b>Galvanisation</b> : une couche de zinc sur l'acier ; le zinc, plus réducteur que le fer, s'oxyde à sa place (et forme une couche protectrice).</li>
-        <li><b>Anode sacrificielle</b> : un bloc de zinc ou de magnésium fixé sur une coque de bateau ou une canalisation, qui se corrode à la place de la structure et qu'on remplace régulièrement.</li>
-        <li><b>Alliages inoxydables</b> : l'acier inox contient du chrome, qui forme une fine couche d'oxyde protectrice.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section>
-    <h2>4. L'essentiel à retenir</h2>
-    <div class="box prop"><p class="box-title">Formulaire</p>
-      <ul>
-        <li>Oxydant : capte des électrons (il est réduit) ; réducteur : en cède (il est oxydé). Couple Ox/Red : \(\mathrm{Ox} + n\,e^- = \mathrm{Red}\).</li>
-        <li>Demi-équation en milieu acide : élément, puis O avec H₂O, puis H avec H⁺, puis charges avec e⁻.</li>
-        <li>Équation : même nombre d'électrons cédés et captés, puis on additionne.</li>
-        <li>Corrosion = oxydation du métal ; protections : revêtement, galvanisation, anode sacrificielle, inox.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section>
-    <h2>5. Manipuler</h2>
-    <div class="widget" id="w-redox">
-      <p class="widget-title">Construire une équation d'oxydoréduction</p>
-      <p class="hint">Choisis le réducteur (qui cède les électrons) et l'oxydant (qui les capte). Les flèches montrent le transfert d'électrons ; les coefficients assurent qu'aucun électron ne reste.</p>
-      <div class="controls">
-        <label>réducteur <select data-k="red"><option value="Zn" selected>Zn</option><option value="Fe">Fe</option><option value="Al">Al</option><option value="Cu">Cu</option><option value="H2">H₂</option></select></label>
-        <label>oxydant <select data-k="ox"><option value="Cu" selected>Cu²⁺</option><option value="Ag">Ag⁺</option><option value="H">H⁺</option><option value="Fe">Fe²⁺</option></select></label>
+  <!-- ===================================================== 1. COURS -->
+  <section class="step" id="cours">
+    <header class="step-head">
+      <span class="step-badge" aria-hidden="true">1</span>
+      <div>
+        <h2>Cours</h2>
+        <p>Les définitions et les méthodes du chapitre, dans l’ordre du cours. Dans les formules du cours, l’oxydant est en violet, le réducteur en rose et les électrons en ambre ; dans une méthode, ce que chaque étape ajoute est en cyan.</p>
       </div>
-      <canvas class="plot short"></canvas>
-      <div class="readout" aria-live="polite"></div>
+    </header>
+
+    <h3 class="part-title"><span class="roman">I.</span> Couple oxydant/réducteur</h3>
+    <div class="bento">
+      <article class="box def" id="c-couple">
+        <p class="box-title">Oxydant, réducteur, couple Ox/Red</p>
+        <ul class="steps-list">
+          <li>Un <b>oxydant</b> est une espèce qui <b>capte</b> un ou des électrons.</li>
+          <li>Un <b>réducteur</b> est une espèce qui <b>cède</b> un ou des électrons.</li>
+        </ul>
+        <p>Un oxydant et le réducteur qu’il devient en captant des électrons forment un <b>couple oxydant/réducteur</b>, noté Ox/Red. Le couple est défini par sa <b>demi-équation</b> d’oxydoréduction :</p>
+        <div class="formula">\[\q{ox}{\mathrm{Ox}} + n\,\q{e}{\mathrm{e^{-}}} = \q{red}{\mathrm{Red}}\]<p class="formula-units">\(n\) : nombre d’électrons échangés</p></div>
+        <p>Couple \(\q{ox}{\mathrm{Cu^{2+}}}/\q{red}{\mathrm{Cu}}\) : \(\q{ox}{\mathrm{Cu^{2+}}} + 2\,\q{e}{\mathrm{e^{-}}} = \q{red}{\mathrm{Cu}}\).</p>
+        <p class="note">Le signe « = » indique que l’échange peut se faire dans les deux sens. Un couple s’écrit sans nombre stœchiométrique : \(\mathrm{I_2}/\mathrm{I^{-}}\), pas \(\mathrm{I_2}/2\,\mathrm{I^{-}}\).</p>
+      </article>
+
+      <article class="box prop" id="c-oxydation">
+        <p class="box-title">Oxydation et réduction</p>
+        <ul class="steps-list">
+          <li>Une <b>oxydation</b> est une <b>perte</b> d’électron(s).</li>
+          <li>Une <b>réduction</b> est un <b>gain</b> d’électron(s).</li>
+        </ul>
+        <p>Le réducteur s’oxyde : il cède des électrons. Oxydation du zinc :</p>
+        <p class="formula-line">\(\q{red}{\mathrm{Zn}} = \q{ox}{\mathrm{Zn^{2+}}} + 2\,\q{e}{\mathrm{e^{-}}}\)</p>
+        <p>L’oxydant se réduit : il capte des électrons. Réduction des ions cuivre :</p>
+        <p class="formula-line">\(\q{ox}{\mathrm{Cu^{2+}}} + 2\,\q{e}{\mathrm{e^{-}}} = \q{red}{\mathrm{Cu}}\)</p>
+        <p class="note">Pour retenir : « le réducteur est oxydé, l’oxydant est réduit ». Dans une demi-équation, l’oxydant est toujours du côté des électrons.</p>
+      </article>
+
+      <article class="box method wide" id="c-methode-demi">
+        <p class="box-title">Méthode : écrire une demi-équation en 4 étapes</p>
+        <p class="measure">On écrit l’oxydant à gauche, le réducteur à droite, puis on conserve dans l’ordre : les éléments autres que O et H, l’élément O, l’élément H, enfin la charge. En milieu acide, on ajoute des molécules d’eau et des ions \(\mathrm{H^{+}}\).</p>
+        <div class="split method-split">
+          <div>
+            <p class="ex-name">Exemple 1 : couple \(\mathrm{I_2}/\mathrm{I^{-}}\)</p>
+            <ol class="steps-list">
+              <li>Éléments autres que O et H (ici I) : \(\mathrm{I_2} = \q{new}{2}\,\mathrm{I^{-}}\)</li>
+              <li>Élément O, avec des molécules \(\mathrm{H_2O}\) : pas d’oxygène, rien à ajouter.</li>
+              <li>Élément H, avec des ions \(\mathrm{H^{+}}\) : pas d’hydrogène, rien à ajouter.</li>
+              <li>Charge, avec des électrons : 0 à gauche, −2 à droite : \(\mathrm{I_2} + \q{new}{2\,\mathrm{e^{-}}} = 2\,\mathrm{I^{-}}\)</li>
+            </ol>
+          </div>
+          <div>
+            <p class="ex-name">Exemple 2 : couple \(\mathrm{H_2O_2}/\mathrm{H_2O}\)</p>
+            <ol class="steps-list">
+              <li>Pas d’élément autre que O et H : \(\mathrm{H_2O_2} = \mathrm{H_2O}\)</li>
+              <li>Élément O : 2 à gauche, il faut 2 molécules d’eau : \(\mathrm{H_2O_2} = \q{new}{2}\,\mathrm{H_2O}\)</li>
+              <li>Élément H : 2 à gauche, 4 à droite : \(\mathrm{H_2O_2} + \q{new}{2\,\mathrm{H^{+}}} = 2\,\mathrm{H_2O}\)</li>
+              <li>Charge : +2 à gauche, 0 à droite : \(\mathrm{H_2O_2} + 2\,\mathrm{H^{+}} + \q{new}{2\,\mathrm{e^{-}}} = 2\,\mathrm{H_2O}\)</li>
+            </ol>
+          </div>
+        </div>
+        <p class="note">Les électrons se placent toujours du côté de l’oxydant : on compte la charge totale de chaque côté, et on ajoute à gauche autant d’électrons qu’il manque de charges négatives.</p>
+      </article>
+
+      <article class="box prop" id="c-couples">
+        <p class="box-title">Des couples des exercices</p>
+        <div class="table-scroll"><table class="fit">
+          <thead><tr><th>Couple</th><th>Demi-équation</th></tr></thead>
+          <tbody>
+            <tr><td>\(\mathrm{Zn^{2+}}/\mathrm{Zn}\)</td><td>\(\mathrm{Zn^{2+}} + 2\,\mathrm{e^{-}} = \mathrm{Zn}\)</td></tr>
+            <tr><td>\(\mathrm{Fe^{3+}}/\mathrm{Fe^{2+}}\)</td><td>\(\mathrm{Fe^{3+}} + \mathrm{e^{-}} = \mathrm{Fe^{2+}}\)</td></tr>
+            <tr><td>\(\mathrm{Ag^{+}}/\mathrm{Ag}\)</td><td>\(\mathrm{Ag^{+}} + \mathrm{e^{-}} = \mathrm{Ag}\)</td></tr>
+            <tr><td>\(\mathrm{Al^{3+}}/\mathrm{Al}\)</td><td>\(\mathrm{Al^{3+}} + 3\,\mathrm{e^{-}} = \mathrm{Al}\)</td></tr>
+            <tr><td>\(\mathrm{H^{+}}/\mathrm{H_2}\)</td><td>\(2\,\mathrm{H^{+}} + 2\,\mathrm{e^{-}} = \mathrm{H_2}\)</td></tr>
+            <tr><td>\(\mathrm{O_2}/\mathrm{H_2O}\)</td><td>\(\mathrm{O_2} + 4\,\mathrm{H^{+}} + 4\,\mathrm{e^{-}} = 2\,\mathrm{H_2O}\)</td></tr>
+            <tr><td>\(\mathrm{MnO_4^{-}}/\mathrm{Mn^{2+}}\)</td><td>\(\mathrm{MnO_4^{-}} + 8\,\mathrm{H^{+}} + 5\,\mathrm{e^{-}} = \mathrm{Mn^{2+}} + 4\,\mathrm{H_2O}\)</td></tr>
+          </tbody>
+        </table></div>
+      </article>
+
+      <article class="box method" id="c-verif">
+        <p class="box-title">Vérifier une demi-équation</p>
+        <p>On compte, de chaque côté, les atomes de chaque élément puis la charge totale. Pour \(\mathrm{MnO_4^{-}} + 8\,\mathrm{H^{+}} + 5\,\mathrm{e^{-}} = \mathrm{Mn^{2+}} + 4\,\mathrm{H_2O}\) :</p>
+        <ul class="steps-list">
+          <li>Mn : 1 = 1 ; O : 4 = 4 ; H : 8 = 8.</li>
+          <li>Charge : \(-1 + 8 - 5 = +2\) à gauche, \(+2\) à droite.</li>
+        </ul>
+        <p class="note">Si un seul compte diffère, la demi-équation est fausse. Les nombres doivent être les plus petits entiers possibles.</p>
+      </article>
     </div>
-    <div class="widget" id="w-drill">
-      <p class="widget-title">Entraînement : électrons et coefficients</p>
-      <p class="hint">Réponds par un entier.</p>
+
+    <h3 class="part-title"><span class="roman">II.</span> Réaction d’oxydoréduction</h3>
+    <div class="bento">
+      <article class="box def" id="c-reaction">
+        <p class="box-title">Définition</p>
+        <p>Au cours d’une réaction d’oxydoréduction, l’<b>oxydant d’un couple</b> et le <b>réducteur d’un autre couple</b> s’échangent des électrons : ils forment le réducteur et l’oxydant associés.</p>
+        <div class="formula">\[\q{ox}{\mathrm{Ox_1}} + \q{red}{\mathrm{Red_2}} \longrightarrow \mathrm{Red_1} + \mathrm{Ox_2}\]</div>
+        <p>Les électrons cédés par le réducteur sont captés par l’oxydant : ils ne sont jamais libres en solution. Le réducteur est <b>oxydé</b>, l’oxydant est <b>réduit</b>.</p>
+        <p class="note">Ce déplacement d’électrons peut produire un courant électrique quand l’oxydant et le réducteur sont séparés : c’est le principe des piles (partie III).</p>
+      </article>
+
+      <article class="box prop" id="c-tests">
+        <p class="box-title">Identifier les produits : les tests</p>
+        <div class="table-scroll"><table class="fit">
+          <thead><tr><th>Test</th><th>Espèce identifiée</th></tr></thead>
+          <tbody>
+            <tr><td>Légère détonation près d’une flamme</td><td>dihydrogène \(\mathrm{H_2}\)</td></tr>
+            <tr><td>Une bûchette incandescente se ravive</td><td>dioxygène \(\mathrm{O_2}\)</td></tr>
+            <tr><td>Décoloration de l’indigo</td><td>dichlore \(\mathrm{Cl_2}\)</td></tr>
+            <tr><td>Soude : précipité blanc</td><td>ions zinc \(\mathrm{Zn^{2+}}\)</td></tr>
+            <tr><td>Soude : précipité bleu</td><td>ions cuivre \(\mathrm{Cu^{2+}}\)</td></tr>
+            <tr><td>Soude : précipité vert</td><td>ions fer(II) \(\mathrm{Fe^{2+}}\)</td></tr>
+            <tr><td>Soude : précipité rouille</td><td>ions fer(III) \(\mathrm{Fe^{3+}}\)</td></tr>
+          </tbody>
+        </table></div>
+      </article>
+
+      <article class="box method wide" id="c-methode-eq">
+        <p class="box-title">Méthode : écrire l’équation d’une réaction d’oxydoréduction</p>
+        <div class="split method-split">
+          <div>
+            <ol class="steps-list">
+              <li>Écrire la demi-équation de chaque couple, en mettant les <b>réactifs à gauche</b> : l’oxydant capte des électrons, le réducteur en cède.</li>
+              <li>Les électrons ne doivent pas apparaître : multiplier les demi-équations pour que le nombre d’électrons cédés par le réducteur soit égal au nombre d’électrons captés par l’oxydant, puis « additionner » les demi-équations.</li>
+            </ol>
+          </div>
+          <div>
+            <p class="ex-name">Exemple : ions argent \(\mathrm{Ag^{+}}\) et zinc \(\mathrm{Zn}\) (couples \(\mathrm{Ag^{+}}/\mathrm{Ag}\) et \(\mathrm{Zn^{2+}}/\mathrm{Zn}\))</p>
+            <p class="formula-line">\(\big(\q{ox}{\mathrm{Ag^{+}}} + \q{e}{\mathrm{e^{-}}} = \mathrm{Ag}\big) \times \q{new}{2}\)</p>
+            <p class="formula-line">\(\q{red}{\mathrm{Zn}} = \mathrm{Zn^{2+}} + 2\,\q{e}{\mathrm{e^{-}}}\)</p>
+            <p class="formula-line">\(2\,\q{ox}{\mathrm{Ag^{+}}} + \q{red}{\mathrm{Zn}} \longrightarrow 2\,\mathrm{Ag} + \mathrm{Zn^{2+}}\)</p>
+            <p class="note">Avec l’aluminium et les ions cuivre (fiche, exercice 6) : 3 électrons d’un côté, 2 de l’autre ; on multiplie par 2 et par 3 pour en échanger 6 : \(3\,\mathrm{Cu^{2+}} + 2\,\mathrm{Al} \longrightarrow 3\,\mathrm{Cu} + 2\,\mathrm{Al^{3+}}\).</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="box method wide" id="c-simplifier">
+        <p class="box-title">Simplifier : une espèce des deux côtés</p>
+        <p class="measure">En milieu acide, après l’addition, des ions \(\mathrm{H^{+}}\) ou des molécules d’eau peuvent apparaître des deux côtés : on les simplifie. Ions permanganate et eau oxygénée (fiche, exercice 5) :</p>
+        <div class="split method-split">
+          <div>
+            <p class="formula-line">\(\big(\mathrm{MnO_4^{-}} + 8\,\mathrm{H^{+}} + 5\,\mathrm{e^{-}} = \mathrm{Mn^{2+}} + 4\,\mathrm{H_2O}\big) \times 2\)</p>
+            <p class="formula-line">\(\big(\mathrm{H_2O_2} = \mathrm{O_2} + 2\,\mathrm{H^{+}} + 2\,\mathrm{e^{-}}\big) \times 5\)</p>
+          </div>
+          <div>
+            <p>La somme donne 16 ions \(\mathrm{H^{+}}\) à gauche et 10 à droite : il en reste \(16 - 10 = 6\) à gauche.</p>
+            <p class="formula-line">\(2\,\mathrm{MnO_4^{-}} + 5\,\mathrm{H_2O_2} + \q{new}{6}\,\mathrm{H^{+}} \longrightarrow 2\,\mathrm{Mn^{2+}} + 5\,\mathrm{O_2} + 8\,\mathrm{H_2O}\)</p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="part-title"><span class="roman">III.</span> Les piles</h3>
+    <div class="bento">
+      <article class="box def" id="c-pile-def">
+        <p class="box-title">Une pile, générateur électrochimique</p>
+        <p>Une <b>pile</b> est un générateur électrochimique : elle transforme de l’<b>énergie chimique</b> en <b>énergie électrique</b> grâce à une réaction d’oxydoréduction.</p>
+        <p>Elle est constituée de deux compartiments contenant chacun un couple oxydant/réducteur, reliés entre eux par un <b>électrolyte</b> (une membrane poreuse ou un pont salin). Dans chaque compartiment plonge une <b>électrode</b>.</p>
+        <p class="note">L’oxydant et le réducteur ne se touchent pas : les électrons passent obligatoirement par le circuit extérieur, ce qui crée le courant.</p>
+      </article>
+
+      <article class="box prop" id="c-pac">
+        <p class="box-title">La pile à combustible</p>
+        <figure class="fig-wrap" data-fig="pacCours"></figure>
+        <p>Le dihydrogène est oxydé à l’anode : \(\mathrm{H_2} = 2\,\mathrm{H^{+}} + 2\,\mathrm{e^{-}}\). Le dioxygène est réduit à la cathode : \(\mathrm{O_2} + 4\,\mathrm{H^{+}} + 4\,\mathrm{e^{-}} = 2\,\mathrm{H_2O}\). Bilan :</p>
+        <p class="formula-line">\(2\,\mathrm{H_2} + \mathrm{O_2} \longrightarrow 2\,\mathrm{H_2O}\)</p>
+        <p class="note">Le seul rejet est de l’eau.</p>
+      </article>
+
+      <article class="box prop wide" id="c-pile">
+        <p class="box-title">Fonctionnement : anode, cathode, électrons et courant (pile Daniell)</p>
+        <div class="split">
+          <figure class="fig-wrap" data-fig="pileCours"></figure>
+          <ul class="steps-list">
+            <li>L’<b>anode</b> est le siège d’une <b>oxydation</b> : c’est la borne <b>négative</b>. Ici, \(\mathrm{Zn} = \mathrm{Zn^{2+}} + 2\,\mathrm{e^{-}}\).</li>
+            <li>La <b>cathode</b> est le siège d’une <b>réduction</b> : c’est la borne <b>positive</b>. Ici, \(\mathrm{Cu^{2+}} + 2\,\mathrm{e^{-}} = \mathrm{Cu}\).</li>
+            <li>Les <b>électrons</b> passent par les fils extérieurs, de l’anode vers la cathode ; le <b>courant</b> circule en sens inverse, de la borne + vers la borne −.</li>
+            <li>L’électrolyte (pont salin ou membrane poreuse) laisse circuler des <b>ions</b> : chaque compartiment reste électriquement neutre.</li>
+          </ul>
+        </div>
+        <p class="note">Équation de fonctionnement de la pile Daniell : \(\mathrm{Zn} + \mathrm{Cu^{2+}} \longrightarrow \mathrm{Zn^{2+}} + \mathrm{Cu}\). La lame de zinc s’use, du cuivre se dépose, la solution bleue pâlit.</p>
+      </article>
+
+      <article class="box warning" id="c-erreurs">
+        <p class="box-title">Les erreurs fréquentes</p>
+        <ul class="steps-list">
+          <li>Écrire le couple à l’envers : c’est toujours Ox/Red, l’oxydant d’abord.</li>
+          <li>Placer les électrons du côté du réducteur : ils sont du côté de l’oxydant.</li>
+          <li>Oublier la charge des ions \(\mathrm{H^{+}}\) en comptant les électrons.</li>
+          <li>Additionner les demi-équations sans les multiplier : il doit rester 0 électron.</li>
+          <li>Laisser des \(\mathrm{H^{+}}\) ou des \(\mathrm{H_2O}\) des deux côtés : on simplifie.</li>
+          <li>Confondre anode et cathode : <b>a</b>node et <b>o</b>xydation commencent par une voyelle, <b>c</b>athode et <b>r</b>éduction par une consonne.</li>
+          <li>Faire passer les électrons dans le pont salin : ce sont des ions qui y circulent.</li>
+        </ul>
+      </article>
+
+      <aside class="box def" id="videos">
+        <p class="box-title">Les vidéos du cours</p>
+        <ul class="video-links">
+          <li><a href="https://www.youtube.com/results?search_query=oxydant+r%C3%A9ducteur+couple+demi-%C3%A9quation+premi%C3%A8re"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10.3 9.3v5.4l4.5-2.7z"/></svg><span>Oxydant, réducteur et demi-équations<small>Partie I du cours · recherche YouTube</small></span></a></li>
+          <li><a href="https://www.youtube.com/results?search_query=%C3%A9quilibrer+demi-%C3%A9quation+milieu+acide+H2O+H%2B"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10.3 9.3v5.4l4.5-2.7z"/></svg><span>Demi-équation en milieu acide, pas à pas<small>Partie I du cours · recherche YouTube</small></span></a></li>
+          <li><a href="https://www.youtube.com/results?search_query=%C3%A9crire+%C3%A9quation+r%C3%A9action+oxydor%C3%A9duction+m%C3%A9thode"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10.3 9.3v5.4l4.5-2.7z"/></svg><span>Écrire l’équation d’une réaction d’oxydoréduction<small>Partie II du cours · recherche YouTube</small></span></a></li>
+          <li><a href="https://www.youtube.com/results?search_query=pile+Daniell+anode+cathode+pont+salin+fonctionnement"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10.3 9.3v5.4l4.5-2.7z"/></svg><span>La pile Daniell : anode, cathode, pont salin<small>Partie III du cours · recherche YouTube</small></span></a></li>
+        </ul>
+      </aside>
     </div>
   </section>
 
-  <section>
-    <h2>Quiz</h2>
-    <div class="quiz">
-      <div class="q" data-answer="0">
-        <p>Dans \(\mathrm{Fe} = \mathrm{Fe^{2+}} + \mathrm{2\,e^-}\), le fer subit :</p>
-        <ol class="choices"><li>une oxydation</li><li>une réduction</li><li>une combustion</li><li>une dissolution sans échange d'électrons</li></ol>
-        <p class="explain">Il perd des électrons : oxydation (le fer est le réducteur).</p>
+  <!-- ===================================================== 2. EXEMPLES -->
+  <section class="step" id="exemples">
+    <header class="step-head">
+      <span class="step-badge" aria-hidden="true">2</span>
+      <div>
+        <h2>Exemples concrets</h2>
+        <p>Tous les exercices de la fiche et de la feuille « Pour s’entraîner », puis de nouveaux exercices dans le même esprit, résolus pas à pas. Cherche d’abord sur une feuille, puis ouvre la solution.</p>
       </div>
-      <div class="q" data-answer="2">
-        <p>Dans le couple \(\mathrm{Ag^+/Ag}\), l'oxydant est :</p>
-        <ol class="choices"><li>Ag</li><li>\(e^-\)</li><li>\(\mathrm{Ag^+}\)</li><li>aucun</li></ol>
-        <p class="explain">On écrit toujours Ox/Red.</p>
+    </header>
+
+    <h3 class="part-title"><span class="roman">A.</span> La fiche d’exercices du chapitre</h3>
+    <div class="bento">
+      <article class="box example" id="ex-1">
+        <p class="box-title">Exercice 1 : oxydants et couples</p>
+        <p>Voici trois demi-équations électroniques :</p>
+        <p class="formula-line">\(\mathrm{Fe^{2+}} + 2\,\mathrm{e^{-}} = \mathrm{Fe}\) ; \(\mathrm{Br_2} + 2\,\mathrm{e^{-}} = 2\,\mathrm{Br^{-}}\) ; \(\mathrm{Fe^{2+}} = \mathrm{Fe^{3+}} + \mathrm{e^{-}}\)</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Repère l’oxydant dans chaque demi-équation.</li>
+          <li>Identifie le couple oxydant/réducteur de chacune.</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>L’oxydant est du côté des électrons : \(\mathrm{Fe^{2+}}\), puis \(\mathrm{Br_2}\), puis \(\mathrm{Fe^{3+}}\). La troisième demi-équation est écrite dans le sens de l’oxydation : \(\mathrm{Fe^{2+}}\) y cède un électron, c’est le réducteur.</li>
+              <li>Couples : \(\mathrm{Fe^{2+}}/\mathrm{Fe}\) ; \(\mathrm{Br_2}/\mathrm{Br^{-}}\) ; \(\mathrm{Fe^{3+}}/\mathrm{Fe^{2+}}\).</li>
+            </ol>
+            <p class="note">L’ion \(\mathrm{Fe^{2+}}\) est l’oxydant du couple \(\mathrm{Fe^{2+}}/\mathrm{Fe}\) et le réducteur du couple \(\mathrm{Fe^{3+}}/\mathrm{Fe^{2+}}\). Un couple s’écrit sans nombre : \(\mathrm{Br_2}/\mathrm{Br^{-}}\), pas \(\mathrm{Br_2}/2\,\mathrm{Br^{-}}\).</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example" id="ex-2">
+        <p class="box-title">Exercice 2 : écrire des demi-équations</p>
+        <p>Écris les demi-équations des couples \(\mathrm{Fe^{3+}}/\mathrm{Fe^{2+}}\), \(\mathrm{Al^{3+}}/\mathrm{Al}\), \(\mathrm{C_2H_4O}/\mathrm{C_2H_6O}\) et \(\mathrm{C_2H_4O_2}/\mathrm{C_2H_4O}\).</p>
+        <p class="note">\(\mathrm{C_2H_6O}\) : éthanol ; \(\mathrm{C_2H_4O}\) : éthanal ; \(\mathrm{C_2H_4O_2}\) : acide éthanoïque.</p>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>\(\mathrm{Fe^{3+}} + \mathrm{e^{-}} = \mathrm{Fe^{2+}}\)</li>
+              <li>\(\mathrm{Al^{3+}} + 3\,\mathrm{e^{-}} = \mathrm{Al}\)</li>
+              <li>C : 2 = 2 ; O : 1 = 1 ; H : 4 à gauche, 6 à droite, on ajoute 2 \(\mathrm{H^{+}}\) ; charge +2 à gauche : \(\mathrm{C_2H_4O} + 2\,\mathrm{H^{+}} + 2\,\mathrm{e^{-}} = \mathrm{C_2H_6O}\)</li>
+              <li>O : 2 à gauche, 1 à droite, on ajoute une molécule d’eau ; H : 4 à gauche, 6 à droite, on ajoute 2 \(\mathrm{H^{+}}\) ; charge +2 : \(\mathrm{C_2H_4O_2} + 2\,\mathrm{H^{+}} + 2\,\mathrm{e^{-}} = \mathrm{C_2H_4O} + \mathrm{H_2O}\)</li>
+            </ol>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example" id="ex-3">
+        <p class="box-title">Exercice 3 : du zinc dans l’acide chlorhydrique</p>
+        <p>On plonge une lame de zinc Zn dans un bécher contenant de l’acide chlorhydrique \((\mathrm{H^{+}} + \mathrm{Cl^{-}})\). On observe un dégagement de dihydrogène \(\mathrm{H_2}\) et la formation d’ions \(\mathrm{Zn^{2+}}\).</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Quels sont les réactifs de la réaction ?</li>
+          <li>Quels sont les produits ?</li>
+          <li>Écris l’équation de la réaction, à partir des demi-équations des couples \(\mathrm{Zn^{2+}}/\mathrm{Zn}\) et \(\mathrm{H^{+}}/\mathrm{H_2}\).</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>Le zinc \(\mathrm{Zn}\) et les ions \(\mathrm{H^{+}}\). Les ions chlorure ne réagissent pas : ce sont des ions spectateurs.</li>
+              <li>Le dihydrogène \(\mathrm{H_2}\) et les ions zinc \(\mathrm{Zn^{2+}}\).</li>
+              <li>\(\mathrm{Zn} = \mathrm{Zn^{2+}} + 2\,\mathrm{e^{-}}\) et \(2\,\mathrm{H^{+}} + 2\,\mathrm{e^{-}} = \mathrm{H_2}\) échangent 2 électrons : \(\mathrm{Zn} + 2\,\mathrm{H^{+}} \longrightarrow \mathrm{Zn^{2+}} + \mathrm{H_2}\).</li>
+            </ol>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example" id="ex-4">
+        <p class="box-title">Exercice 4 : eau de Javel et détartrant</p>
+        <p>L’eau de Javel contient des ions hypochlorite \(\mathrm{ClO^{-}}\), oxydant du couple \(\mathrm{ClO^{-}}/\mathrm{Cl_2}\). Un détartrant à l’acide chlorhydrique contient des ions \(\mathrm{H^{+}}\) et des ions \(\mathrm{Cl^{-}}\), réducteur du couple \(\mathrm{Cl_2}/\mathrm{Cl^{-}}\).</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Écris la demi-équation du couple \(\mathrm{ClO^{-}}/\mathrm{Cl_2}\).</li>
+          <li>Écris la demi-équation du couple \(\mathrm{Cl_2}/\mathrm{Cl^{-}}\).</li>
+          <li>Écris l’équation de la réaction entre les ions \(\mathrm{ClO^{-}}\) et les ions \(\mathrm{Cl^{-}}\).</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>Cl : 2 \(\mathrm{ClO^{-}}\) ; O : 2 molécules d’eau ; H : 4 \(\mathrm{H^{+}}\) ; charge −2 + 4 = +2 : \(2\,\mathrm{ClO^{-}} + 4\,\mathrm{H^{+}} + 2\,\mathrm{e^{-}} = \mathrm{Cl_2} + 2\,\mathrm{H_2O}\)</li>
+              <li>\(\mathrm{Cl_2} + 2\,\mathrm{e^{-}} = 2\,\mathrm{Cl^{-}}\)</li>
+              <li>Avec \(2\,\mathrm{Cl^{-}} = \mathrm{Cl_2} + 2\,\mathrm{e^{-}}\) : \(2\,\mathrm{ClO^{-}} + 2\,\mathrm{Cl^{-}} + 4\,\mathrm{H^{+}} \longrightarrow 2\,\mathrm{Cl_2} + 2\,\mathrm{H_2O}\), soit en simplifiant par 2 : \(\mathrm{ClO^{-}} + \mathrm{Cl^{-}} + 2\,\mathrm{H^{+}} \longrightarrow \mathrm{Cl_2} + \mathrm{H_2O}\).</li>
+            </ol>
+            <p class="note">C’est pour cela qu’il ne faut <b>jamais</b> mélanger eau de Javel et détartrant acide : il se dégage du dichlore, un gaz toxique. La fiche note les ions \(\mathrm{H_3O^{+}}\) : dans les demi-équations, on les écrit \(\mathrm{H^{+}}\).</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example wide" id="ex-5">
+        <p class="box-title">Exercice 5 : permanganate et eau oxygénée</p>
+        <p class="measure">On verse dans un bécher 20 mL d’une solution violette de permanganate de potassium, contenant des ions \(\mathrm{MnO_4^{-}}\). On ajoute 10 mL d’eau oxygénée \(\mathrm{H_2O_2}\) : la solution devient incolore. Écris l’équation de la réaction, à partir des demi-équations des couples \(\mathrm{MnO_4^{-}}/\mathrm{Mn^{2+}}\) et \(\mathrm{O_2}/\mathrm{H_2O_2}\).</p>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>\(\mathrm{MnO_4^{-}} + 8\,\mathrm{H^{+}} + 5\,\mathrm{e^{-}} = \mathrm{Mn^{2+}} + 4\,\mathrm{H_2O}\), multipliée par 2.</li>
+              <li>\(\mathrm{H_2O_2} = \mathrm{O_2} + 2\,\mathrm{H^{+}} + 2\,\mathrm{e^{-}}\), multipliée par 5 : 10 électrons de chaque côté.</li>
+              <li>Somme : \(2\,\mathrm{MnO_4^{-}} + 16\,\mathrm{H^{+}} + 5\,\mathrm{H_2O_2} \longrightarrow 2\,\mathrm{Mn^{2+}} + 8\,\mathrm{H_2O} + 5\,\mathrm{O_2} + 10\,\mathrm{H^{+}}\).</li>
+              <li>On simplifie les ions \(\mathrm{H^{+}}\) : \(2\,\mathrm{MnO_4^{-}} + 6\,\mathrm{H^{+}} + 5\,\mathrm{H_2O_2} \longrightarrow 2\,\mathrm{Mn^{2+}} + 5\,\mathrm{O_2} + 8\,\mathrm{H_2O}\).</li>
+            </ol>
+            <p class="note">La solution se décolore : les ions permanganate, violets, sont consommés ; les ions \(\mathrm{Mn^{2+}}\) formés sont presque incolores.</p>
+          </div>
+        </details>
+      </article>
+    </div>
+
+    <h3 class="part-title"><span class="roman">B.</span> Exercices types DS</h3>
+    <div class="bento">
+      <article class="box example wide" id="ex-6">
+        <p class="box-title">Exercice 6 : aluminium et ions cuivre, ions fer(II) et permanganate</p>
+        <p class="measure"><b>Partie 1.</b> L’aluminium Al intervient dans la demi-équation \(\mathrm{Al^{3+}} + 3\,\mathrm{e^{-}} = \mathrm{Al}\). La demi-équation du couple du cuivre est \(\mathrm{Cu^{2+}} + 2\,\mathrm{e^{-}} = \mathrm{Cu}\).</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>L’aluminium Al est-il un réducteur ou un oxydant ? Justifie.</li>
+          <li>Donne le couple du cuivre.</li>
+          <li>Écris l’équation de la réaction entre l’aluminium Al et les ions cuivre \(\mathrm{Cu^{2+}}\).</li>
+        </ol>
+        <p class="measure"><b>Partie 2.</b></p>
+        <ol class="steps-list" start="4" style="--tone: var(--amber); counter-reset: s 3">
+          <li>Écris la demi-équation du couple \(\mathrm{Fe^{3+}}/\mathrm{Fe^{2+}}\).</li>
+          <li>Écris la demi-équation du couple \(\mathrm{MnO_4^{-}}/\mathrm{Mn^{2+}}\).</li>
+          <li>Écris l’équation de la réaction entre les ions \(\mathrm{Fe^{2+}}\) et les ions permanganate \(\mathrm{MnO_4^{-}}\).</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>Al est du côté sans électrons : il peut en <b>céder</b> trois, \(\mathrm{Al} = \mathrm{Al^{3+}} + 3\,\mathrm{e^{-}}\). C’est le réducteur du couple \(\mathrm{Al^{3+}}/\mathrm{Al}\).</li>
+              <li>\(\mathrm{Cu^{2+}}/\mathrm{Cu}\).</li>
+              <li>\((\mathrm{Al} = \mathrm{Al^{3+}} + 3\,\mathrm{e^{-}}) \times 2\) et \((\mathrm{Cu^{2+}} + 2\,\mathrm{e^{-}} = \mathrm{Cu}) \times 3\) : 6 électrons échangés, \(2\,\mathrm{Al} + 3\,\mathrm{Cu^{2+}} \longrightarrow 2\,\mathrm{Al^{3+}} + 3\,\mathrm{Cu}\).</li>
+              <li>\(\mathrm{Fe^{3+}} + \mathrm{e^{-}} = \mathrm{Fe^{2+}}\)</li>
+              <li>\(\mathrm{MnO_4^{-}} + 8\,\mathrm{H^{+}} + 5\,\mathrm{e^{-}} = \mathrm{Mn^{2+}} + 4\,\mathrm{H_2O}\)</li>
+              <li>\((\mathrm{Fe^{2+}} = \mathrm{Fe^{3+}} + \mathrm{e^{-}}) \times 5\) : \(\mathrm{MnO_4^{-}} + 8\,\mathrm{H^{+}} + 5\,\mathrm{Fe^{2+}} \longrightarrow \mathrm{Mn^{2+}} + 5\,\mathrm{Fe^{3+}} + 4\,\mathrm{H_2O}\).</li>
+            </ol>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example" id="ex-7">
+        <p class="box-title">Exercice 7 : identifier les produits</p>
+        <p>On plonge une lame de zinc dans de l’acide chlorhydrique \((\mathrm{H^{+}} + \mathrm{Cl^{-}})\). On observe un dégagement gazeux : une flamme approchée provoque une petite détonation. On ajoute de la soude dans le bécher : un précipité blanc se forme.</p>
+        <div class="table-scroll"><table class="fit">
+          <thead><tr><th>Espèce</th><th>Test</th></tr></thead>
+          <tbody>
+            <tr><td>ions zinc \(\mathrm{Zn^{2+}}\)</td><td>soude : précipité blanc</td></tr>
+            <tr><td>dichlore \(\mathrm{Cl_2}\)</td><td>décoloration de l’indigo</td></tr>
+            <tr><td>dihydrogène \(\mathrm{H_2}\)</td><td>légère détonation près d’une flamme</td></tr>
+          </tbody>
+        </table></div>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Les ions \(\mathrm{Cl^{-}}\) ne réagissent pas : donne les formules des réactifs.</li>
+          <li>Donne les noms et les formules des produits. Justifie.</li>
+          <li>Écris la demi-équation du couple \(\mathrm{Zn^{2+}}/\mathrm{Zn}\).</li>
+          <li>Écris la demi-équation du couple \(\mathrm{H^{+}}/\mathrm{H_2}\).</li>
+          <li>Écris l’équation de la réaction.</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>\(\mathrm{Zn}\) et \(\mathrm{H^{+}}\).</li>
+              <li>Le dihydrogène \(\mathrm{H_2}\) (le gaz provoque une légère détonation) et les ions zinc \(\mathrm{Zn^{2+}}\) (précipité blanc avec la soude).</li>
+              <li>\(\mathrm{Zn^{2+}} + 2\,\mathrm{e^{-}} = \mathrm{Zn}\)</li>
+              <li>\(2\,\mathrm{H^{+}} + 2\,\mathrm{e^{-}} = \mathrm{H_2}\)</li>
+              <li>\(\mathrm{Zn} + 2\,\mathrm{H^{+}} \longrightarrow \mathrm{Zn^{2+}} + \mathrm{H_2}\)</li>
+            </ol>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example" id="ex-8">
+        <p class="box-title">Exercice 8 : la pile à combustible</p>
+        <p>Le schéma présente le principe d’une pile à combustible. Le dihydrogène \(\mathrm{H_2}\) arrive à l’électrode 1, le dioxygène \(\mathrm{O_2}\) à l’électrode 2. Couples : \(\mathrm{O_2}/\mathrm{H_2O}\) et \(\mathrm{H^{+}}/\mathrm{H_2}\).</p>
+        <figure class="fig-wrap" data-fig="pac"></figure>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Place le sens du courant I, les bornes + et −, l’anode et la cathode.</li>
+          <li>Écris la demi-équation qui a lieu à l’électrode 1.</li>
+          <li>Écris la demi-équation qui a lieu à l’électrode 2.</li>
+          <li>Écris l’équation de la réaction qui se produit quand la pile fonctionne.</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <figure class="fig-wrap" data-fig="pacSol"></figure>
+            <ol class="steps-list">
+              <li>Les électrons quittent l’électrode 1 : elle est le siège d’une oxydation, c’est l’<b>anode</b>, borne −. L’électrode 2 reçoit les électrons : c’est la <b>cathode</b>, borne +. Le courant circule en sens inverse des électrons : de l’électrode 2 vers l’électrode 1, à travers la lampe.</li>
+              <li>\(\mathrm{H_2} = 2\,\mathrm{H^{+}} + 2\,\mathrm{e^{-}}\) (oxydation)</li>
+              <li>\(\mathrm{O_2} + 4\,\mathrm{H^{+}} + 4\,\mathrm{e^{-}} = 2\,\mathrm{H_2O}\) (réduction)</li>
+              <li>En multipliant la première par 2 : \(2\,\mathrm{H_2} + \mathrm{O_2} \longrightarrow 2\,\mathrm{H_2O}\).</li>
+            </ol>
+            <p class="note">La fiche donne le couple \(\mathrm{H_2O}/\mathrm{H_2}\) : dans cet électrolyte acide (ions \(\mathrm{H^{+}}\) sur le schéma), sa demi-équation s’écrit avec le couple \(\mathrm{H^{+}}/\mathrm{H_2}\). Elle parle aussi de l’« électrolyte 1 » et de l’« électrolyte 2 » : ce sont les électrodes 1 et 2.</p>
+          </div>
+        </details>
+      </article>
+    </div>
+
+    <h3 class="part-title"><span class="roman">C.</span> Pour s’entraîner : réactions d’oxydoréduction</h3>
+    <div class="bento">
+      <article class="box example" id="ent-1">
+        <p class="box-title">Pour s’entraîner 1 : le mercure et les ions argent</p>
+        <p>Le mercure réagit avec les ions argent : \(2\,\mathrm{Hg} + 2\,\mathrm{Ag^{+}} \longrightarrow \mathrm{Hg_2^{2+}} + 2\,\mathrm{Ag}\).</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Définis les termes oxydant et réducteur.</li>
+          <li>Identifie les espèces oxydées et les espèces réduites.</li>
+          <li>Donne les couples oxydant/réducteur mis en jeu.</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>Un oxydant est une espèce capable de capter des électrons ; un réducteur, une espèce capable d’en céder.</li>
+              <li>Les ions argent deviennent de l’argent métallique en captant un électron : ils sont <b>réduits</b>. Le mercure devient un cation en cédant des électrons : il est <b>oxydé</b>.</li>
+              <li>\(\mathrm{Ag^{+}}/\mathrm{Ag}\) et \(\mathrm{Hg_2^{2+}}/\mathrm{Hg}\).</li>
+            </ol>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example" id="ent-2">
+        <p class="box-title">Pour s’entraîner 2 : cinq demi-équations</p>
+        <p>Établis les demi-équations des couples : \(\mathrm{IO_3^{-}}/\mathrm{I_2}\) ; \(\mathrm{HClO}/\mathrm{Cl_2}\) ; \(\mathrm{S_4O_6^{2-}}/\mathrm{S_2O_3^{2-}}\) ; \(\mathrm{Al^{3+}}/\mathrm{Al}\) ; \(\mathrm{CO_2}/\mathrm{H_2C_2O_4}\).</p>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>\(2\,\mathrm{IO_3^{-}} + 12\,\mathrm{H^{+}} + 10\,\mathrm{e^{-}} = \mathrm{I_2} + 6\,\mathrm{H_2O}\)</li>
+              <li>\(2\,\mathrm{HClO} + 2\,\mathrm{H^{+}} + 2\,\mathrm{e^{-}} = \mathrm{Cl_2} + 2\,\mathrm{H_2O}\)</li>
+              <li>\(\mathrm{S_4O_6^{2-}} + 2\,\mathrm{e^{-}} = 2\,\mathrm{S_2O_3^{2-}}\)</li>
+              <li>\(\mathrm{Al^{3+}} + 3\,\mathrm{e^{-}} = \mathrm{Al}\)</li>
+              <li>\(2\,\mathrm{CO_2} + 2\,\mathrm{H^{+}} + 2\,\mathrm{e^{-}} = \mathrm{H_2C_2O_4}\)</li>
+            </ol>
+            <p class="note">Vérification de la première : I : 2 = 2 ; O : 6 = 6 ; H : 12 = 12 ; charge : \(-2 + 12 - 10 = 0\) des deux côtés.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example wide" id="ent-3">
+        <p class="box-title">Pour s’entraîner 3 : établir quatre équations</p>
+        <p class="measure">Établis l’équation de la réaction entre : 1. le diiode \(\mathrm{I_2}\) et le dioxyde de soufre \(\mathrm{SO_2}\) (couples \(\mathrm{I_2}/\mathrm{I^{-}}\) et \(\mathrm{SO_4^{2-}}/\mathrm{SO_2}\)) ; 2. les ions nitrate \(\mathrm{NO_3^{-}}\) et le zinc métallique (couples \(\mathrm{NO_3^{-}}/\mathrm{NO}\) et \(\mathrm{Zn^{2+}}/\mathrm{Zn}\)) ; 3. le dibrome \(\mathrm{Br_2}\) et les ions thiosulfate \(\mathrm{S_2O_3^{2-}}\) (couples \(\mathrm{Br_2}/\mathrm{Br^{-}}\) et \(\mathrm{S_4O_6^{2-}}/\mathrm{S_2O_3^{2-}}\)) ; 4. le nickel Ni et les ions cadmium \(\mathrm{Cd^{2+}}\) (couples \(\mathrm{Ni^{2+}}/\mathrm{Ni}\) et \(\mathrm{Cd^{2+}}/\mathrm{Cd}\)). Indique à chaque fois les espèces réduites et oxydées.</p>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>\(\mathrm{I_2} + 2\,\mathrm{e^{-}} = 2\,\mathrm{I^{-}}\) et \(\mathrm{SO_2} + 2\,\mathrm{H_2O} = \mathrm{SO_4^{2-}} + 4\,\mathrm{H^{+}} + 2\,\mathrm{e^{-}}\) : \(\mathrm{I_2} + \mathrm{SO_2} + 2\,\mathrm{H_2O} \longrightarrow 2\,\mathrm{I^{-}} + \mathrm{SO_4^{2-}} + 4\,\mathrm{H^{+}}\). \(\mathrm{I_2}\) est réduit, \(\mathrm{SO_2}\) est oxydé.</li>
+              <li>\((\mathrm{NO_3^{-}} + 4\,\mathrm{H^{+}} + 3\,\mathrm{e^{-}} = \mathrm{NO} + 2\,\mathrm{H_2O}) \times 2\) et \((\mathrm{Zn} = \mathrm{Zn^{2+}} + 2\,\mathrm{e^{-}}) \times 3\) : \(3\,\mathrm{Zn} + 2\,\mathrm{NO_3^{-}} + 8\,\mathrm{H^{+}} \longrightarrow 3\,\mathrm{Zn^{2+}} + 2\,\mathrm{NO} + 4\,\mathrm{H_2O}\). Zn est oxydé, \(\mathrm{NO_3^{-}}\) est réduit.</li>
+              <li>\(\mathrm{Br_2} + 2\,\mathrm{e^{-}} = 2\,\mathrm{Br^{-}}\) et \(2\,\mathrm{S_2O_3^{2-}} = \mathrm{S_4O_6^{2-}} + 2\,\mathrm{e^{-}}\) : \(\mathrm{Br_2} + 2\,\mathrm{S_2O_3^{2-}} \longrightarrow 2\,\mathrm{Br^{-}} + \mathrm{S_4O_6^{2-}}\). \(\mathrm{Br_2}\) est réduit, \(\mathrm{S_2O_3^{2-}}\) est oxydé.</li>
+              <li>\(\mathrm{Ni} = \mathrm{Ni^{2+}} + 2\,\mathrm{e^{-}}\) et \(\mathrm{Cd^{2+}} + 2\,\mathrm{e^{-}} = \mathrm{Cd}\) : \(\mathrm{Ni} + \mathrm{Cd^{2+}} \longrightarrow \mathrm{Ni^{2+}} + \mathrm{Cd}\). Ni est oxydé, \(\mathrm{Cd^{2+}}\) est réduit.</li>
+            </ol>
+            <p class="note">Pour le 4, l’écriture de l’équation suit bien la méthode. En réalité, au laboratoire, le nickel ne réduit presque pas les ions cadmium : c’est le cadmium qui réduit les ions nickel. Prévoir le sens spontané d’une réaction est au programme de Terminale.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example" id="ent-4">
+        <p class="box-title">Pour s’entraîner 4 : les ions or et le magnésium</p>
+        <p>Les ions or \(\mathrm{Au^{3+}}\) réagissent avec le magnésium Mg pour donner un dépôt d’or métallique et des ions magnésium \(\mathrm{Mg^{2+}}\).</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Quels sont les couples oxydant/réducteur mis en jeu ?</li>
+          <li>Écris les demi-équations électroniques.</li>
+          <li>Déduis-en l’équation de la réaction.</li>
+          <li>Identifie le réactif oxydé et le réactif réduit.</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>\(\mathrm{Au^{3+}}/\mathrm{Au}\) et \(\mathrm{Mg^{2+}}/\mathrm{Mg}\).</li>
+              <li>\(\mathrm{Au^{3+}} + 3\,\mathrm{e^{-}} = \mathrm{Au}\) et \(\mathrm{Mg^{2+}} + 2\,\mathrm{e^{-}} = \mathrm{Mg}\).</li>
+              <li>\((\mathrm{Au^{3+}} + 3\,\mathrm{e^{-}} = \mathrm{Au}) \times 2\) et \((\mathrm{Mg} = \mathrm{Mg^{2+}} + 2\,\mathrm{e^{-}}) \times 3\) : \(2\,\mathrm{Au^{3+}} + 3\,\mathrm{Mg} \longrightarrow 2\,\mathrm{Au} + 3\,\mathrm{Mg^{2+}}\).</li>
+              <li>L’ion \(\mathrm{Au^{3+}}\) est réduit, le magnésium est oxydé.</li>
+            </ol>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example" id="ent-5">
+        <p class="box-title">Pour s’entraîner 5 : en milieu acide</p>
+        <p>Écris la demi-équation électronique de chaque couple en milieu acide (avec des ions \(\mathrm{H^{+}}\)) : \(\mathrm{PbO_2}/\mathrm{PbO}\) ; \(\mathrm{ClO^{-}}/\mathrm{Cl^{-}}\) ; \(\mathrm{NO_3^{-}}/\mathrm{NO}\).</p>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>\(\mathrm{PbO_2} + 2\,\mathrm{H^{+}} + 2\,\mathrm{e^{-}} = \mathrm{PbO} + \mathrm{H_2O}\)</li>
+              <li>\(\mathrm{ClO^{-}} + 2\,\mathrm{H^{+}} + 2\,\mathrm{e^{-}} = \mathrm{Cl^{-}} + \mathrm{H_2O}\)</li>
+              <li>\(\mathrm{NO_3^{-}} + 4\,\mathrm{H^{+}} + 3\,\mathrm{e^{-}} = \mathrm{NO} + 2\,\mathrm{H_2O}\)</li>
+            </ol>
+            <p class="note">Charges de la dernière : \(-1 + 4 - 3 = 0\) à gauche, 0 à droite.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example" id="ent-6">
+        <p class="box-title">Pour s’entraîner 6 : l’eau de Javel s’use</p>
+        <p>L’eau de Javel est obtenue en faisant barboter du dichlore dans une solution d’hydroxyde de sodium. Ses ions hypochlorite \(\mathrm{ClO^{-}}\), fortement oxydants, oxydent l’eau elle-même : c’est ce qui limite sa durée d’utilisation. Couples : \(\mathrm{ClO^{-}}/\mathrm{Cl^{-}}\) et \(\mathrm{O_2}/\mathrm{H_2O}\).</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Établis l’équation de la réaction modélisant l’oxydation de l’eau par les ions hypochlorite.</li>
+          <li>Justifie le rôle oxydant de l’ion hypochlorite.</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>\((\mathrm{ClO^{-}} + 2\,\mathrm{H^{+}} + 2\,\mathrm{e^{-}} = \mathrm{Cl^{-}} + \mathrm{H_2O}) \times 2\) et \(2\,\mathrm{H_2O} = \mathrm{O_2} + 4\,\mathrm{H^{+}} + 4\,\mathrm{e^{-}}\) : la somme donne \(2\,\mathrm{ClO^{-}} + 4\,\mathrm{H^{+}} + 2\,\mathrm{H_2O} \longrightarrow 2\,\mathrm{Cl^{-}} + 2\,\mathrm{H_2O} + \mathrm{O_2} + 4\,\mathrm{H^{+}}\). On simplifie : \(2\,\mathrm{ClO^{-}} \longrightarrow 2\,\mathrm{Cl^{-}} + \mathrm{O_2}\).</li>
+              <li>L’ion hypochlorite capte des électrons (il devient \(\mathrm{Cl^{-}}\)) : c’est l’oxydant.</li>
+            </ol>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example" id="ent-7">
+        <p class="box-title">Pour s’entraîner 7 : le cuivre et l’acide nitrique</p>
+        <p>Une solution d’acide nitrique contient des ions \(\mathrm{H^{+}}\) et \(\mathrm{NO_3^{-}}\). L’ion nitrate est l’oxydant du couple \(\mathrm{NO_3^{-}}/\mathrm{NO}\), NO étant le monoxyde d’azote.</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Écris la demi-équation du couple \(\mathrm{NO_3^{-}}/\mathrm{NO}\).</li>
+          <li>Le cuivre métallique réagit avec l’acide nitrique pour donner des ions \(\mathrm{Cu^{2+}}\). Écris l’équation de la réaction.</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>\(\mathrm{NO_3^{-}} + 4\,\mathrm{H^{+}} + 3\,\mathrm{e^{-}} = \mathrm{NO} + 2\,\mathrm{H_2O}\)</li>
+              <li>\((\mathrm{NO_3^{-}} + 4\,\mathrm{H^{+}} + 3\,\mathrm{e^{-}} = \mathrm{NO} + 2\,\mathrm{H_2O}) \times 2\) et \((\mathrm{Cu} = \mathrm{Cu^{2+}} + 2\,\mathrm{e^{-}}) \times 3\) : \(3\,\mathrm{Cu} + 2\,\mathrm{NO_3^{-}} + 8\,\mathrm{H^{+}} \longrightarrow 3\,\mathrm{Cu^{2+}} + 2\,\mathrm{NO} + 4\,\mathrm{H_2O}\).</li>
+            </ol>
+            <p class="note"><b>Erreur du corrigé fourni</b> : il écrit \(\mathrm{NO_3^{-}} + 4\,\mathrm{H^{+}} + 4\,\mathrm{e^{-}} = \mathrm{NO} + 2\,\mathrm{H_2O}\). La charge n’y est pas conservée (\(-1 + 4 - 4 = -1\) à gauche, 0 à droite) : il faut 3 électrons, comme aux exercices 3 et 5. Son équation finale, \(2\,\mathrm{Cu} + \mathrm{NO_3^{-}} + 4\,\mathrm{H^{+}} \longrightarrow \mathrm{NO} + 2\,\mathrm{Cu^{2+}} + 2\,\mathrm{H_2O}\), n’est donc pas équilibrée (+3 à gauche, +4 à droite).</p>
+          </div>
+        </details>
+      </article>
+    </div>
+
+    <h3 class="part-title"><span class="roman">D.</span> Nouveaux exercices, dans le même esprit</h3>
+    <div class="bento">
+      <article class="box example wide" id="ex-n1">
+        <p class="box-title">Nouvel exercice : la pile Daniell</p>
+        <p class="measure">On réalise la pile ci-dessous : une lame de zinc plonge dans une solution de sulfate de zinc, une lame de cuivre dans une solution de sulfate de cuivre, et un pont salin relie les deux solutions. Quand la pile alimente la lampe, la lame de zinc s’use et du cuivre se dépose sur la lame de cuivre.</p>
+        <figure class="fig-wrap" data-fig="daniell"></figure>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Écris la demi-équation qui a lieu sur chaque lame. Laquelle est une oxydation ?</li>
+          <li>Quelle lame est l’anode ? La cathode ? Où sont les bornes + et − de la pile ?</li>
+          <li>Dans quel sens circulent les électrons dans les fils ? Et le courant ?</li>
+          <li>Écris l’équation de fonctionnement de la pile.</li>
+          <li>Quel est le rôle du pont salin ?</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <figure class="fig-wrap" data-fig="daniellSol"></figure>
+            <ol class="steps-list">
+              <li>Lame de zinc : \(\mathrm{Zn} = \mathrm{Zn^{2+}} + 2\,\mathrm{e^{-}}\), une <b>oxydation</b> (le zinc perd des électrons, la lame s’use). Lame de cuivre : \(\mathrm{Cu^{2+}} + 2\,\mathrm{e^{-}} = \mathrm{Cu}\), une réduction.</li>
+              <li>L’anode, siège de l’oxydation, est la lame de zinc : c’est la borne −. La cathode est la lame de cuivre : c’est la borne +.</li>
+              <li>Les électrons vont de la lame de zinc vers la lame de cuivre, par les fils et la lampe. Le courant circule en sens inverse : de la lame de cuivre (+) vers la lame de zinc (−).</li>
+              <li>\(\mathrm{Zn} + \mathrm{Cu^{2+}} \longrightarrow \mathrm{Zn^{2+}} + \mathrm{Cu}\)</li>
+              <li>Il laisse circuler des ions entre les deux solutions : chacune reste électriquement neutre, et le circuit est fermé.</li>
+            </ol>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example" id="ex-n2">
+        <p class="box-title">Nouvel exercice : l’arbre de Diane</p>
+        <p>On plonge un fil de cuivre dans une solution incolore de nitrate d’argent \((\mathrm{Ag^{+}} + \mathrm{NO_3^{-}})\). Après quelques minutes, des cristaux d’argent se forment sur le fil et la solution devient bleue.</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Quels sont les couples oxydant/réducteur mis en jeu ?</li>
+          <li>Écris les demi-équations électroniques.</li>
+          <li>Établis l’équation de la réaction.</li>
+          <li>Quelle espèce est oxydée ? Laquelle est réduite ?</li>
+          <li>Pourquoi la solution devient-elle bleue ? Quel test le confirmerait ?</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>\(\mathrm{Ag^{+}}/\mathrm{Ag}\) et \(\mathrm{Cu^{2+}}/\mathrm{Cu}\).</li>
+              <li>\(\mathrm{Ag^{+}} + \mathrm{e^{-}} = \mathrm{Ag}\) et \(\mathrm{Cu} = \mathrm{Cu^{2+}} + 2\,\mathrm{e^{-}}\).</li>
+              <li>La première est multipliée par 2 : \(2\,\mathrm{Ag^{+}} + \mathrm{Cu} \longrightarrow 2\,\mathrm{Ag} + \mathrm{Cu^{2+}}\).</li>
+              <li>Le cuivre est oxydé (il cède des électrons) ; les ions argent sont réduits.</li>
+              <li>Il se forme des ions cuivre \(\mathrm{Cu^{2+}}\), bleus en solution. Avec la soude, ils donnent un précipité bleu.</li>
+            </ol>
+          </div>
+        </details>
+      </article>
+
+      <article class="box example" id="ex-n3">
+        <p class="box-title">Nouvel exercice (type DS) : l’éthylotest</p>
+        <p>Dans un éthylotest chimique, les ions dichromate \(\mathrm{Cr_2O_7^{2-}}\), orange, réagissent en milieu acide avec l’éthanol \(\mathrm{C_2H_6O}\) de l’air expiré : il se forme des ions chrome \(\mathrm{Cr^{3+}}\), verts, et de l’éthanal \(\mathrm{C_2H_4O}\).</p>
+        <ol class="steps-list" style="--tone: var(--amber)">
+          <li>Quel est l’oxydant ? Quel est le réducteur ?</li>
+          <li>Écris la demi-équation du couple \(\mathrm{Cr_2O_7^{2-}}/\mathrm{Cr^{3+}}\) avec la méthode en 4 étapes.</li>
+          <li>Écris celle du couple \(\mathrm{C_2H_4O}/\mathrm{C_2H_6O}\).</li>
+          <li>Établis l’équation de la réaction.</li>
+          <li>Pourquoi les cristaux changent-ils de couleur ?</li>
+        </ol>
+        <details class="solution"><summary>Solution</summary>
+          <div class="sol-body">
+            <ol class="steps-list">
+              <li>L’oxydant est l’ion dichromate (il capte des électrons et devient \(\mathrm{Cr^{3+}}\)) ; le réducteur est l’éthanol.</li>
+              <li>Cr : \(\mathrm{Cr_2O_7^{2-}} = 2\,\mathrm{Cr^{3+}}\) ; O : 7 \(\mathrm{H_2O}\) à droite ; H : 14 \(\mathrm{H^{+}}\) à gauche ; charge : \(-2 + 14 = +12\) à gauche, \(+6\) à droite, donc 6 électrons : \(\mathrm{Cr_2O_7^{2-}} + 14\,\mathrm{H^{+}} + 6\,\mathrm{e^{-}} = 2\,\mathrm{Cr^{3+}} + 7\,\mathrm{H_2O}\).</li>
+              <li>\(\mathrm{C_2H_4O} + 2\,\mathrm{H^{+}} + 2\,\mathrm{e^{-}} = \mathrm{C_2H_6O}\)</li>
+              <li>La seconde, écrite dans le sens de l’oxydation, est multipliée par 3 ; on simplifie 6 \(\mathrm{H^{+}}\) : \(\mathrm{Cr_2O_7^{2-}} + 3\,\mathrm{C_2H_6O} + 8\,\mathrm{H^{+}} \longrightarrow 2\,\mathrm{Cr^{3+}} + 3\,\mathrm{C_2H_4O} + 7\,\mathrm{H_2O}\).</li>
+              <li>Les ions dichromate, orange, sont consommés ; il se forme des ions \(\mathrm{Cr^{3+}}\), verts.</li>
+            </ol>
+          </div>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================================================== 3. MANIPULER -->
+  <section class="step" id="manipuler">
+    <header class="step-head">
+      <span class="step-badge" aria-hidden="true">3</span>
+      <div>
+        <h2>Manipuler</h2>
+        <p>Bouge les curseurs et prédis le résultat avant de regarder. Côté gauche (oxydant) en violet, côté droit (réducteur) en rose, électrons en ambre ; dans la pile, les ions cuivre en bleu et les ions zinc en orange.</p>
       </div>
-      <div class="q" data-answer="3">
-        <p>Une anode sacrificielle en zinc protège une coque en acier parce que :</p>
-        <ol class="choices"><li>le zinc est isolant</li><li>le zinc réduit l'eau de mer</li><li>le zinc ne réagit pas</li><li>le zinc s'oxyde à la place du fer</li></ol>
-        <p class="explain">Le zinc, plus réducteur, cède ses électrons en premier.</p>
+    </header>
+    <div class="bento">
+      <div class="widget" id="w-demi">
+        <p class="widget-title">Écrire une demi-équation, étape par étape</p>
+        <p class="hint">Choisis un couple et avance d’une étape à la fois, comme dans la méthode du cours. Pour chaque élément et pour la charge, la barre de gauche (côté de l’oxydant) doit atteindre la hauteur de celle de droite : à la fin, tout est conservé.</p>
+        <div class="lab">
+          <div class="lab-stage">
+            <canvas class="plot tall" aria-label="Diagramme en barres : nombre d’atomes de l’élément principal, d’oxygène, d’hydrogène, et charge totale, à gauche et à droite de la demi-équation"></canvas>
+            <ul class="legend">
+              <li><i class="area" style="background: var(--q-ox)"></i><span>côté gauche, celui de l’oxydant</span></li>
+              <li><i class="area" style="background: var(--q-red)"></i><span>côté droit, celui du réducteur</span></li>
+            </ul>
+          </div>
+          <div class="lab-side">
+            <div class="lab-formula eq-live" aria-live="polite" aria-label="Demi-équation à cette étape"></div>
+            <p class="step-note" aria-live="polite"></p>
+            <div class="seg wrap cp-seg" role="group" aria-label="Couple oxydant/réducteur">
+              <button type="button" data-cp="I2" aria-pressed="true" aria-label="Couple diiode, ions iodure">I₂/I⁻</button>
+              <button type="button" data-cp="H2O2" aria-pressed="false" aria-label="Couple peroxyde d’hydrogène, eau">H₂O₂/H₂O</button>
+              <button type="button" data-cp="MnO4" aria-pressed="false" aria-label="Couple ions permanganate, ions manganèse">MnO₄⁻/Mn²⁺</button>
+              <button type="button" data-cp="NO3" aria-pressed="false" aria-label="Couple ions nitrate, monoxyde d’azote">NO₃⁻/NO</button>
+              <button type="button" data-cp="Cr2O7" aria-pressed="false" aria-label="Couple ions dichromate, ions chrome">Cr₂O₇²⁻/Cr³⁺</button>
+              <button type="button" data-cp="IO3" aria-pressed="false" aria-label="Couple ions iodate, diiode">IO₃⁻/I₂</button>
+            </div>
+            <input type="hidden" data-k="cp" value="I2">
+            <div class="sliders">
+              <div class="slider" style="--tone: var(--q-new)">
+                <div class="slider-top"><label class="name" for="sl-st">Étape de la méthode</label><span><output class="v-st" for="sl-st"></output></span></div>
+                <input id="sl-st" type="range" data-k="st" min="0" max="4" step="1" value="0">
+              </div>
+            </div>
+            <div>
+              <p class="presets-label">Préréglages</p>
+              <div class="presets"></div>
+            </div>
+            <div class="kpis"></div>
+          </div>
+        </div>
       </div>
-      <div class="q" data-answer="1">
-        <p>Dans \(\mathrm{Al} + \mathrm{3\,Ag^+} \to \mathrm{Al^{3+}} + \mathrm{3\,Ag}\), combien d'électrons sont échangés ?</p>
-        <ol class="choices"><li>1</li><li>3</li><li>6</li><li>0</li></ol>
-        <p class="explain">Un Al cède 3 électrons, captés par 3 ions Ag⁺.</p>
+
+      <div class="widget" id="w-electrons">
+        <p class="widget-title">Équation de réaction : autant d’électrons cédés que captés</p>
+        <p class="hint">Multiplie chaque demi-équation. L’équation de la réaction ne s’écrit que quand les électrons captés par l’oxydant (barre violette) sont aussi nombreux que ceux cédés par le réducteur (barre rose) : ils disparaissent alors de l’équation.</p>
+        <div class="lab">
+          <div class="lab-stage">
+            <canvas class="plot tall" aria-label="Diagramme en barres : électrons captés par l’oxydant et électrons cédés par le réducteur"></canvas>
+            <ul class="legend">
+              <li><i class="area" style="background: var(--q-ox)"></i><span>électrons captés par l’oxydant</span></li>
+              <li><i class="area" style="background: var(--q-red)"></i><span>électrons cédés par le réducteur</span></li>
+            </ul>
+          </div>
+          <div class="lab-side">
+            <div class="lab-formula eq-sum" aria-live="polite"><div class="eq-sum-tex"></div><p class="eq-sum-msg" hidden></p></div>
+            <div class="seg wrap rx-seg" role="group" aria-label="Réaction">
+              <button type="button" data-rx="AgZn" aria-pressed="true">Ag⁺ + Zn</button>
+              <button type="button" data-rx="CuAl" aria-pressed="false">Cu²⁺ + Al</button>
+              <button type="button" data-rx="AuMg" aria-pressed="false">Au³⁺ + Mg</button>
+              <button type="button" data-rx="MnFe" aria-pressed="false">MnO₄⁻ + Fe²⁺</button>
+              <button type="button" data-rx="NOCu" aria-pressed="false">NO₃⁻ + Cu</button>
+              <button type="button" data-rx="OH" aria-pressed="false">O₂ + H₂</button>
+            </div>
+            <input type="hidden" data-k="rx" value="AgZn">
+            <div class="sliders">
+              <div class="slider" style="--tone: var(--q-ox)">
+                <div class="slider-top"><label class="name" for="sl-k1">Demi-équation de l’oxydant</label><span>× <output class="v-k1" for="sl-k1"></output></span></div>
+                <input id="sl-k1" type="range" data-k="k1" min="1" max="6" step="1" value="1">
+              </div>
+              <div class="slider" style="--tone: var(--q-red)">
+                <div class="slider-top"><label class="name" for="sl-k2">Demi-équation du réducteur</label><span>× <output class="v-k2" for="sl-k2"></output></span></div>
+                <input id="sl-k2" type="range" data-k="k2" min="1" max="6" step="1" value="1">
+              </div>
+            </div>
+            <div>
+              <p class="presets-label">Préréglages</p>
+              <div class="presets"></div>
+            </div>
+            <div class="kpis"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="widget" id="w-pile">
+        <p class="widget-title">La pile Daniell en fonctionnement</p>
+        <p class="hint">Quand la pile débite, chaque atome de zinc oxydé cède 2 électrons, qui réduisent un ion cuivre. Avance le fonctionnement : les ions zinc s’accumulent, les ions cuivre disparaissent. Quand il n’y en a plus, la pile est usée. Sur le graphique, x est la quantité de zinc oxydé, en millimoles.</p>
+        <div class="lab">
+          <div class="lab-stage">
+            <figure class="fig-wrap pile-live" aria-live="polite"></figure>
+            <canvas class="plot tall" aria-label="Quantités d’ions cuivre et d’ions zinc, en millimoles, en fonction de la quantité de zinc oxydé, en millimoles"></canvas>
+            <ul class="legend">
+              <li><i style="background: var(--q-Cu)"></i><span>ions cuivre \(\mathrm{Cu^{2+}}\) restants</span></li>
+              <li><i style="background: var(--q-Zn)"></i><span>ions zinc \(\mathrm{Zn^{2+}}\) en solution</span></li>
+            </ul>
+          </div>
+          <div class="lab-side">
+            <div class="lab-formula">\(\mathrm{Zn} + \mathrm{Cu^{2+}} \longrightarrow \mathrm{Zn^{2+}} + \mathrm{Cu}\)</div>
+            <div class="sliders">
+              <div class="slider" style="--tone: var(--q-Cu)">
+                <div class="slider-top"><label class="name" for="sl-pc">Concentration initiale des ions</label><span><output class="v-pc" for="sl-pc"></output> mol/L</span></div>
+                <input id="sl-pc" type="range" data-k="ci" min="0" max="4" step="1" value="1">
+              </div>
+              <div class="slider" style="--tone: var(--q-V)">
+                <div class="slider-top"><label class="name" for="sl-pv">Volume de chaque solution</label><span><output class="v-pv" for="sl-pv"></output> mL</span></div>
+                <input id="sl-pv" type="range" data-k="vi" min="0" max="3" step="1" value="1">
+              </div>
+              <div class="slider" style="--tone: var(--q-e)">
+                <div class="slider-top"><label class="name" for="sl-pp">Fonctionnement de la pile</label><span><output class="v-pp" for="sl-pp"></output> %</span></div>
+                <input id="sl-pp" type="range" data-k="pct" min="0" max="100" step="5" value="30">
+              </div>
+            </div>
+            <div>
+              <p class="presets-label">Préréglages</p>
+              <div class="presets"></div>
+            </div>
+            <div class="kpis"></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="videos">
-    <h2>Pour aller plus loin en vidéo</h2>
-    <ul class="videos">
-      <li><a href="https://www.youtube.com/results?search_query=demi+equation+electronique+oxydoreduction+premiere">Demi-équations électroniques<small>Recherche YouTube</small></a></li>
-      <li><a href="https://www.youtube.com/results?search_query=equation+oxydoreduction+methode+premiere">Écrire une équation d'oxydoréduction<small>Recherche YouTube</small></a></li>
-      <li><a href="https://www.youtube.com/results?search_query=corrosion+fer+protection+anode+sacrificielle">Corrosion et anode sacrificielle<small>Recherche YouTube</small></a></li>
-    </ul>
+  <!-- ===================================================== 4. ENTRAÎNEMENT -->
+  <section class="step" id="entrainement">
+    <header class="step-head">
+      <span class="step-badge" aria-hidden="true">4</span>
+      <div>
+        <h2>Entraînement</h2>
+        <p>Des questions qui se renouvellent à l’infini, dont des demi-équations et des équations à compléter case par case. Réussis <b>5 réponses de suite du premier coup</b> pour débloquer l’évaluation.</p>
+      </div>
+    </header>
+    <div class="bento work">
+      <div class="widget" id="w-drill"></div>
+      <div class="workspace-host" id="ws-train"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 5. ÉVALUATION -->
+  <section class="step" id="evaluation">
+    <header class="step-head">
+      <span class="step-badge" aria-hidden="true">5</span>
+      <div>
+        <h2>Évaluation</h2>
+        <p>Une copie sur 20 points, corrigée à la fin, sans limite de temps. La calculatrice passe en mode examen : seulement les calculs d’une calculatrice standard.</p>
+      </div>
+    </header>
+    <div class="bento work">
+      <div class="widget exam-card" id="exam"></div>
+      <div class="workspace-host" id="ws-exam"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 6. VALIDATION -->
+  <section class="step" id="validation">
+    <header class="step-head">
+      <span class="step-badge" aria-hidden="true">6</span>
+      <div>
+        <h2>Validation</h2>
+        <p>Au moins 15/20 : le chapitre est validé et le suivant s’ouvre. En dessous : retour à l’entraînement pour une nouvelle série de 5.</p>
+      </div>
+    </header>
+    <div class="widget valid-card" id="validation-card"></div>
   </section>
 </main>
 <script>
 window.addEventListener('DOMContentLoaded', function () {
-  var R = Course.rand, P = Course.pick, A = Course.approx;
-  // réducteurs : [formule, ion formé, électrons cédés, nb d'ions formés, E° du couple (V)]
-  // oxydants : [ion, espèce formée, électrons captés, nb d'ions consommés, E° du couple (V)]
-  var RED = { Zn: ['Zn', 'Zn²⁺', 2, 1, -0.76], Fe: ['Fe', 'Fe²⁺', 2, 1, -0.44], Al: ['Al', 'Al³⁺', 3, 1, -1.66], Cu: ['Cu', 'Cu²⁺', 2, 1, 0.34], H2: ['H₂', 'H⁺', 2, 2, 0] };
-  var OX = { Cu: ['Cu²⁺', 'Cu', 2, 1, 0.34], Ag: ['Ag⁺', 'Ag', 1, 1, 0.80], H: ['H⁺', 'H₂', 2, 2, 0], Fe: ['Fe²⁺', 'Fe', 2, 1, -0.44] };
-  function gcd(a, b) { return b ? gcd(b, a % b) : a; }
-  var w = document.getElementById('w-redox'), out = w.querySelector('.readout');
-  var G = Course.plot(w.querySelector('canvas'), { grid: false, axes: false });
-  Course.onInput(w, function (v) {
-    var r = RED[v.red], o = OX[v.ox];
-    var same = (v.red === v.ox) || (v.red === 'H2' && v.ox === 'H');
-    var l = r[2] * o[2] / gcd(r[2], o[2]), cr = l / r[2], co = l / o[2];
-    var c = function (k, sp) { return (k === 1 ? '' : k + ' ') + sp; };
-    // côté réducteur : cr × (formule) donne cr × r[3] ions ; côté oxydant : co × r[3] ions consommés donnent co espèces
-    var redL = c(cr, r[0]), redR = c(cr * r[3], r[1]), oxL = c(co * o[3], o[0]), oxR = c(co, o[1]);
-    G.draw = function (g) {
-      g.text(2, 2.3, redL, '--c1', { align: 'center', bold: true, size: 18 });
-      g.text(2, 0.4, redR, '--c1', { align: 'center', size: 16 });
-      g.text(8, 2.3, oxL, '--c2', { align: 'center', bold: true, size: 18 });
-      g.text(8, 0.4, oxR, '--c2', { align: 'center', size: 16 });
-      g.arrow(2, 1.95, 2, 0.8, '--c1');
-      g.arrow(8, 1.95, 8, 0.8, '--c2');
-      if (!same) { g.arrow(3, 1.9, 7, 1.9, '--c4'); g.text(5, 2.25, l + ' e⁻', '--c4', { align: 'center', bold: true, size: 15 }); }
-      g.text(2, -0.35, 'oxydation', '--muted', { align: 'center' });
-      g.text(8, -0.35, 'réduction', '--muted', { align: 'center' });
-    };
-    G.redraw({ xmin: 0, xmax: 10, ymin: -0.8, ymax: 2.9 });
-    out.textContent = same ? 'Choisis deux couples différents.' :
-      'oxydation : ' + r[0] + ' = ' + c(r[3], r[1]) + ' + ' + r[2] + ' e⁻   (×\u00a0' + cr + ')\nréduction : ' + c(o[3], o[0]) + ' + ' + o[2] + ' e⁻ = ' + o[1] + '   (×\u00a0' + co + ')' +
-      '\nbilan : ' + redL + ' + ' + oxL + ' → ' + redR + ' + ' + oxR + '   (' + l + ' électrons échangés)' +
-      (o[4] <= r[4] ? '\n(en pratique, cette réaction n’est pas spontanée : l’oxydant est trop faible face à ce réducteur — voir Terminale)' : '');
+  var C = window.CourseCore, CB = window.ChapterBank, Bank = CB.make(), F = CB.FIG, CP = CB.COUPLES;
+  function num(x, sig) { return Math.abs(x) < 1e-12 ? '0' : C.fmtNum(x, sig || 3).replace('-', '−'); }
+  function q(v) { return v === 0 ? '0' : (v > 0 ? '+' : '−') + Math.abs(v); }
+
+  /* ---------- schémas du cours et des exemples (dessinés par oxydoreduction.js) ---------- */
+  var FIGS = {
+    pileCours: function () { return F.pile({ left: 'Zn', right: 'Cu', anode: 'left', show: { e: true, I: true, signs: true, roles: true } }); },
+    pacCours: function () { return F.pac({ answers: true }); },
+    pac: function () { return F.pac(); },
+    pacSol: function () { return F.pac({ answers: true }); },
+    daniell: function () { return F.pile({ left: 'Zn', right: 'Cu', anode: 'left' }); },
+    daniellSol: function () { return F.pile({ left: 'Zn', right: 'Cu', anode: 'left', show: { e: true, I: true, signs: true, roles: true } }); }
+  };
+  document.querySelectorAll('figure[data-fig]').forEach(function (f) { f.innerHTML = FIGS[f.dataset.fig](); });
+
+  /** Boutons-bascules d'un widget reliés à un champ caché (data-k). */
+  function bindSeg(widget, sel, attr, input, onChange) {
+    var btns = widget.querySelectorAll(sel);
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var val = b.getAttribute(attr);
+        if (input.value === val) return;
+        input.value = val;
+        if (onChange) onChange(val);
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    });
+    return function (val) { btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute(attr) === val)); }); };
+  }
+  /** Barres côte à côte : une paire (gauche, droite) par catégorie. */
+  function bars(g, cats, colA, colB) {
+    cats.forEach(function (c, i) {
+      var x = i + 1, a = c.a, b = c.b;
+      g.poly([[x - 0.36, 0], [x - 0.03, 0], [x - 0.03, a], [x - 0.36, a]], colA, { close: true, fill: true, alpha: 0.85, width: 1.2 });
+      g.poly([[x + 0.03, 0], [x + 0.36, 0], [x + 0.36, b], [x + 0.03, b]], colB, { close: true, fill: true, alpha: 0.85, width: 1.2 });
+      g.text(x - 0.195, a, num(a), '--text', { align: 'center', baseline: a >= 0 ? 'bottom' : 'top', dy: a >= 0 ? -4 : 4, size: 12.5, bold: true, halo: true });
+      g.text(x + 0.195, b, num(b), '--text', { align: 'center', baseline: b >= 0 ? 'bottom' : 'top', dy: b >= 0 ? -4 : 4, size: 12.5, bold: true, halo: true });
+      g.text(x, c.y, c.label, c.ok ? '--text' : '--muted', { align: 'center', baseline: 'bottom', dy: -4, size: 12.5, bold: true });
+    });
+  }
+
+  /* ---------- Manipuler 1 : demi-équation, étape par étape ---------- */
+  var STEP_TXT = [
+    'Les deux espèces du couple : l’oxydant à gauche, le réducteur à droite.',
+    'Étape 1 : conserver les éléments autres que O et H.',
+    'Étape 2 : conserver l’élément O en ajoutant des molécules d’eau.',
+    'Étape 3 : conserver l’élément H en ajoutant des ions H⁺.',
+    'Étape 4 : conserver la charge en ajoutant des électrons, du côté de l’oxydant.'
+  ];
+  /* Une formule par ligne, en KaTeX « en ligne » : sur un téléphone, une longue équation passe
+     à la ligne après un signe + ou = au lieu d'être coupée. */
+  function texLines(host, lines) {
+    host.textContent = '';
+    lines.forEach(function (t) { var d = document.createElement('div'); d.className = 'tex-line'; host.appendChild(d); Course.tex(d, t, false); });
+  }
+  var wA = document.getElementById('w-demi'), cpIn = wA.querySelector('[data-k="cp"]'), eqA = wA.querySelector('.eq-live'), noteA = wA.querySelector('.step-note');
+  var GA = Course.plot(wA.querySelector('canvas'), { xmin: 0.35, xmax: 4.65, ymin: -4, ymax: 16, ylabel: 'nombre', xstep: 100 });
+  var kpiA = Course.kpis(wA.querySelector('.kpis'), [
+    { id: 'X', label: 'Élément principal', tone: '--q-ox' },
+    { id: 'O', label: 'Oxygène O', tone: '--q-ox' },
+    { id: 'H', label: 'Hydrogène H', tone: '--q-ox' },
+    { id: 'q', label: 'Charge électrique', tone: '--q-e' }
+  ]);
+  var presetA = Course.presets(wA.querySelector('.presets'), [
+    { label: 'Cours, exemple 2 · H₂O₂/H₂O, étape 3', values: { cp: 'H2O2', st: 3 } },
+    { label: 'Fiche, exercice 5 · MnO₄⁻/Mn²⁺ terminée', values: { cp: 'MnO4', st: 4 } },
+    { label: 'Éthylotest · Cr₂O₇²⁻/Cr³⁺, étape 2', values: { cp: 'Cr2O7', st: 2 } }
+  ]);
+  var markCp = bindSeg(wA, '.cp-seg button', 'data-cp', cpIn, function () { presetA.forEach(function (p) { p.setAttribute('aria-pressed', 'false'); }); });
+  /** Les termes de chaque étape de la méthode, pour un couple. */
+  function stages(key) {
+    var c = CP[key], hh = CB.half(c[0], c[1]), st = hh.steps, out = [];
+    function cp(list) { return list.map(function (t) { return t.slice(); }); }
+    function add(list, code, k) { if (!k) return; for (var i = 0; i < list.length; i++) if (list[i][0] === code) { list[i][1] += k; return; } list.push([code, k]); }
+    var L = [[c[0], 1]], R = [[c[1], 1]];
+    out.push([cp(L), cp(R)]);
+    L = [[c[0], st.a]]; R = [[c[1], st.b]]; out.push([cp(L), cp(R)]);
+    if (st.w > 0) add(R, 'H2O', st.w); else if (st.w < 0) add(L, 'H2O', -st.w);
+    out.push([cp(L), cp(R)]);
+    if (st.h > 0) add(L, 'H^+', st.h); else if (st.h < 0) add(R, 'H^+', -st.h);
+    out.push([cp(L), cp(R)]);
+    out.push([hh.L.map(function (t) { return t.slice(); }), hh.R.map(function (t) { return t.slice(); })]);
+    return { c: c, hh: hh, list: out, main: st.main };
+  }
+  function sideTex(list, prev) {
+    return list.map(function (t) {
+      var was = prev && prev.filter(function (u) { return u[0] === t[0]; })[0], changed = prev && (!was || was[1] !== t[1]);
+      var s = (t[1] === 1 ? '' : t[1] + '\\,') + CB.sp(t[0]).tex;
+      return changed ? '\\q{new}{' + s + '}' : s;
+    }).join(' + ');
+  }
+  Course.onInput(wA, function (v) {
+    var S = stages(v.cp), k = v.st, cur = S.list[k], prev = k ? S.list[k - 1] : null;
+    markCp(v.cp);
+    wA.querySelector('.v-st').textContent = k === 0 ? 'départ' : k + ' sur 4';
+    texLines(eqA, [sideTex(cur[0], prev && prev[0]) + ' = ' + sideTex(cur[1], prev && prev[1])]);
+    noteA.textContent = STEP_TXT[k];
+    var codesL = cur[0].map(function (t) { return t[0]; }), codesR = cur[1].map(function (t) { return t[0]; });
+    var B = CB.balanceOf(codesL, codesR, cur[0].concat(cur[1]).map(function (t) { return t[1]; }));
+    var X = S.main, cnt = function (e) { return B.at[e] || [0, 0]; };
+    // échelle fixe pour un couple : les barres grandissent d'une étape à l'autre
+    var all = [], i;
+    for (i = 0; i < 5; i++) {
+      var Bi = CB.balanceOf(S.list[i][0].map(function (t) { return t[0]; }), S.list[i][1].map(function (t) { return t[0]; }), S.list[i][0].concat(S.list[i][1]).map(function (t) { return t[1]; }));
+      ['O', 'H', X].forEach(function (e) { if (e && Bi.at[e]) all.push(Bi.at[e][0], Bi.at[e][1]); });
+      all.push(Bi.q[0], Bi.q[1]);
+    }
+    var hi = Math.max.apply(null, all.concat([2])), lo = Math.min.apply(null, all.concat([0]));
+    var span = hi - lo, top = hi + span * 0.42 + 1, bottom = lo - span * 0.2 - 1.4; // marge haute : les nombres restent sous les boutons de zoom
+    var cats = [
+      { label: X ? X : '—', a: X ? cnt(X)[0] : 0, b: X ? cnt(X)[1] : 0 },
+      { label: 'O', a: cnt('O')[0], b: cnt('O')[1] },
+      { label: 'H', a: cnt('H')[0], b: cnt('H')[1] },
+      { label: 'charge', a: B.q[0], b: B.q[1] }
+    ];
+    // noms des catégories au bas du graphique, sous les étiquettes des barres négatives (la charge)
+    cats.forEach(function (c) { c.ok = c.a === c.b; c.y = bottom; });
+    GA.draw = function (g) { bars(g, cats, '--q-ox', '--q-red'); };
+    GA.redraw({ xmin: 0.35, xmax: 4.65, ymin: bottom, ymax: top });
+    function kp(c, unitless) {
+      return { value: (unitless ? c.a : q(c.a)) + (c.ok ? ' = ' : ' ≠ ') + (unitless ? c.b : q(c.b)),
+        badge: c.ok ? { cls: 'good', icon: 'check', text: 'conservé' } : { cls: 'mid', text: 'à équilibrer' } };
+    }
+    kpiA({ X: X ? kp(cats[0], true) : { value: 'aucun', sub: 'seulement O et H' }, O: kp(cats[1], true), H: kp(cats[2], true), q: kp(cats[3], false) });
+    wA.querySelector('.kpi .kpi-label').textContent = X ? 'Élément ' + X : 'Élément principal';
   });
 
-  Course.drill('#w-drill', function () {
-    var k = R(0, 2);
-    // [réducteur, e⁻ cédés, oxydant, e⁻ captés par « unité », ions par unité] : pour H⁺, l'unité est 2 H⁺ + 2 e⁻ = H₂
-    var pairs = [['Al', 3, 'Ag^+', 1, 1], ['Al', 3, 'Cu^{2+}', 2, 1], ['Zn', 2, 'Ag^+', 1, 1], ['Fe', 2, 'Ag^+', 1, 1], ['Al', 3, 'H^+', 2, 2], ['Zn', 2, 'Cu^{2+}', 2, 1], ['Mg', 2, 'H^+', 2, 2]];
-    var p = P(pairs), l = p[1] * p[3] / gcd(p[1], p[3]), coef = l / p[3] * p[4];
-    if (k === 0) return { html: '<p>Réaction entre \\(\\mathrm{' + p[0] + '}\\) et \\(\\mathrm{' + p[2] + '}\\) : combien d\'électrons sont échangés dans l\'équation ajustée avec les plus petits entiers ?</p>', answer: l, explain: '\\(\\mathrm{' + p[0] + '}\\) cède ' + p[1] + ' e⁻ ; ' + (p[4] === 2 ? '2 H⁺ captent 2 e⁻' : '\\(\\mathrm{' + p[2] + '}\\) en capte ' + p[3]) + ' : PPCM = ' + l + '.' };
-    if (k === 1) return { html: '<p>Dans l\'équation ajustée (plus petits entiers) entre \\(\\mathrm{' + p[0] + '}\\) et \\(\\mathrm{' + p[2] + '}\\), quel est le coefficient de \\(\\mathrm{' + p[2] + '}\\) ?</p>', answer: coef, explain: 'Il faut ' + l + ' électrons captés' + (p[4] === 2 ? ', soit ' + l / 2 + ' H₂ formés à partir de ' + coef + ' H⁺.' : ', soit ' + coef + ' ions.') };
-    var ions = [['Fe^{3+}', 'Fe', 3], ['Cu^{2+}', 'Cu', 2], ['Ag^+', 'Ag', 1], ['Al^{3+}', 'Al', 3], ['Zn^{2+}', 'Zn', 2]], io = P(ions);
-    return { html: '<p>Combien d\'électrons apparaissent dans la demi-équation \\(\\mathrm{' + io[0] + ' + n\\,e^- = ' + io[1] + '}\\) ?</p>', answer: io[2], explain: 'La charge doit être conservée.' };
+  /* ---------- Manipuler 2 : autant d'électrons cédés que captés ---------- */
+  var RX = { AgZn: [CP.Ag, CP.Zn], CuAl: [CP.Cu, CP.Al], AuMg: [CP.Au, CP.Mg], MnFe: [CP.MnO4, CP.Fe3], NOCu: [CP.NO3, CP.Cu], OH: [CP.O2, CP.H] };
+  var wB = document.getElementById('w-electrons'), rxIn = wB.querySelector('[data-k="rx"]'), sumB = wB.querySelector('.eq-sum-tex'), msgB = wB.querySelector('.eq-sum-msg');
+  var GB = Course.plot(wB.querySelector('canvas'), { xmin: 0.3, xmax: 2.7, ymin: -3, ymax: 36, ylabel: 'électrons', xstep: 100 });
+  var kpiB = Course.kpis(wB.querySelector('.kpis'), [
+    { id: 'c', label: 'Captés par l’oxydant', tone: '--q-ox' },
+    { id: 'd', label: 'Cédés par le réducteur', tone: '--q-red' },
+    { id: 'ok', label: 'Électrons', tone: '--q-e' }
+  ]);
+  var presetB = Course.presets(wB.querySelector('.presets'), [
+    { label: 'Cours · Ag⁺ + Zn, × 2 et × 1', values: { rx: 'AgZn', k1: 2, k2: 1 } },
+    { label: 'Fiche, exercice 6 · Cu²⁺ + Al, × 3 et × 2', values: { rx: 'CuAl', k1: 3, k2: 2 } },
+    { label: 'Pas encore équilibrée · MnO₄⁻ + Fe²⁺', values: { rx: 'MnFe', k1: 1, k2: 1 } }
+  ]);
+  var markRx = bindSeg(wB, '.rx-seg button', 'data-rx', rxIn, function () {
+    presetB.forEach(function (p) { p.setAttribute('aria-pressed', 'false'); });
+    wB.querySelector('[data-k="k1"]').value = 1; wB.querySelector('[data-k="k2"]').value = 1;
   });
+  Course.onInput(wB, function (v) {
+    var pair = RX[v.rx], h1 = CB.half(pair[0][0], pair[0][1]), h2 = CB.half(pair[1][0], pair[1][1]), k1 = v.k1, k2 = v.k2;
+    var capt = k1 * h1.n, ced = k2 * h2.n, ok = capt === ced, r = CB.reaction(pair[0], pair[1]);
+    markRx(v.rx);
+    wB.querySelector('.v-k1').textContent = k1; wB.querySelector('.v-k2').textContent = k2;
+    var lines = ['\\big(' + CB.halfTex(h1) + '\\big) \\times ' + k1, '\\big(' + CB.halfTex(h2, true) + '\\big) \\times ' + k2];
+    if (ok) lines.push(CB.eqTex(r.reac, r.prod));
+    texLines(sumB, lines);
+    msgB.hidden = ok;
+    msgB.textContent = ok ? '' : 'Il reste ' + Math.abs(capt - ced) + ' électron' + (Math.abs(capt - ced) > 1 ? 's' : '') + ' non échangé' + (Math.abs(capt - ced) > 1 ? 's' : '') + ' : on ne peut pas encore écrire l’équation.';
+    var top = Math.max(6 * h1.n, 6 * h2.n) * 1.45; // marge haute : « 12 e⁻ » reste sous les boutons de zoom
+    GB.draw = function (g) {
+      [[1, capt, '--q-ox', 'captés'], [2, ced, '--q-red', 'cédés']].forEach(function (b) {
+        g.poly([[b[0] - 0.3, 0], [b[0] + 0.3, 0], [b[0] + 0.3, b[1]], [b[0] - 0.3, b[1]]], b[2], { close: true, fill: true, alpha: 0.85, width: 1.2 });
+        g.text(b[0], b[1], b[1] + ' e⁻', '--text', { align: 'center', baseline: 'bottom', dy: -5, size: 13, bold: true, halo: true });
+        g.text(b[0], -top * 0.03, b[3], '--muted', { align: 'center', baseline: 'top', size: 12.5, bold: true });
+      });
+      if (ok) g.seg(0.6, capt, 2.4, capt, '--text', { dash: [5, 4], width: 1.4 });
+    };
+    GB.redraw({ xmin: 0.3, xmax: 2.7, ymin: -top * 0.12, ymax: top });
+    var minK = r.k1 + ' et ' + r.k2;
+    kpiB({
+      c: { value: String(capt), unit: 'e⁻', sub: k1 + ' × ' + h1.n },
+      d: { value: String(ced), unit: 'e⁻', sub: k2 + ' × ' + h2.n },
+      ok: ok ? { value: 'équilibrés', badge: { cls: 'good', icon: 'check', text: k1 === r.k1 && k2 === r.k2 ? 'avec les plus petits multiplicateurs' : 'les plus petits : × ' + minK } }
+        : { value: 'il en reste ' + Math.abs(capt - ced), badge: { cls: 'mid', text: 'il faut × ' + minK } }
+    });
+  });
+
+  /* ---------- Manipuler 3 : la pile Daniell en fonctionnement ---------- */
+  var PCS = [0.05, 0.1, 0.2, 0.5, 1], PVS = [50, 100, 200, 250];
+  var wP = document.getElementById('w-pile'), figP = wP.querySelector('.pile-live');
+  var GP = Course.plot(wP.querySelector('canvas'), { xmin: -2, xmax: 12, ymin: -2, ymax: 22, xlabel: 'x (mmol)', ylabel: 'n (mmol)' });
+  var kpiP = Course.kpis(wP.querySelector('.kpis'), [
+    { id: 'e', label: 'Électrons échangés', tone: '--q-e' },
+    { id: 'zn', label: 'Zinc oxydé (la lame s’use)', tone: '--q-Zn' },
+    { id: 'cu', label: 'Cuivre déposé', tone: '--q-Cu' },
+    { id: 'st', label: 'La pile', tone: '--text' }
+  ]);
+  Course.presets(wP.querySelector('.presets'), [
+    { label: 'Pile neuve', values: { ci: 1, vi: 1, pct: 0 } },
+    { label: 'À mi-parcours', values: { ci: 1, vi: 1, pct: 50 } },
+    { label: 'Pile usée : plus d’ions Cu²⁺', values: { ci: 1, vi: 1, pct: 100 } }
+  ]);
+  Course.onInput(wP, function (v) {
+    var c = PCS[v.ci], V = PVS[v.vi], n0 = c * V, f = v.pct / 100, x = f * n0, nCu = n0 - x, nZn = n0 + x;
+    wP.querySelector('.v-pc').textContent = num(c); wP.querySelector('.v-pv').textContent = num(V); wP.querySelector('.v-pp').textContent = v.pct;
+    var used = f >= 0.999;
+    figP.innerHTML = F.pile({ left: 'Zn', right: 'Cu', anode: 'left', show: { e: !used, I: !used, signs: true, roles: true }, tint: { left: 0.06, right: 0.06 + 0.6 * (1 - f) }, wl: 18 - 9 * f, wr: 18 + 7 * f,
+      label: 'Pile Daniell après ' + v.pct + ' % de son fonctionnement : ' + num(x) + ' millimoles de zinc oxydé, ' + num(nCu) + ' millimoles d’ions cuivre restants.' + (used ? ' Il n’y a plus d’ions cuivre : la pile est usée.' : ' Les électrons vont de la lame de zinc, l’anode, vers la lame de cuivre, la cathode.') });
+    // place à droite de x = n0 : le nom de l'axe ne chevauche pas la fin de la droite des ions cuivre
+    var X1 = n0 * 1.32, Y1 = 2 * n0 * 1.45; // marge haute : l'étiquette des ions zinc reste sous les boutons de zoom
+    GP.draw = function (g) {
+      g.fn(function (t) { return n0 - t; }, '--q-Cu', { width: 2.4, from: 0, to: n0 });
+      g.fn(function (t) { return n0 + t; }, '--q-Zn', { width: 2.4, from: 0, to: n0 });
+      g.seg(x, 0, x, nZn, '--muted', { dash: [4, 4], width: 1.3 });
+      g.point(x, nCu, '--q-Cu', null, { r: 6 });
+      g.point(x, nZn, '--q-Zn', null, { r: 6 });
+      var right = f < 0.6;
+      // près de 0, l'étiquette tomberait sur les graduations : le point suffit (la carte « La pile » donne la quantité)
+      if (nCu >= 0.18 * Y1) g.text(x, nCu, 'Cu²⁺ : ' + num(nCu) + ' mmol', '--text', { align: right ? 'left' : 'right', dx: right ? 10 : -10, dy: 8, baseline: 'top', size: 12.5, bold: true, halo: true });
+      g.text(x, nZn, 'Zn²⁺ : ' + num(nZn) + ' mmol', '--text', { align: right ? 'left' : 'right', dx: right ? 10 : -10, dy: -8, baseline: 'bottom', size: 12.5, bold: true, halo: true });
+    };
+    GP.redraw({ xmin: -X1 * 0.16, xmax: X1, ymin: -Y1 * 0.07, ymax: Y1 });
+    kpiP({
+      e: { value: num(2 * x), unit: 'mmol', sub: '2 électrons par atome de zinc' },
+      zn: { value: num(x * 65.4), unit: 'mg', sub: num(x) + ' mmol × 65,4 g/mol' },
+      cu: { value: num(x * 63.5), unit: 'mg', sub: num(x) + ' mmol × 63,5 g/mol' },
+      st: used ? { value: 'usée', badge: { cls: 'mid', icon: 'alert', text: 'plus d’ions Cu²⁺ à réduire' } } : { value: 'débite', badge: { cls: 'good', icon: 'check', text: num(nCu) + ' mmol d’ions Cu²⁺ restants' } }
+    });
+  });
+
+  // largeur changée (rotation du téléphone, fenêtre) : on redessine
+  var rz;
+  window.addEventListener('resize', function () {
+    clearTimeout(rz);
+    rz = setTimeout(function () { [wA, wB, wP].forEach(function (w) { w.dispatchEvent(new Event('input')); }); }, 150);
+  });
+
+  /* ---------- Entraînement, évaluation, validation ---------- */
+  var train = document.getElementById('ws-train');
+  Course.trainer('#w-drill', Bank.training, { workspace: train });
+  Course.exam('#exam', { build: Bank.exam, count: CB.EXAM_QUESTIONS, workspace: document.getElementById('ws-exam'), trainWorkspace: train });
+  Course.validation('#validation-card');
 });
 </script>
 </body>

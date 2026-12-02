@@ -107,6 +107,16 @@
   --q-C: #4f95ec;            /* concentration molaire C */
   --q-Cm: #e46a39;           /* concentration massique Cm */
   --water: #cfdcec;          /* eau dans la verrerie dessinée (mélangée au bleu de la concentration) */
+  /* chapitre 9 (oxydoréduction et piles) : dans les formules du cours, l'oxydant est violet, le réducteur rose (paire
+     validée, comme réactifs et produits au chapitre 4), les électrons ambre ; ce qu'une étape de méthode ajoute est cyan.
+     Jamais de couleur de rôle dans les questions (elle donnerait la réponse). Pile Daniell : ions cuivre en bleu (la couleur
+     de la solution), ions zinc en orange : paire validée, deux thèmes. */
+  --q-ox: #9085e9;           /* oxydant */
+  --q-red: #e0638f;          /* réducteur */
+  --q-e: #c98500;            /* électrons */
+  --q-new: #3cc8dc;          /* terme ajouté à cette étape */
+  --q-Cu: #4f95ec;           /* ions cuivre Cu²⁺ */
+  --q-Zn: #e46a39;           /* ions zinc Zn²⁺ */
 
   /* noms historiques (pages non encore refondues) */
   --accent-2: var(--rose);
@@ -195,6 +205,12 @@
   --q-C: #2a78d6;
   --q-Cm: #c24a17;
   --water: #e6eef8;
+  --q-ox: #6250d6;
+  --q-red: #c2336a;
+  --q-e: #9a6400;
+  --q-new: #0b7f91;
+  --q-Cu: #2a78d6;
+  --q-Zn: #c24a17;
   --plot-grid: rgba(13, 18, 30, .07);
   --plot-axis: #6b7080;
   --shadow: 0 1px 2px rgba(13, 18, 30, .05), 0 10px 30px -18px rgba(13, 18, 30, .25);
@@ -400,6 +416,12 @@ section > p, section > ul, section > ol { max-width: 72ch; }
 .q-eff { color: var(--q-eff); }
 .q-C { color: var(--q-C); }
 .q-Cm { color: var(--q-Cm); }
+.q-ox { color: var(--q-ox); }
+.q-red { color: var(--q-red); }
+.q-e { color: var(--q-e); }
+.q-new { color: var(--q-new); }
+.q-Cu { color: var(--q-Cu); }
+.q-Zn { color: var(--q-Zn); }
 
 /* bouton « Solution » : toute la largeur, cliquable */
 details.solution { margin-top: 1rem; border-top: 0; padding-top: 0; }
@@ -926,6 +948,33 @@ main.chapter.v2 { padding-top: 2.25rem; }
 .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: center; }
 .split > .fig-wrap { margin: .4rem 0; min-width: 0; }
 @media (max-width: 760px) { .split { grid-template-columns: minmax(0, 1fr); gap: .25rem; } }
+/* piles (chapitre 9) : lames métalliques, fils, pont salin ; électrons en ambre, courant en vert (la couleur d'une intensité) */
+.verre .plate { fill: var(--surface-3); stroke: var(--text); stroke-width: 1.4; }
+.verre .wire, .verre .bridge { fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.verre .lamp { fill: var(--surface); stroke: var(--text); stroke-width: 1.6; }
+.verre .metal { font-weight: 700; font-size: 13px; }
+.verre .role { font-weight: 650; fill: var(--text); }
+.verre .sign { fill: var(--surface-2); stroke: var(--text); stroke-width: 1.3; }
+.verre .sign-t { font-weight: 700; font-size: 15px; }
+.verre .flow path { fill: none; stroke-width: 2; stroke-linecap: round; }
+.verre .flow .dash { stroke-dasharray: 4 3; }
+.verre .flow .hd { stroke: none; }
+.verre .flow.e path { stroke: var(--q-e); } .verre .flow.e .hd { fill: var(--q-e); }
+.verre .flow.i path { stroke: var(--q-I); } .verre .flow.i .hd { fill: var(--q-I); }
+.verre .flow.h path { stroke: var(--text); } .verre .flow.h .hd { fill: var(--text); }
+.verre .flow.g path { stroke: var(--muted); } .verre .flow.g .hd { fill: var(--muted); }
+.verre .flow-t { font-weight: 700; fill: var(--q-e); }
+.verre .flow-it { font-weight: 700; fill: var(--q-I); }
+.verre .flow-h { font-weight: 700; }
+.verre .elyte { fill: color-mix(in srgb, var(--amber) 16%, var(--surface)); stroke: var(--text); stroke-width: 1.4; }
+.verre .box { fill: var(--surface-2); stroke: var(--line-3); stroke-width: 1.2; }
+.verre .in { font-size: 12.5px; }
+.fig.verre.pile, .fig.verre.pac { max-width: 28rem; }
+/* méthodes du chapitre 9 : deux exemples côte à côte (empilés sur téléphone), nom de l'exemple en tête */
+.split.method-split { align-items: start; gap: 1.25rem 2rem; }
+.ex-name { font-weight: 600; margin: 0 0 .35rem; }
+.split .steps-list { margin-top: .4rem; }
+.step-note { margin: 0; font-size: .9rem; color: var(--muted); min-height: 2.6em; }
 /* QCM « quelle verrerie ? » : un petit dessin à gauche du nom de l'instrument */
 .instr { display: inline-flex; align-items: center; gap: .75rem; }
 .fig.verre.mini { flex: none; width: 2.6rem; height: auto; margin: 0; }
@@ -989,6 +1038,9 @@ table.fit th, table.fit td { vertical-align: top; }
 .widget .seg button[aria-pressed="true"] { color: var(--text); background: var(--surface-3); box-shadow: inset 0 0 0 1px var(--line-3), 0 1px 0 rgba(0, 0, 0, .25); }
 .widget .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 @media (pointer: coarse) { .widget .seg button { min-height: 2.75rem; } }
+.widget .seg.wrap { flex-wrap: wrap; }
+.widget .seg.wrap button { flex: 1 1 calc(33.3% - 3px); }
+@media (max-width: 420px) { .widget .seg.wrap button { flex-basis: calc(50% - 3px); } }
 
 /* combustion complète / incomplète côte à côte (cartes du cours) */
 .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin: .75rem 0; }
@@ -1104,6 +1156,9 @@ table.adv { width: 100%; }
 .badge.info { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); border-color: color-mix(in srgb, var(--accent) 26%, transparent); }
 .lab-formula { margin: 0 0 .25rem; padding: .55rem .8rem; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--line); text-align: center; overflow-x: auto; }
 .lab-formula .katex { font-size: 1.18em; }
+.lab-formula .tex-line { line-height: 1.7; }
+.lab-formula .tex-line + .tex-line { margin-top: .2rem; }
+.lab-formula .eq-sum-msg { margin: .35rem 0 0; font-size: .92rem; color: var(--muted); text-wrap: pretty; }
 
 /* ---------- Entraînement (style « Duolingo ») ---------- */
 .trainer { padding: 0; overflow: hidden; }
@@ -1158,6 +1213,35 @@ table.adv { width: 100%; }
   .answer .field { flex-basis: 100%; max-width: none; }
   .answer .drill-check { flex: 1 1 auto; }
   .answer .drill-new { margin-left: 0; flex: 1 1 100%; }
+}
+/* équation à compléter (chapitre 9) : une case par nombre stœchiométrique, devant chaque espèce ; la ligne passe
+   à la ligne entre deux termes sur téléphone, jamais au milieu d'un terme */
+.eq-wrap { display: grid; gap: .75rem; }
+.eq-fill {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .45rem; padding: .75rem .85rem; border-radius: 12px;
+  background: var(--bg); border: 1px solid var(--line-2); transition: border-color .15s, box-shadow .15s;
+}
+.eq-term, .eq-pair { display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap; }
+.eq-fill .coef {
+  width: 2.6rem; height: 2.6rem; padding: 0; text-align: center; font: inherit; font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums;
+  color: var(--text); background: var(--surface-2); border: 1px solid var(--line-3); border-radius: 9px; outline: none; transition: border-color .15s, box-shadow .15s;
+}
+.eq-fill .coef:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+.eq-fill .coef:disabled { opacity: 1; color: var(--text); -webkit-text-fill-color: var(--text); }
+.eq-sp .katex { font-size: 1.12em; }
+.eq-op { color: var(--muted); font-weight: 600; }
+.eq-arrow { font-size: 1.2em; color: var(--text); padding: 0 .15rem; }
+.eq-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: stretch; }
+.eq-actions .drill-new { margin-left: auto; }
+.eq-wrap.shake .eq-fill { animation: shake .4s cubic-bezier(.36, .07, .19, .97); }
+.eq-wrap.is-ko .eq-fill { border-color: var(--ko); }
+.eq-wrap.is-ok .eq-fill { border-color: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 18%, transparent); }
+.exam-q .eq-wrap { margin-top: .6rem; }
+@media (pointer: coarse) { .eq-fill .coef { width: 2.9rem; height: 2.9rem; font-size: 16px; } }
+@media (max-width: 560px) {
+  .eq-fill { padding: .6rem .55rem; gap: .5rem .3rem; }
+  .eq-actions .eq-check { flex: 1 1 auto; }
+  .eq-actions .drill-new { margin-left: 0; flex: 1 1 100%; }
 }
 .mcq-actions { display: flex; justify-content: flex-end; margin-top: .75rem; }
 .mcq-actions[hidden] { display: none; }

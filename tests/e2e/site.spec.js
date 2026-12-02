@@ -307,6 +307,14 @@ test.describe('exercices de Première : réponses finies et arrondis acceptés',
               if (!fb.classList.contains('ok')) bad.push(`${root.id}: bon choix refusé pour « ${q} »`);
               continue;
             }
+            if (cur.equation) { // équation à compléter : des entiers ≥ 1, acceptés par le diagnostic et par la page
+              if (!Array.isArray(a) || !a.every((k) => Number.isInteger(k) && k >= 1) || cur.diagnose(a) !== null) { bad.push(`${root.id}: équation incohérente pour « ${q} »`); continue; }
+              root.querySelectorAll('.eq-fill .coef').forEach((box, j) => { box.value = a[j] === 1 ? '' : String(a[j]); });
+              if (a.every((k) => k === 1)) root.querySelector('.eq-fill .coef').value = '1'; // toutes vides : refusé, on écrit un 1
+              root.querySelector('.eq-check').click();
+              if (!fb.classList.contains('ok')) bad.push(`${root.id}: équation juste refusée pour « ${q} »`);
+              continue;
+            }
             if (typeof a !== 'number' || !isFinite(a)) { bad.push(`${root.id}: réponse non finie pour « ${q} »`); continue; }
             // ce qu'un élève taperait : un entier tel quel (5 273 K), sinon 3 chiffres significatifs (physique)
             // ou un arrondi au centième (maths)
