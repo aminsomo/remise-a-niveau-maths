@@ -85,6 +85,61 @@ class Pdf2TxtTests(unittest.TestCase):
         with mock.patch("sys.stderr"):
             self.assertEqual(pdf2txt.main([str(self.dir / "absent")]), 2)
 
+    # ---- noms des fichiers d'un chapitre
+    def files(self, *names):
+        for n in names:
+            (self.dir / n).write_bytes(b"%PDF-1.4" if n.endswith(".pdf") else b"texte")
+
+    def names(self):
+        return sorted(p.name for p in self.dir.iterdir())
+
+    def test_renomme_cours_et_exercices_le_txt_suit_son_pdf(self):
+        self.files("chapitre-10---cours---complata_xes3ixzs6gk.pdf", "chapitre-10---cours---complata_xes3ixzs6gk.txt",
+                   "chapitre-11---cours_4xb.pdf", "notes.pdf")
+        pdf2txt.rename_chapter(self.dir, 10, log=self.logs.append)
+        self.assertEqual(self.names(), ["ch10-cours.pdf", "ch10-cours.txt", "chapitre-11---cours_4xb.pdf", "notes.pdf"])
+
+    def test_plusieurs_fiches_numerotees_dans_l_ordre(self):
+        self.files("chapitre-15---cours_h.pdf", "chapitre-15---exercices-2_4.pdf", "chapitre-15---exercices-1_x.pdf",
+                   "chapitre-15---exercices-1_x.txt", "chapitre-15---exercices-10_z.pdf")
+        pdf2txt.rename_chapter(self.dir, 15, log=self.logs.append)
+        self.assertEqual(self.names(), ["ch15-cours.pdf", "ch15-exos-1.pdf", "ch15-exos-1.txt", "ch15-exos-2.pdf", "ch15-exos-3.pdf"])
+
+    def test_types_reconnus(self):
+        self.assertEqual(pdf2txt.kind_of("chapitre-12---fiche-exercices_y2"), "exos")
+        self.assertEqual(pdf2txt.kind_of("chapitre-12--exercice-panneaux-solaire_l"), "exos")
+        self.assertEqual(pdf2txt.kind_of("Chap 6 - cours 2"), "cours")
+        self.assertEqual(pdf2txt.kind_of("chapitre-6-annexe"), "doc")
+        self.assertEqual(pdf2txt.chapter_of("ch1-cours"), 1)
+        self.assertIsNone(pdf2txt.chapter_of("cours-chapitre-1"))
+        self.assertEqual(pdf2txt.chapter_of("chapitre-10-cours"), 10)
+
+    def test_noms_deja_normalises_inchanges_et_rien_n_est_ecrase(self):
+        self.files("ch10-cours.pdf", "ch10-cours.txt")
+        self.assertEqual(pdf2txt.plan_renames(self.dir, 10), {})
+        self.files("chapitre-11-cours-a.pdf", "ch11-cours.pdf", "chapitre-11-cours-b.pdf")
+        plan = pdf2txt.plan_renames(self.dir, 11)
+        self.assertEqual(sorted(plan.values()), ["ch11-cours-1", "ch11-cours-2", "ch11-cours-3"])
+        # ch12-cours deviendrait ch12-cours-1, qui existe déjà : rien n'est renommé
+        self.files("ch12-cours.pdf", "ch12-cours-1.pdf")
+        self.assertEqual(pdf2txt.rename_chapter(self.dir, 12, log=self.logs.append), {})
+        self.assertIn("annulé", self.logs[-1])
+        self.assertTrue((self.dir / "ch12-cours.pdf").exists())
+
+    def test_option_chapter_renomme_convertit_et_liste(self):
+        self.files("chapitre-10-cours.pdf", "chapitre-11-cours.pdf")
+        with mock.patch.object(pdf2txt, "find_extractor", return_value=lambda p: [TEXTE]), mock.patch("builtins.print") as out:
+            self.assertEqual(pdf2txt.main([str(self.dir), "--chapter", "10"]), 0)
+        self.assertEqual(self.names(), ["ch10-cours.pdf", "ch10-cours.txt", "chapitre-11-cours.pdf"])
+        printed = " ".join(str(c.args[0]) for c in out.call_args_list)
+        self.assertIn("ch10-cours.pdf", printed)
+        self.assertIn("ch10-cours.txt", printed)
+
+    def test_pdf_avec_images_signale_dans_le_txt(self):
+        (self.dir / "cours.pdf").write_bytes(b"%PDF-1.4 /Subtype /Image /Subtype/Image")
+        self.convert(lambda p: [TEXTE])
+        self.assertIn("2 image(s) dans le PDF", (self.dir / "cours.txt").read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()

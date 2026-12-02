@@ -71,7 +71,8 @@ Chaque chapitre est réécrit et amélioré à partir des PDF de cours et d'exer
 - Chaque chapitre passe par une pull request, relue sur le site affiché, avant toute fusion.
 - Un nouveau chapitre se lance avec la commande locale `/new-chapter`
   (`.claude/skills/new-chapter/SKILL.md`) :
-  `/new-chapter physique-1re 10 "Notion d'onde" ./sources/ch10-cours.txt ./sources/ch10-exos.txt`.
+  `/new-chapter physique-1re 10 "Notion d'onde" ./sources/physique-1re/` (un dossier) ou avec la liste
+  des fichiers.
 
 ### Économie de tokens et périmètre
 
@@ -80,9 +81,13 @@ Chaque chapitre est réécrit et amélioré à partir des PDF de cours et d'exer
   les autres pages de chapitres**, sauf demande explicite.
 - Les fichiers partagés à raccorder (`assets/chapters.js`, `assets/app.js`, `assets/style.css`,
   `tests/`) ne se lisent pas en entier : on cherche (`grep`) et on ouvre seulement les lignes à modifier.
-- Fournir les sources en texte : `python3 scripts/pdf2txt.py sources/` convertit tous les PDF d'un
-  dossier (PyMuPDF ou `pdftotext`). Un PDF scanné est signalé : il faut alors le donner tel quel.
-  Le dossier `sources/` n'est pas versionné.
+- Sources : `python3 scripts/pdf2txt.py sources/physique-1re --chapter 10` renomme les fichiers du
+  chapitre selon la convention `ch10-cours.pdf`, `ch10-exos.pdf` (ou `ch10-exos-1`, `ch10-exos-2`…), le
+  `.txt` gardant le nom de son `.pdf`, puis les convertit en texte (PyMuPDF ou `pdftotext`). Avec un
+  dossier, tous les fichiers `ch<n>-*` sont chargés et leurs notions fusionnées, sans exercice en double.
+- Lecture hybride : le `.txt` d'abord ; les pages du `.pdf` dès qu'il contient des schémas, graphiques
+  ou tableaux (signalés dans le `.txt`), pour les redessiner fidèlement en SVG ou sur un graphique
+  interactif. Un PDF scanné n'a pas de `.txt` : on lit ses pages. `sources/` n'est pas versionné.
 - Tests navigateur **ciblés** sur le chapitre en cours :
   `npx playwright test -g "<matière>/<slug>(\.html| )"`, pas la suite complète (la CI la lance sur la
   pull request).
