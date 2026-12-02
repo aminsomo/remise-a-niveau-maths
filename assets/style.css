@@ -1066,6 +1066,8 @@ table.fit { width: 100%; }
 table.fit th, table.fit td { vertical-align: top; }
 /* note d’une carte pleine largeur : moins de 80 caractères par ligne (52ch, le « 0 » est plus large qu’une lettre moyenne) */
 .box.wide > p.note { max-width: 52ch; }
+/* énoncé d'un exercice en pleine largeur : lignes de 80 caractères au plus */
+.box.example.wide > p:not(.box-title) { max-width: 54ch; }
 @media (max-width: 560px) { table.fit { font-size: .86rem; } table.fit th, table.fit td { padding: .5rem .55rem; } }
 
 /* sens du transfert thermique : corps chaud → corps froid */
