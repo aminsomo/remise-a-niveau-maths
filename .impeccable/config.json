@@ -150,6 +150,15 @@
         ],
         "createdAt": "2026-12-02T16:15:04.121Z",
         "reason": "Claude triage: static-scan false positive, flagged .widget containers (#w-drill, #exam, #validation-card) are empty in source and filled by app.js; rendered-page detect at 1366x900 and 390x844 reports no cramped padding"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "physique-1re/ondes.html"
+        ],
+        "createdAt": "2026-12-02T18:10:46.323Z",
+        "reason": "Claude triage: static-scan false positive, flagged .widget containers (#w-drill, #exam, #validation-card) are empty in source and filled by app.js; rendered-page detect at 1366x900 and 390x844 reports no cramped padding (chapter 10)"
       }
     ]
   }
