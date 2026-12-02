@@ -31,7 +31,7 @@ Chaque chapitre est réécrit et amélioré à partir des PDF de cours et d'exer
 - [x] 6. Électricité régime variable (PDF de cours, de cours 2 et d'exercices fournis)
 - [x] 7. Puissance électrique (PDF de cours et d'exercices fournis)
 - [ ] 8. Solution aqueuse (PDF de cours, de la fiche et des exercices du livre fournis)
-- [ ] 9. Oxydoréduction et piles
+- [ ] 9. Oxydoréduction et piles (PDF de cours, de la fiche d'exercices et de la feuille « Pour s'entraîner » fournis)
 - [ ] 10. Notion d'onde
 - [ ] 11. Ondes sonores
 - [ ] 12. Ondes électromagnétiques
@@ -220,7 +220,7 @@ flowchart LR
 | `Course.plot(canvas, vue, dessin)` | repère (grille, axes, graduations, π) + primitives `fn`, `param`, `point`, `seg`, `arrow`, `area`, `poly`, `circle`, `text` ; redessin automatique (redimensionnement, thème) |
 | `Course.onInput(racine, maj)` | lit tous les champs `[data-k]` d'un widget, met à jour les `<output data-show>` et appelle `maj(valeurs)` |
 | `Course.drill(racine, générateur)` | exercice infini : le générateur renvoie `{q ou html, answer, tol, explain}` ; saisie tolérante (`3/4`, `2,5`, `ln(2)`, `pi`) |
-| `Course.trainer(racine, générateur, { workspace })` | entraînement des chapitres en 6 étapes : série de bonnes réponses du premier coup, jauge « série de 5 », QCM ou saisie avec unité, erreurs fréquentes (`traps`) expliquées avant la solution |
+| `Course.trainer(racine, générateur, { workspace })` | entraînement des chapitres en 6 étapes : série de bonnes réponses du premier coup, jauge « série de 5 », QCM, saisie avec unité ou équation à compléter (`equation`, une case par nombre stœchiométrique, case vide = 1, `diagnose` explique l'erreur : électrons, atomes, charge, plus petits entiers), erreurs fréquentes (`traps`) expliquées avant la solution |
 | `Course.exam(racine, { build, workspace, trainWorkspace })` | évaluation sur 20, verrouillée jusqu'à la série de 5, calculatrice en mode examen, correction détaillée ; < 15/20 la reverrouille |
 | `Course.validation(racine)` | état du chapitre (validé ou non) et passage au chapitre suivant |
 | `Course.presets(hôte, liste)`, `Course.kpis(hôte, définitions)` | préréglages des curseurs et cartes d'indicateurs réactives des widgets « Manipuler » |
@@ -265,6 +265,17 @@ dessinée en SVG par `FIG` dans `physique-1re/solutions-aqueuses.js` (classe `.f
 claire qu'elle est diluée, dans les deux thèmes. Les tests relisent chaque énoncé (formule, masses molaires données,
 volumes, concentrations) et refont le calcul ; les volumes tirés sont ceux des pipettes et des fioles jaugées du
 laboratoire.
+
+Au chapitre 9, les espèces sont colorées selon leur rôle : l'oxydant violet (`\q{ox}{…}`), le réducteur rose
+(`\q{red}{…}`), les électrons ambre (`\q{e}{…}`) et, dans la méthode en 4 étapes, le terme ajouté à l'étape en cours cyan
+(`\q{new}{…}`). Dans la pile Daniell, les ions cuivre sont bleus (`--q-Cu`) et les ions zinc orange (`--q-Zn`). Les deux
+paires qui partagent un graphique (violet + rose, bleu + orange) passent le validateur dans les deux thèmes. La chimie
+est calculée, pas recopiée : `physique-1re/oxydoreduction.js` écrit chaque demi-équation par la méthode du cours
+(éléments autres que O et H, O par H₂O, H par H⁺, charge par e⁻) et chaque équation de réaction (multiplication,
+somme, simplification de H⁺ et H₂O). Les tests vérifient la conservation des atomes et des charges de toutes les
+équations de la banque et de toutes celles écrites dans la page. Les questions « équation à compléter » (`fillQ`)
+diagnostiquent la réponse de l'élève dans l'ordre de la méthode. Les piles (deux compartiments, pile à combustible) sont
+dessinées en SVG par `FIG.pile` et `FIG.pac`.
 
 Automatique, sans rien écrire dans les pages :
 

@@ -132,6 +132,15 @@
         ],
         "createdAt": "2026-12-02T16:45:00.000Z",
         "reason": "Claude triage: flagged containers are #w-drill, #exam and #validation-card, empty in static markup and filled by app.js at runtime inside .widget padding; rendered-page detect at 1366x900 and 390x844 reports no cramped padding"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "physique-1re/oxydoreduction.html"
+        ],
+        "createdAt": "2026-12-02T16:40:00.000Z",
+        "reason": "Claude triage: flagged containers are #w-drill, #exam and #validation-card, empty in static markup and filled by app.js at runtime inside .widget padding; rendered-page detect at 1366x900 and 390x844 reports no cramped padding"
       }
     ]
   }

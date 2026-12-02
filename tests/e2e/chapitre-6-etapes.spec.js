@@ -1,5 +1,5 @@
 // Chapitres en 6 étapes (physique-1re : energie-enjeux, energie-interne, energie-chimique, combustions, electricite-continu,
-// electricite-variable, energie-electrique, solutions-aqueuses) : parcours complet,
+// electricite-variable, energie-electrique, solutions-aqueuses, oxydoreduction) : parcours complet,
 // widgets « Manipuler », brouillon intégré, calculatrice d'entraînement / d'examen, aucune erreur dans la console.
 const { test, expect } = require('@playwright/test');
 const fs = require('fs');
@@ -16,7 +16,8 @@ const CHAPTERS = [
   { url: 'physique-1re/electricite-continu.html', key: 'physique-1re/electricite-continu', widget: '#w-maille', next: /electricite-variable\.html$/ },
   { url: 'physique-1re/electricite-variable.html', key: 'physique-1re/electricite-variable', widget: '#w-creneau', next: /energie-electrique\.html$/ },
   { url: 'physique-1re/energie-electrique.html', key: 'physique-1re/energie-electrique', widget: '#w-sinus', next: /solutions-aqueuses\.html$/ },
-  { url: 'physique-1re/solutions-aqueuses.html', key: 'physique-1re/solutions-aqueuses', widget: '#w-dilution', next: /mesures-incertitudes\.html$/ }
+  { url: 'physique-1re/solutions-aqueuses.html', key: 'physique-1re/solutions-aqueuses', widget: '#w-dilution', next: /oxydoreduction\.html$/ },
+  { url: 'physique-1re/oxydoreduction.html', key: 'physique-1re/oxydoreduction', widget: '#w-demi', next: /mesures-incertitudes\.html$/ }
 ];
 const SIX_STEPS = CHAPTERS.map((c) => c.url);
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -33,24 +34,36 @@ const open = (page, url = URL) => openPage(page, url);
 const progress = (page, key = KEY) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) || '{}'), key);
 const typed = (x) => String(Number(x.toPrecision(4))).replace('.', ',');
 
-/** Répond juste à la question d'entraînement en cours, puis passe à la suivante. */
-async function answerRight(page) {
-  const cur = await page.evaluate(() => { const c = document.querySelector('#w-drill').courseDrill.current(); return { mcq: !!c.choices, a: c.answer }; });
+/** Remplit les cases d'une équation à compléter (une case laissée vide vaut 1). */
+async function fillCoefs(inputs, values) {
+  for (let j = 0; j < values.length; j++) await inputs.nth(j).fill(values[j] === 1 && j > 0 ? '' : String(values[j]));
+}
+/** Donne la bonne réponse à la question d'entraînement en cours (QCM, nombre ou équation à compléter). */
+async function submitRight(page) {
+  const cur = await page.evaluate(() => { const c = document.querySelector('#w-drill').courseDrill.current(); return { mcq: !!c.choices, eq: !!c.equation, a: c.answer }; });
   if (cur.mcq) await page.locator('#w-drill .choice').nth(cur.a).click();
-  else {
+  else if (cur.eq) {
+    await fillCoefs(page.locator('#w-drill .eq-fill .coef'), cur.a);
+    await page.locator('#w-drill .eq-check').click();
+  } else {
     await page.locator('#w-drill .answer input').fill(typed(cur.a));
     await page.locator('#w-drill .drill-check').click();
   }
+}
+/** Répond juste à la question d'entraînement en cours, puis passe à la suivante. */
+async function answerRight(page) {
+  await submitRight(page);
   await expect(page.locator('#w-drill .verdict.ok')).toBeVisible();
   await page.locator('#w-drill .verdict .btn', { hasText: 'Question suivante' }).click();
 }
 /** Remplit la copie : juste (ok = true) ou fausse. */
 async function fillExam(page, ok) {
-  const qs = await page.evaluate(() => document.querySelector('#exam').courseExam.questions().map((q) => ({ mcq: !!q.choices, a: q.answer, n: q.choices ? q.choices.length : 0 })));
+  const qs = await page.evaluate(() => document.querySelector('#exam').courseExam.questions().map((q) => ({ mcq: !!q.choices, eq: !!q.equation, a: q.answer, n: q.choices ? q.choices.length : 0 })));
   const cards = page.locator('#exam .exam-q');
   for (let i = 0; i < qs.length; i++) {
     const q = qs[i], card = cards.nth(i);
     if (q.mcq) await card.locator('.choice').nth(ok ? q.a : (q.a + 1) % q.n).click();
+    else if (q.eq) await fillCoefs(card.locator('.eq-fill .coef'), ok ? q.a : q.a.map((k, j) => (j === 0 ? k + 1 : k)));
     else await card.locator('input').fill(ok ? typed(q.a) : typed(q.a * 3.7));
   }
 }
@@ -100,9 +113,7 @@ for (const ch of CHAPTERS) test.describe(`chapitre en 6 étapes : ${ch.key}`, ()
     expect((await progress(page, KEY)).streak).toBe(0);
     for (let i = 0; i < 4; i++) await answerRight(page);
     // 5e bonne réponse : le déblocage est le bouton principal
-    const cur = await page.evaluate(() => { const c = document.querySelector('#w-drill').courseDrill.current(); return { mcq: !!c.choices, a: c.answer }; });
-    if (cur.mcq) await page.locator('#w-drill .choice').nth(cur.a).click();
-    else { await page.locator('#w-drill .answer input').fill(typed(cur.a)); await page.locator('#w-drill .drill-check').click(); }
+    await submitRight(page);
     await expect(page.locator('#w-drill .verdict.unlock .v-title')).toHaveText('Évaluation débloquée !');
     await expect(page.locator('#w-drill .verdict.unlock a.btn:not(.ghost)')).toHaveText(/Passer l’évaluation/);
     await page.locator('#w-drill .verdict .btn', { hasText: 'Question suivante' }).click();
@@ -167,21 +178,22 @@ for (const ch of CHAPTERS) test.describe(`chapitre en 6 étapes : ${ch.key}`, ()
     await page.locator('#exam .btn', { hasText: 'Commencer' }).click();
     await expect(page.locator('#exam .exam-title')).toBeFocused();
     const before = await page.evaluate(() => document.querySelector('#exam').courseExam.questions().map((q) => q.html));
-    const input = page.locator('#exam .exam-q input').first();
-    await input.fill('12,5');
+    // une réponse saisie : un nombre, ou une case d'équation à compléter (copie sans question numérique)
+    const numeric = await page.locator('#exam .exam-q .answer input').count();
+    const field = numeric ? '#exam .exam-q .answer input' : '#exam .exam-q .eq-fill .coef', value = numeric ? '12,5' : '3';
+    await page.locator(field).first().fill(value);
     await page.reload();
     await page.waitForFunction(() => window.Course);
     await expect(page.locator('#exam .exam-note')).toContainText('Copie reprise');
     expect(await page.evaluate(() => document.querySelector('#exam').courseExam.questions().map((q) => q.html))).toEqual(before);
-    await expect(page.locator('#exam .exam-q input').first()).toHaveValue('12,5');
+    await expect(page.locator(field).first()).toHaveValue(value);
     // chaque question numérique a son bouton calculatrice
-    const numeric = await page.locator('#exam .exam-q input').count();
     await expect(page.locator('#exam .exam-q .drill-calc')).toHaveCount(numeric);
   });
 
   test('entraînement : bordure verte quand c’est juste, jamais rouge', async ({ page }) => {
     await open(page);
-    await page.evaluate(() => { const r = document.querySelector('#w-drill'); for (let i = 0; i < 50 && r.courseDrill.current().choices; i++) r.courseDrill.next(); });
+    await page.evaluate(() => { const r = document.querySelector('#w-drill'); for (let i = 0; i < 80 && (r.courseDrill.current().choices || r.courseDrill.current().equation); i++) r.courseDrill.next(); });
     const a = await page.evaluate(() => document.querySelector('#w-drill').courseDrill.current().answer);
     await page.locator('#w-drill .answer input').fill('0,000001');
     await page.locator('#w-drill .drill-check').click();
@@ -203,7 +215,7 @@ for (const ch of CHAPTERS) test.describe(`chapitre en 6 étapes : ${ch.key}`, ()
     await skip.click();
     expect(await page.evaluate(() => document.querySelector('#w-drill').courseDrill.current().html)).not.toBe(before);
     // revenu dans la ligne de réponse pour une question à saisir
-    await page.evaluate(() => { const r = document.querySelector('#w-drill'); for (let i = 0; i < 80 && r.courseDrill.current().choices; i++) r.courseDrill.next(); });
+    await page.evaluate(() => { const r = document.querySelector('#w-drill'); for (let i = 0; i < 80 && (r.courseDrill.current().choices || r.courseDrill.current().equation); i++) r.courseDrill.next(); });
     await expect(page.locator('#w-drill .answer .drill-new')).toBeVisible();
     await expect(page.locator('#w-drill .mcq-actions')).toBeHidden();
   });
@@ -1028,6 +1040,146 @@ test.describe('chapitre 8 : préparations de solutions aqueuses', () => {
     await page.locator('#w-drill .choice').nth(cur).click();
     await expect(page.locator('#w-drill .verdict.ok')).toBeVisible();
     expect(await page.locator('#w-drill').evaluate((x) => x.scrollWidth > x.clientWidth + 1)).toBe(false);
+  });
+});
+
+test.describe('chapitre 9 : oxydoréduction et piles', () => {
+  const URL9 = 'physique-1re/oxydoreduction.html';
+  const kpi = (w, i) => w.locator('.kpi').nth(i);
+  /** Avance l'entraînement jusqu'à une équation à compléter (type facultatif). */
+  const toEquation = (page, type) => page.evaluate((t) => {
+    const r = document.querySelector('#w-drill');
+    for (let i = 0; i < 400; i++) { const c = r.courseDrill.current(); if (c.equation && (!t || c.type === t)) return c.answer; r.courseDrill.next(); }
+    return null;
+  }, type || null);
+
+  test('entraînement : équation à compléter, cases vides, erreur expliquée par la méthode, puis bonne réponse', async ({ page }) => {
+    await open(page, URL9);
+    const a = await toEquation(page, 'Équation d’oxydoréduction');
+    expect(a).not.toBeNull();
+    const wrap = page.locator('#w-drill .eq-wrap'), boxes = page.locator('#w-drill .eq-fill .coef');
+    await expect(wrap).toBeVisible();
+    await expect(page.locator('#w-drill .answer')).toBeHidden();
+    await expect(boxes).toHaveCount(a.length);
+    // toutes les cases vides : on explique quoi faire, sans compter d'erreur
+    await page.locator('#w-drill .eq-check').click();
+    await expect(page.locator('#w-drill .verdict')).toContainText('Toutes les cases sont vides');
+    expect((await progress(page, 'progress:physique-1re/oxydoreduction')).streak || 0).toBe(0);
+    // le premier nombre faux : le diagnostic dit ce qui ne va pas (électrons, atomes ou charge), sans la solution
+    await boxes.first().fill(String(a[0] + 1));
+    await page.locator('#w-drill .eq-check').click();
+    await expect(wrap).toHaveClass(/is-ko/);
+    await expect(page.locator('#w-drill .verdict .v-title')).toHaveText('À corriger');
+    await expect(page.locator('#w-drill .verdict')).toContainText(/électrons ne sont pas équilibrés|ne sont pas conservés|charge n’est pas conservée/);
+    await expect(page.locator('#w-drill .solution-panel')).toHaveCount(0);
+    // corriger efface le rouge ; Entrée valide
+    await page.locator('#w-drill .verdict .btn', { hasText: 'Réessayer' }).click();
+    for (let j = 0; j < a.length; j++) await boxes.nth(j).fill(String(a[j]));
+    await expect(wrap).not.toHaveClass(/is-ko/);
+    await boxes.last().press('Enter');
+    await expect(wrap).toHaveClass(/is-ok/);
+    await expect(page.locator('#w-drill .verdict.ok')).toBeVisible();
+    await expect(boxes.first()).toBeDisabled();
+    // cases tactiles : au moins 40 px, rien ne déborde de la carte
+    const sz = await boxes.first().boundingBox();
+    expect(sz.height).toBeGreaterThanOrEqual(40);
+    expect(await page.locator('#w-drill').evaluate((x) => x.scrollWidth > x.clientWidth + 1)).toBe(false);
+  });
+
+  test('évaluation : les équations à compléter sont notées et reprises après rechargement', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'logique indépendante de l’appareil');
+    await open(page, URL9);
+    await page.evaluate(() => localStorage.setItem('progress:physique-1re/oxydoreduction', JSON.stringify({ unlocked: true, streak: 5, best: 5 })));
+    await page.reload();
+    await page.waitForFunction(() => window.Course);
+    await page.locator('#exam .btn', { hasText: 'Commencer' }).click();
+    const eqs = page.locator('#exam .exam-q .exam-eq');
+    expect(await eqs.count()).toBeGreaterThanOrEqual(2); // demi-équation et équation de réaction
+    const first = eqs.first().locator('.coef');
+    await first.nth(0).fill('2');
+    await first.nth(1).fill('7');
+    await page.reload();
+    await page.waitForFunction(() => window.Course);
+    await expect(page.locator('#exam .exam-note')).toContainText('Copie reprise');
+    await expect(page.locator('#exam .exam-q .exam-eq').first().locator('.coef').nth(0)).toHaveValue('2');
+    await expect(page.locator('#exam .exam-q .exam-eq').first().locator('.coef').nth(1)).toHaveValue('7');
+  });
+
+  test('manipuler : demi-équation étape par étape (cours, fiche 5, éthylotest)', async ({ page }) => {
+    await open(page, URL9);
+    const w = page.locator('#w-demi');
+    // départ : I₂ = I⁻, l'iode et la charge ne sont pas encore équilibrés
+    await expect(w.locator('.eq-live')).toContainText('I');
+    await expect(w.locator('.kpis .badge.good')).toHaveCount(2);
+    await w.locator('.preset', { hasText: 'Fiche, exercice 5' }).click();
+    await expect(w.locator('.seg button[data-cp="MnO4"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(w.locator('.kpis .badge.good')).toHaveCount(4); // tout est conservé
+    await expect(w.locator('.eq-live')).toContainText('MnO');
+    await expect(w.locator('.eq-live')).toContainText('5e');
+    await w.locator('.preset', { hasText: 'Éthylotest' }).click();
+    await expect(w.locator('.seg button[data-cp="Cr2O7"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(w.locator('.v-st')).not.toHaveText('');
+    // changer de couple garde l'étape, et le préréglage n'est plus actif
+    await w.locator('.seg button[data-cp="NO3"]').click();
+    await expect(w.locator('.preset[aria-pressed="true"]')).toHaveCount(0);
+    expect(await w.locator('.eq-live').evaluate((x) => x.scrollWidth > x.clientWidth + 1)).toBe(false);
+  });
+
+  test('manipuler : autant d’électrons cédés que captés (cours, fiche 6, MnO₄⁻ + Fe²⁺)', async ({ page }) => {
+    await open(page, URL9);
+    const w = page.locator('#w-electrons');
+    await w.locator('.preset', { hasText: 'Fiche, exercice 6' }).click();
+    await expect(kpi(w, 0).locator('.kpi-value')).toContainText(/^6\s*e⁻/);
+    await expect(kpi(w, 1).locator('.kpi-value')).toContainText(/^6\s*e⁻/);
+    await expect(kpi(w, 2).locator('.kpi-value')).toContainText('équilibrés');
+    await expect(w.locator('.eq-sum-tex .tex-line')).toHaveCount(3); // deux demi-équations et l'équation
+    await expect(w.locator('.eq-sum-msg')).toBeHidden();
+    await w.locator('.preset', { hasText: 'Pas encore équilibrée' }).click();
+    await expect(w.locator('.eq-sum-tex .tex-line')).toHaveCount(2);
+    await expect(w.locator('.eq-sum-msg')).toHaveText(/Il reste 4 électrons non échangés/);
+    await expect(kpi(w, 2).locator('.badge')).toContainText('il faut × 1 et 5');
+    // le réducteur multiplié par 5 : l'équation apparaît
+    await w.locator('#sl-k2').focus();
+    for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight');
+    await expect(w.locator('.v-k2')).toHaveText('5');
+    await expect(w.locator('.eq-sum-tex .tex-line')).toHaveCount(3);
+    expect(await w.locator('.eq-sum').evaluate((x) => x.scrollWidth > x.clientWidth + 1)).toBe(false);
+  });
+
+  test('manipuler : la pile Daniell s’use, le cuivre se dépose', async ({ page }) => {
+    await open(page, URL9);
+    const w = page.locator('#w-pile');
+    await w.locator('.preset', { hasText: 'Pile neuve' }).click();
+    await expect(kpi(w, 0).locator('.kpi-value')).toContainText(/^0\s*mmol/);
+    await w.locator('.preset', { hasText: 'mi-parcours' }).click();
+    // 0,1 mol/L × 100 mL = 10 mmol d'ions cuivre ; à mi-parcours, 5 mmol de zinc oxydé, 10 mmol d'électrons
+    await expect(kpi(w, 0).locator('.kpi-value')).toContainText(/^10\s*mmol/);
+    await expect(kpi(w, 1).locator('.kpi-value')).toContainText(/^327\s*mg/);
+    await expect(kpi(w, 3).locator('.kpi-value')).toContainText('débite');
+    await expect(w.locator('.pile-live svg')).toHaveAttribute('aria-label', /50 % [^]*5 millimoles de zinc oxydé/);
+    await w.locator('.preset', { hasText: 'Pile usée' }).click();
+    await expect(kpi(w, 3).locator('.kpi-value')).toContainText('usée');
+    await expect(w.locator('.pile-live svg .flow')).toHaveCount(0); // plus de courant
+  });
+
+  test('cours et exemples : schémas de piles lisibles, rien ne déborde', async ({ page }) => {
+    await open(page, URL9);
+    await page.locator('#exemples details.solution').evaluateAll((d) => d.forEach((x) => { x.open = true; }));
+    const figs = await page.locator('figure[data-fig]').evaluateAll((f) => f.map((x) => {
+      const svg = x.querySelector('svg.verre'), card = x.closest('.box').getBoundingClientRect();
+      const w = svg ? svg.getBoundingClientRect().width : 0, t = svg && svg.querySelector('text');
+      const font = t ? parseFloat(getComputedStyle(t).fontSize) * w / svg.viewBox.baseVal.width : null;
+      return { name: x.dataset.fig, ok: !!svg && svg.getAttribute('aria-label').length > 40, w, font, card: card.width };
+    }));
+    expect(figs.map((f) => f.name).sort()).toEqual(['daniell', 'daniellSol', 'pac', 'pacCours', 'pacSol', 'pileCours']);
+    for (const f of figs) {
+      expect(f.ok, f.name).toBe(true);
+      expect(f.w, f.name).toBeGreaterThan(200);
+      expect(f.font, f.name).toBeGreaterThanOrEqual(9);
+      expect(f.w, f.name).toBeLessThanOrEqual(f.card);
+    }
+    const over = await page.locator('#cours .box, #exemples .box, .widget, .table-scroll').evaluateAll((b) => b.filter((x) => x.scrollWidth > x.clientWidth + 1).map((x) => x.id || x.className));
+    expect(over).toEqual([]);
   });
 });
 

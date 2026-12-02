@@ -278,3 +278,15 @@ test('simpson : précision', () => {
   close(C.simpson((x) => x * x * x, 0, 2), 4);
   assert.equal(C.simpson((x) => x, 3, 3), 0);
 });
+
+test('équation à compléter : une case vide compte pour 1, entiers positifs seulement', () => {
+  assert.deepEqual(C.parseCoefs(['', '8', '5', '', '4']), [1, 8, 5, 1, 4]);
+  assert.deepEqual(C.parseCoefs([' 2 ', '1']), [2, 1]);
+  assert.deepEqual(C.parseCoefs(['', '', '']), []); // rien d'écrit : pas une réponse
+  for (const bad of [['0', '1'], ['2', 'x'], ['1,5', '1'], ['-1', '2'], ['1e2', '1'], ['1234', '1']]) assert.equal(C.parseCoefs(bad), null, bad.join('|'));
+  assert.equal(C.coefsCorrect([1, 8, 5, 1, 4], [1, 8, 5, 1, 4]), true);
+  assert.equal(C.coefsCorrect([2, 16, 10, 2, 8], [1, 8, 5, 1, 4]), false); // pas les plus petits entiers
+  assert.equal(C.coefsCorrect([1, 8, 5, 1], [1, 8, 5, 1, 4]), false);
+  assert.equal(C.coefsCorrect(null, [1]), false);
+  assert.equal(C.coefsCorrect([], [1]), false);
+});
