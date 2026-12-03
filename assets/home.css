@@ -295,17 +295,20 @@ body[data-page="home"] .chapter-row { color: var(--ds-text-1); }
 }
 
 /* ---------- Méthode ---------- */
-.steps {
+.method-steps {
   list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--ds-space-4);
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-4);
 }
-.steps li {
+/* 6 étapes : 2 × 3 ou 3 × 2, jamais de ligne bancale */
+@media (min-width: 560px) { .method-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .method-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.method-steps li {
   display: flex; flex-direction: column; gap: var(--ds-space-2);
   padding: var(--ds-space-6); border-radius: var(--ds-radius-lg);
   background: var(--ds-surface-1); box-shadow: inset 0 0 0 1px var(--ds-line-1);
 }
-.steps b { font-size: var(--ds-fs-lg); font-weight: var(--ds-fw-semibold); letter-spacing: -.015em; }
-.steps li > span:last-child { color: var(--ds-text-2); font-size: var(--ds-fs-sm); line-height: 1.55; }
+.method-steps b { font-size: var(--ds-fs-lg); font-weight: var(--ds-fw-semibold); letter-spacing: -.015em; }
+.method-steps li > span:last-child { color: var(--ds-text-2); font-size: var(--ds-fs-sm); line-height: 1.55; }
 .step-num { color: var(--ds-text-3); font-family: var(--ds-font-mono); font-size: var(--ds-fs-xs); margin-bottom: var(--ds-space-6); }
 
 /* ---------- Ressources et pied de page ---------- */

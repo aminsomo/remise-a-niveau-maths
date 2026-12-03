@@ -360,6 +360,8 @@ test.describe('accueil', () => {
       }
     }
     await expect(page.locator('#stat-chapters')).toHaveText(String(PUBLISHED.length));
+    // la liste de la méthode ne doit pas hériter du fil collant des chapitres (.steps de style.css)
+    expect(await page.locator('#methode ol').evaluate((e) => getComputedStyle(e).position)).toBe('static');
     for (const href of HIDDEN) await expect(page.locator(`#subjects a[href="${href}"]`)).toHaveCount(0);
     expect(errors).toEqual([]);
   });
@@ -434,7 +436,7 @@ test.describe('accueil', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await open(page, 'index.html');
     const opacity = (sel) => page.locator(sel).first().evaluate((e) => getComputedStyle(e).opacity);
-    expect(await opacity('#methode .steps li')).toBe('1');
+    expect(await opacity('#methode .method-steps li')).toBe('1');
     await page.locator('#carte-physique').click();
     expect(await opacity('#panneau-physique .panel-body')).toBe('1');
     const anim = await page.locator('#panneau-physique .chapter-list > li').first().evaluate((e) => getComputedStyle(e).animationName);
