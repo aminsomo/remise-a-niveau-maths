@@ -156,8 +156,9 @@ for (const ch of CHAPTERS) test.describe(`chapitre en 6 étapes : ${ch.key}`, ()
     await expect(page.locator('#validation-card.is-valid h3')).toHaveText('Chapitre validé');
     await expect(page.locator('#validation-card a.btn', { hasText: 'Chapitre suivant' })).toHaveAttribute('href', ch.next);
     // l'accueil marque le chapitre comme terminé
-    await open(page, 'index.html');
-    await expect(page.locator('#physique-1re .card.done')).toHaveCount(1);
+    await open(page, 'index.html#physique-1re');
+    await expect(page.locator('#panneau-physique a.chapter-row.is-done')).toHaveCount(1);
+    await expect(page.locator(`#panneau-physique a.chapter-row.is-done[data-key="${ch.key}"]`)).toBeVisible();
   });
 
   test('copie incomplète : confirmation avant de rendre', async ({ page, isMobile }) => {

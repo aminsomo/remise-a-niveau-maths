@@ -177,6 +177,15 @@
         ],
         "createdAt": "2026-12-02T22:31:12.925Z",
         "reason": "Claude triage: static-scan false positive, same as chapters 10 and 11 (widgets #w-drill, #exam, #validation-card are empty in source and filled by app.js); rendered-page detect at 1366x900 and 390x844 reports no cramped padding (chapter 12)"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-03T19:57:01.931Z",
+        "reason": "Claude: l'utilisateur a fourni la capture du hero Mobbin (grand titre centré) comme référence et demandé ce style pour l'accueil"
       }
     ]
   }

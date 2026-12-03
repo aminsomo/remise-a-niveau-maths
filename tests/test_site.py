@@ -72,6 +72,48 @@ class ManifestTests(unittest.TestCase):
                     self.assertIn(p, listed, "page absente du manifeste assets/chapters.js")
 
 
+class HomeCatalogTests(unittest.TestCase):
+    """Champs du manifeste qui pilotent l'accueil (assets/home.js) : matières, parcours, publication."""
+
+    def test_matieres_and_tracks(self):
+        data = load_manifest()
+        mids = [m["id"] for m in data["matieres"]]
+        self.assertEqual(len(mids), len(set(mids)), "matière en double")
+        levels = {l["id"] for l in data["levels"]}
+        for l in data["levels"]:
+            self.assertTrue(l.get("short"), f"niveau {l['id']} : libellé court (onglet) manquant")
+        for m in data["matieres"]:
+            with self.subTest(matiere=m["id"]):
+                self.assertRegex(m["id"], r"^[a-z0-9-]+$")
+                self.assertTrue(m.get("title") and m.get("desc"))
+                self.assertLessEqual(set(m.get("levels", [])), levels)
+        self.assertEqual([t["id"] for t in data["tracks"]], ["tc", "spe"])
+
+    def test_subject_fields(self):
+        data = load_manifest()
+        mids = {m["id"] for m in data["matieres"]}
+        tracks = {t["id"] for t in data["tracks"]}
+        for s in data["subjects"]:
+            with self.subTest(subject=s["id"]):
+                self.assertIn(s.get("matiere"), mids)
+                if "track" in s:
+                    self.assertIn(s["track"], tracks)
+                complete = s.get("complete", [])
+                self.assertTrue(complete is True or (isinstance(complete, list) and set(complete) <= tracks))
+                for c in s["chapters"]:
+                    self.assertIsInstance(c.get("published"), bool, f"{c['slug']} : « published » doit valoir true ou false")
+                    if "track" in c:
+                        self.assertIn(c["track"], tracks, c["slug"])
+
+    def test_published_chapters_are_six_step_pages(self):
+        """Un chapitre n'est publié sur l'accueil qu'une fois refait selon la nouvelle méthode."""
+        for s, c, path in chapter_entries():
+            if c.get("published"):
+                with self.subTest(chapter=f"{s['id']}/{c['slug']}"):
+                    self.assertTrue(is_six_steps(parse(path.read_text(encoding="utf-8")).root),
+                                    "chapitre publié mais pas au format 6 étapes")
+
+
 class LevelTests(unittest.TestCase):
     """Les chapitres sont regroupés par niveau et couvrent le programme officiel de Première."""
     # Programme 2019 : maths de 1re technologique (enseignement commun) + spécialité PCM STI2D
@@ -380,6 +422,8 @@ class ScriptTests(unittest.TestCase):
 class EngineWiringTests(unittest.TestCase):
     """Chaque page charge les modules dans le bon ordre et reste utilisable sur mobile."""
     ORDER = ["core.js", "chapters.js", "app.js", "brouillon.js"]
+    # l'accueil n'a ni exercice ni brouillon : son module de catalogue remplace brouillon.js
+    HOME_ORDER = ["core.js", "chapters.js", "app.js", "home.js"]
 
     def test_scripts_loaded_in_order(self):
         for p in html_files():
@@ -387,6 +431,9 @@ class EngineWiringTests(unittest.TestCase):
                 tree = parse(p.read_text(encoding="utf-8")).root
                 srcs = [n.attrs.get("src", "") for n in tree.iter() if n.tag == "script" and n.attrs.get("src")]
                 local = [Path(urlparse(x).path).name for x in srcs if not x.startswith("http")]
+                if p == ROOT / "index.html":
+                    self.assertEqual(local, self.HOME_ORDER)
+                    continue
                 # après le moteur commun, un chapitre peut charger sa propre banque de questions (<slug>.js)
                 extra = local[len(self.ORDER):]
                 self.assertEqual(local[:len(self.ORDER)], self.ORDER, "scripts locaux attendus dans cet ordre : " + ", ".join(self.ORDER))
