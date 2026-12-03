@@ -39,7 +39,7 @@ Chaque chapitre est réécrit et amélioré à partir des PDF de cours et d'exer
 - [x] 9. Oxydoréduction et piles
 - [x] 10. Notion d'onde
 - [x] 11. Ondes sonores
-- [ ] 12. Ondes électromagnétiques
+- [x] 12. Ondes électromagnétiques
 - [ ] 13. Cinématique
 - [ ] 14. Forces
 - [ ] 15. Travaux des forces et énergie mécanique
@@ -340,6 +340,14 @@ fréquence rose (`\Qf`), les distances vertes (longueur d'onde `\Qlambda`, dista
 durées en ambre : trio validé dans les deux thèmes. Les ressorts (ondes longitudinale et transversale) et les graphiques
 (amplitude en fonction de la distance ou du temps, signaux de deux capteurs) sont dessinés en SVG par `FIG` dans
 `physique-1re/ondes.js` ; les tests relisent la longueur d'onde, la période et le retard sur chaque dessin.
+
+Au chapitre 12, la longueur d'onde reste verte (`\Qlambda`, et `\Qlmax` pour la loi de Wien), la fréquence rose (`\Qnu`, comme
+`\Qf`), la célérité violette (`\Qcel`), la température en kelvins orange (`\QT`), l'irradiance bleue (`\QIr`, comme l'intensité
+sonore) et, pour un panneau photovoltaïque, la puissance électrique verte (`\QPel`) et la puissance lumineuse reçue bleue
+(`\QPlum`). Le graphique de Wien ne montre que la courbe orange et le pointillé vert de λmax (paire validée) sur la bande du
+visible. Le spectre électromagnétique, les courbes de Wien (loi de Planck), les spectres continus et de raies et l'étiquette
+laser sont dessinés en SVG par `FIG` dans `physique-1re/ondes-electromagnetiques.js` ; les tests relisent la position des
+domaines, de chaque raie et du maximum de chaque courbe (λmax = B / T).
 
 Automatique, sans rien écrire dans les pages :
 

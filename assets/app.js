@@ -141,7 +141,11 @@
     // chapitre 11 : ondes sonores (intensité sonore bleue, niveau sonore orange, surface violette, distance r verte ;
     // puissance \QP rose du chapitre 1)
     '\\QIs': '\\htmlClass{q-Is}{I}', '\\QIo': '\\htmlClass{q-Is}{I_0}', '\\QLs': '\\htmlClass{q-Ls}{L}',
-    '\\QS': '\\htmlClass{q-S}{S}', '\\Qr': '\\htmlClass{q-dist}{r}'
+    '\\QS': '\\htmlClass{q-S}{S}', '\\Qr': '\\htmlClass{q-dist}{r}',
+    // chapitre 12 : ondes électromagnétiques (fréquence ν rose comme f, λmax verte comme λ, irradiance bleue comme
+    // l'intensité sonore ; puissance électrique utile verte et lumineuse reçue bleue, comme au chapitre 1 ; T en K orange)
+    '\\Qnu': '\\htmlClass{q-f}{\\nu}', '\\Qlmax': '\\htmlClass{q-lambda}{\\lambda_{\\max}}', '\\QIr': '\\htmlClass{q-Is}{I}',
+    '\\QPel': '\\htmlClass{q-Eu}{P_{\\text{élec}}}', '\\QPlum': '\\htmlClass{q-E}{P_{\\text{lum}}}'
   };
   function katexOptions(extra) {
     return Object.assign({

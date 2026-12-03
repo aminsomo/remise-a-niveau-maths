@@ -238,6 +238,15 @@ window.COURSE = /* BEGIN-JSON */ {
           ]
         },
         {
+          "slug": "ondes-electromagnetiques",
+          "title": "Ondes électromagnétiques",
+          "summary": "Domaines des ondes électromagnétiques, visible 400 – 800 nm, c = 3,00 × 10⁸ m·s⁻¹, λ = c / ν, solide chaud (spectre continu, loi de Wien λmax = B / T), gaz chaud (spectre de raies), risques, laser : monochromatique, directif, irradiance I = P / S, classes.",
+          "tags": [
+            "ondes",
+            "essentiel"
+          ]
+        },
+        {
           "slug": "mesures-incertitudes",
           "title": "Mesures et incertitudes",
           "summary": "Unités SI, chiffres significatifs, erreurs, incertitude-type, écart normalisé.",
@@ -278,14 +287,6 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "matière",
             "essentiel"
-          ]
-        },
-        {
-          "slug": "ondes-electromagnetiques",
-          "title": "Ondes électromagnétiques",
-          "summary": "Spectre, E = hf, λ = c/f, laser, risques des sources lumineuses.",
-          "tags": [
-            "ondes"
           ]
         }
       ]
