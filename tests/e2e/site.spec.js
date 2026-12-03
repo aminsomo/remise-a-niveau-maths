@@ -438,7 +438,10 @@ test.describe('accueil', () => {
     const opacity = (sel) => page.locator(sel).first().evaluate((e) => getComputedStyle(e).opacity);
     expect(await opacity('#methode .method-steps li')).toBe('1');
     await page.locator('#carte-physique').click();
-    expect(await opacity('#panneau-physique .panel-body')).toBe('1');
+    // aucune animation : durées de transition ramenées à ~0 (style.css les force à 0,01 ms), puis opacité 1
+    const durations = await page.locator('#panneau-physique .panel-body').evaluate((e) => getComputedStyle(e).transitionDuration.split(',').map(parseFloat));
+    for (const d of durations) expect(d).toBeLessThan(0.02);
+    await expect.poll(() => opacity('#panneau-physique .panel-body')).toBe('1');
     const anim = await page.locator('#panneau-physique .chapter-list > li').first().evaluate((e) => getComputedStyle(e).animationName);
     expect(anim).toBe('none');
   });
