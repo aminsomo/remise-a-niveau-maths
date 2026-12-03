@@ -104,7 +104,10 @@ Copy the template page, bank and tests, and follow the 6 steps strictly, in this
 ## 4. Wiring
 
 - `assets/chapters.js`: add or update the entry and put it at its roadmap position; the `<h1>` must
-  equal the manifest title.
+  equal the manifest title. Keep `"published": false` (hidden from the homepage) until the user has
+  validated the chapter on the site; then set it to `true` (a maths chapter also needs `"track": "tc"`
+  or `"spe"`). After that, ask the user: « Était-ce le dernier chapitre de sa section ? » Only if yes,
+  add the track to the folder's `complete` list so the homepage stops showing « Bientôt disponible ».
 - New quantities: a `\Q…` macro in `assets/app.js` (MACROS) or `\q{class}{…}`, with `--q-class` in
   both themes and `.q-class` in `assets/style.css`. Curves sharing a graph need colours checked with
   the `dataviz` skill validator (at most 3 series).

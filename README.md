@@ -120,6 +120,35 @@ Chaque chapitre est réécrit et amélioré à partir des PDF de cours et d'exer
   compteur de série visible, barres de progression claires, micro-animations et retours fluides
   sur les bonnes et les mauvaises réponses.
 
+### Design system et page d'accueil
+
+- **Jetons** dans `assets/tokens.css` (préfixe `--ds-`) : couleurs (noir mat `#0a0a0a`, surfaces,
+  bordures, textes, une teinte par matière, thème clair), typographie, espacements (base 4 px),
+  rayons, ombres et mouvement (durées `--ds-dur-*`, courbes `--ds-ease-*` dont un ressort amorti).
+  Avec `prefers-reduced-motion`, toutes les durées tombent à 0. Un composant n'utilise que des
+  `var(--ds-…)`, jamais une valeur brute.
+- **Accueil** (style Mobbin, en sombre) : `index.html` + `assets/home.css` + `assets/home.js`. Une carte
+  par matière ; un clic la déplie et affiche les niveaux en onglets (Première / Terminale / Prépa),
+  le tronc commun et la spécialité séparés quand un niveau a les deux. Matières sans chapitre publié :
+  cartes « Bientôt disponible », non cliquables.
+- **Pages de chapitre** : pas encore migrées (elles gardent `style.css`). Pour les migrer, charger
+  `tokens.css` et remplacer leurs variables historiques par les jetons `--ds-*`.
+
+### Publication sur l'accueil (`assets/chapters.js`)
+
+L'accueil est entièrement généré depuis le manifeste : ajouter une matière, un niveau ou un chapitre,
+c'est ajouter une entrée. Les dossiers et les URL ne changent jamais.
+
+- `matieres` : les cartes (`id`, `title`, `desc`, `icon`, `color`, `levels` facultatif pour limiter les niveaux).
+- `levels` : les onglets (`short` est le libellé de l'onglet). `tracks` : `tc` (tronc commun), `spe` (spécialité).
+- Chaque dossier (`subjects`) porte sa `matiere`, son `level`, éventuellement un `track` par défaut, et
+  `complete` : la liste des parcours terminés (`["tc"]`, `["spe"]`, ou `true`).
+- Chaque chapitre porte `"published"` : `true` **seulement** une fois réécrit selon la nouvelle méthode
+  **et validé** ; sinon il est caché de l'accueil. Les chapitres de maths portent leur `track`.
+- Tant qu'une section (dossier + parcours) n'est pas marquée `complete`, une ligne « Bientôt disponible »
+  s'affiche sous ses chapitres. À la fin de chaque chapitre, on demande si c'était le dernier de sa
+  section ; seulement si oui, on l'ajoute à `complete`.
+
 ### Structure par matière
 
 | Matières | Structure | Modèle |
@@ -204,7 +233,7 @@ directement depuis le disque et se publie tel quel sur GitHub Pages.
 ```mermaid
 flowchart TB
     subgraph Pages["Pages HTML"]
-        IDX["index.html<br/>accueil"]
+        IDX["index.html<br/>accueil (home.js, home.css, tokens.css)"]
         M["maths-1re/, maths/*.html<br/>chapitres de maths (1re, Tle)"]
         PH["physique-1re/, physique/*.html<br/>chapitres de physique-chimie (1re, Tle)"]
         PR["prepa/*.html<br/>pont vers la prépa"]
@@ -226,7 +255,8 @@ flowchart TB
 
     IDX & M & PH & PR -->|chargent| MAN & APP & CSS & KTX
     MAN -->|liste des chapitres| APP
-    APP -->|génère cartes d'accueil,<br/>barre de navigation,<br/>sommaire, préc./suiv.| Pages
+    APP -->|génère barre de navigation,<br/>sommaire, préc./suiv.| Pages
+    MAN -->|catalogue des matières| IDX
     APP <-->|lit / écrit| LS
     M & PH & PR -->|script de page :<br/>Course.plot / onInput / drill| APP
 ```
@@ -378,12 +408,15 @@ d'expressions sûr (`evaluate`, sans `eval`), évaluateur LaTeX (`compileLatex`,
 ## Structure
 
 ```
-index.html            accueil (chapitres regroupés par niveau, générés depuis le manifeste)
+index.html            accueil : cartes par matière, générées depuis le manifeste
 assets/chapters.js    manifeste : matières et chapitres (JSON entre marqueurs)
 assets/core.js        fonctions pures testées : évaluateur, formatage, graduations
 assets/app.js         moteur commun : navigation, quiz, traceur de courbes, exercices, plein écran
 assets/brouillon.js   brouillon plein écran + palette de symboles + calculatrice
 assets/style.css      styles communs (thème clair/sombre)
+assets/tokens.css     design system : jetons --ds-* (couleurs, typo, espacements, mouvement)
+assets/home.js        accueil : catalogue matière → niveau → tronc commun / spécialité, interactions
+assets/home.css       accueil : composants (cartes, onglets, listes), uniquement en jetons --ds-*
 maths-1re/ physique-1re/  Première : un fichier HTML par chapitre
 maths/ physique/ prepa/   Terminale et pont vers la prépa
 templates/chapitre-sciences-modele.html / .js   modèle des chapitres scientifiques en 6 étapes
@@ -400,8 +433,11 @@ Chapitre scientifique (le plus simple : la commande `/new-chapter`) :
 
 1. Copier `templates/chapitre-sciences-modele.html` vers `<matière>/<slug>.html`, le `.js` voisin vers
    `<matière>/<slug>.js`, et `tests/js/modele-sciences.test.js` vers `tests/js/chapitre-<slug>.test.js`.
-2. Ajouter ou mettre à jour l'entrée `{ "slug", "title", "summary", "tags" }` dans `assets/chapters.js`
-   (chaque matière porte un `level` : `1re`, `tle` ou `prepa`, décrit dans `levels`).
+2. Ajouter ou mettre à jour l'entrée `{ "slug", "title", "summary", "tags", "published" }` dans
+   `assets/chapters.js` (chaque dossier porte une `matiere` et un `level` : `1re`, `tle` ou `prepa`, décrit
+   dans `levels` ; un chapitre de maths porte aussi son `track`). `"published": true` seulement après
+   validation sur le site ; puis demander si c'était le dernier chapitre de sa section (voir
+   « Publication sur l'accueil »).
 3. Inscrire le chapitre dans la liste `CHAPTERS` de `tests/e2e/chapitre-6-etapes.spec.js`.
 4. Lancer les tests unitaires et les tests navigateur ciblés.
 

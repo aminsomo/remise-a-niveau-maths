@@ -332,14 +332,119 @@ test.describe('exercices de Première : réponses finies et arrondis acceptés',
   }
 });
 
-test('accueil : les chapitres sont regroupés par niveau', async ({ page }) => {
-  await open(page, 'index.html');
-  const levels = page.locator('#subjects > section.level');
-  await expect(levels).toHaveCount(manifest.levels.length);
-  await expect(levels.first().locator('h2')).toHaveText('Première STI2D');
-  const total = manifest.subjects.reduce((n, s) => n + s.chapters.length, 0);
-  await expect(page.locator('#subjects .card')).toHaveCount(total);
-  await expect(page.locator('#stat-chapters')).toHaveText(String(total));
+/* ---------- Accueil : cartes par matière (assets/home.js) ---------- */
+const PUBLISHED = manifest.subjects.flatMap((s) => s.chapters.filter((c) => c.published)
+  .map((c) => ({ s, c, href: `${s.id}/${c.slug}.html` })));
+const HIDDEN = manifest.subjects.flatMap((s) => s.chapters.filter((c) => !c.published).map((c) => `${s.id}/${c.slug}.html`));
+function consoleErrors(page) {
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  return errors;
+}
+
+test.describe('accueil', () => {
+  test('une carte par matière : disponibles cliquables, à venir non cliquables', async ({ page }) => {
+    const errors = consoleErrors(page);
+    await open(page, 'index.html');
+    await expect(page.locator('#subjects > .subject-card')).toHaveCount(manifest.matieres.length);
+    const open_ = new Set(PUBLISHED.map((p) => p.s.matiere));
+    for (const m of manifest.matieres) {
+      const card = page.locator(`.subject-card[data-matiere="${m.id}"]`);
+      await expect(card).toContainText(m.title);
+      if (open_.has(m.id)) {
+        await expect(card.locator('button.subject-face')).toHaveAttribute('aria-expanded', 'false');
+      } else {
+        await expect(card.locator('button, a')).toHaveCount(0);
+        await expect(card).toContainText('Bientôt disponible');
+      }
+    }
+    await expect(page.locator('#stat-chapters')).toHaveText(String(PUBLISHED.length));
+    // la liste de la méthode ne doit pas hériter du fil collant des chapitres (.steps de style.css)
+    expect(await page.locator('#methode ol').evaluate((e) => getComputedStyle(e).position)).toBe('static');
+    for (const href of HIDDEN) await expect(page.locator(`#subjects a[href="${href}"]`)).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+
+  test('déplier une matière : niveaux, chapitres publiés, liens intacts, rien ne déborde', async ({ page, request }) => {
+    const errors = consoleErrors(page);
+    await open(page, 'index.html');
+    const trigger = page.locator('#carte-physique');
+    await trigger.click();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    const panel = page.locator('#panneau-physique');
+    await expect(panel).toBeVisible();
+    await expect(page).toHaveURL(/#physique-1re$/);
+    const tabs = panel.getByRole('tab');
+    await expect(tabs).toHaveCount(manifest.levels.length);
+    await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'true');
+    for (const [i, l] of manifest.levels.entries()) {
+      await expect(tabs.nth(i)).toContainText(l.short);
+      const any = PUBLISHED.some((p) => p.s.matiere === 'physique' && p.s.level === l.id);
+      if (any) await expect(tabs.nth(i)).toBeEnabled(); else await expect(tabs.nth(i)).toBeDisabled();
+    }
+    const expected = PUBLISHED.filter((p) => p.s.matiere === 'physique' && p.s.level === '1re').map((p) => p.href);
+    const rows = panel.locator('.level-pane:not([hidden]) a.chapter-row');
+    await expect(rows).toHaveCount(expected.length);
+    expect(await rows.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(expected);
+    await expect(panel.locator('.soon-row')).toContainText('bientôt');
+    for (const href of expected) expect((await request.get(href)).status(), href).toBe(200);
+    await page.waitForTimeout(800); // fin du dépliage
+    const o = await overflowing(page);
+    expect(o.bad, 'éléments qui sortent de l’écran').toEqual([]);
+    expect(o.scroll).toBeLessThanOrEqual(1);
+    // refermer : le panneau se replie puis disparaît
+    await trigger.click();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await expect(panel).toBeHidden();
+    // un chapitre s'ouvre bien depuis la liste
+    await trigger.click();
+    await rows.first().click();
+    await expect(page).toHaveURL(new RegExp(expected[0].replace(/\./g, '\\.') + '$'));
+    expect(errors).toEqual([]);
+  });
+
+  test('clavier : Entrée ouvre, flèches sur les onglets, Échap referme', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'clavier : vérifié sur ordinateur');
+    await open(page, 'index.html');
+    const trigger = page.locator('#carte-physique');
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#panneau-physique')).toBeVisible();
+    const tab = page.locator('#onglet-physique-1re');
+    await tab.focus();
+    await page.keyboard.press('ArrowRight'); // seuls les niveaux ouverts sont atteints
+    await expect(tab).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#panneau-physique')).toBeHidden();
+    await expect(trigger).toBeFocused();
+  });
+
+  test('ancres des pages de chapitre : la bonne carte s’ouvre sur le bon niveau', async ({ page }) => {
+    const errors = consoleErrors(page);
+    await open(page, 'index.html#physique-1re');
+    await expect(page.locator('#panneau-physique')).toBeVisible();
+    await expect(page.locator('#onglet-physique-1re')).toHaveAttribute('aria-selected', 'true');
+    // matière sans chapitre publié (nouveau chargement) : la page reste stable, aucun panneau
+    await page.goto('about:blank');
+    await open(page, 'index.html#maths-1re');
+    await expect(page.locator('.subject-panel:not([hidden])')).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+
+  test('mouvement réduit : tout est visible tout de suite', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await open(page, 'index.html');
+    const opacity = (sel) => page.locator(sel).first().evaluate((e) => getComputedStyle(e).opacity);
+    expect(await opacity('#methode .method-steps li')).toBe('1');
+    await page.locator('#carte-physique').click();
+    // aucune animation : durées de transition ramenées à ~0 (style.css les force à 0,01 ms), puis opacité 1
+    const durations = await page.locator('#panneau-physique .panel-body').evaluate((e) => getComputedStyle(e).transitionDuration.split(',').map(parseFloat));
+    for (const d of durations) expect(d).toBeLessThan(0.02);
+    await expect.poll(() => opacity('#panneau-physique .panel-body')).toBe('1');
+    const anim = await page.locator('#panneau-physique .chapter-list > li').first().evaluate((e) => getComputedStyle(e).animationName);
+    expect(anim).toBe('none');
+  });
 });
 
 /* ---------- Se déplacer dans un graphique ---------- */

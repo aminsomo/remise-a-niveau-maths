@@ -5,53 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>STI2D → Prépa · Remise à niveau</title>
 <meta name="description" content="Cours interactif de maths et physique-chimie pour la Première et la Terminale STI2D, jusqu'à l'entrée en classe préparatoire.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/home.css">
 <script defer src="assets/core.js"></script>
 <script defer src="assets/chapters.js"></script>
 <script defer src="assets/app.js"></script>
-<script defer src="assets/brouillon.js"></script>
+<script defer src="assets/home.js"></script>
 </head>
 <body data-root="" data-page="home">
-<div class="wrap">
-  <section class="hero">
-    <p class="kicker">Première et Terminale STI2D · maths &amp; physique-chimie</p>
-    <h1>Zéro lacune, de la Première jusqu'en <em>prépa</em>.</h1>
-    <p class="lead">Tout le programme de Première et de Terminale STI2D, chapitre par chapitre : le cours, des exemples rédigés,
-      des animations à manipuler, des exercices qui se régénèrent à l'infini (avec brouillon et calculatrice) et un quiz pour vérifier.
-      Une dernière partie fait le pont vers les attendus de CPGE.</p>
-    <div class="stats">
-      <div class="stat"><b id="stat-chapters">–</b><span>chapitres</span></div>
-      <div class="stat"><b id="stat-done">0</b><span>terminés (sur cet appareil)</span></div>
+<main id="contenu">
+  <section class="home-hero ds-wrap" aria-labelledby="titre-accueil">
+    <p class="eyebrow" data-enter style="--d:0"><span class="eyebrow-dot" aria-hidden="true"></span>Première et Terminale STI2D</p>
+    <h1 class="display" id="titre-accueil">
+      <span class="line" data-enter style="--d:1">Zéro lacune,<span class="hero-tile" style="--hue:var(--ds-hue-maths);--d:4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15.6 4.4c-1.9-.7-3.4.1-3.9 2.6L9.9 17c-.5 2.5-2 3.3-3.9 2.6"/><path d="M8 11.5h7.5"/></svg></span></span>
+      <span class="line" data-enter style="--d:2">de la Première<span class="hero-tile" style="--hue:var(--ds-hue-physique);--d:5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12c1.6-4.2 3.2-4.2 4.8 0s3.2 4.2 4.8 0 3.2-4.2 4.8 0 3.2 4.2 4.6 0"/></svg></span></span>
+      <span class="line" data-enter style="--d:3">jusqu'en prépa.</span>
+    </h1>
+    <p class="hero-lead" data-enter style="--d:4">Tout le programme de STI2D, chapitre par chapitre : le cours, des exemples rédigés,
+      des graphiques à manipuler, un entraînement sans fin et une évaluation sur 20.</p>
+    <div class="hero-actions" data-enter style="--d:5">
+      <a class="btn-pill is-primary" href="#matieres">Choisir une matière</a>
+      <a class="btn-pill is-secondary" href="#methode">La méthode<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
-    <noscript><p class="box warning">Ce site a besoin de JavaScript pour afficher la liste des chapitres et les exercices interactifs.</p></noscript>
+    <p class="hero-stats" data-enter style="--d:6"><b id="stat-chapters">–</b> chapitres en ligne <span aria-hidden="true">·</span> <b id="stat-done">0</b> terminés sur cet appareil</p>
+    <noscript><p class="noscript">Ce site a besoin de JavaScript pour afficher la liste des chapitres et les exercices interactifs.</p></noscript>
   </section>
 
-  <section>
-    <h2>Comment travailler</h2>
-    <ol class="path">
-      <li><b>Lis le cours</b> avec un brouillon à côté : refais chaque exemple <em>avant</em> d'ouvrir la solution.</li>
-      <li><b>Manipule les animations</b> : bouge les curseurs et prédis ce qui va se passer avant de regarder.</li>
-      <li><b>Enchaîne les exercices auto-générés</b> jusqu'à une série de 5 bonnes réponses.</li>
-      <li><b>Fais le quiz</b> en fin de chapitre, puis marque le chapitre comme terminé.</li>
-      <li><b>Lis les encadrés « En prépa »</b> : ils montrent comment la notion sera reprise en CPGE.</li>
+  <section class="home-section ds-wrap" id="matieres" aria-labelledby="titre-matieres">
+    <header class="sec-head" data-reveal>
+      <h2 id="titre-matieres">Choisis ta matière.</h2>
+      <p>Ouvre une carte, puis choisis ton niveau. Les nouveaux chapitres apparaissent ici dès qu'ils sont prêts.</p>
+    </header>
+    <div class="subject-grid" id="subjects"></div>
+  </section>
+
+  <section class="home-section ds-wrap" id="methode" aria-labelledby="titre-methode">
+    <header class="sec-head sec-head-split" data-reveal>
+      <h2 id="titre-methode">Un chapitre, six étapes.<br>La même méthode partout.</h2>
+      <p class="sec-lead">Tu comprends, tu t'exerces jusqu'à une série de cinq bonnes réponses,
+        puis l'évaluation sur 20 valide le chapitre.</p>
+    </header>
+    <ol class="method-steps">
+      <li data-reveal style="--i:0"><span class="step-num">01</span><b>Cours</b><span>Chaque notion et toutes ses formules, avec les notations de ta classe.</span></li>
+      <li data-reveal style="--i:1"><span class="step-num">02</span><b>Exemples</b><span>Les exercices du professeur corrigés pas à pas, et d'autres dans le même esprit.</span></li>
+      <li data-reveal style="--i:2"><span class="step-num">03</span><b>Manipuler</b><span>Des graphiques liés aux formules : bouge un curseur, regarde la grandeur changer.</span></li>
+      <li data-reveal style="--i:3"><span class="step-num">04</span><b>Entraînement</b><span>Des exercices qui se renouvellent, avec brouillon et calculatrice côte à côte.</span></li>
+      <li data-reveal style="--i:4"><span class="step-num">05</span><b>Évaluation</b><span>Sur 20, débloquée après une série de cinq bonnes réponses.</span></li>
+      <li data-reveal style="--i:5"><span class="step-num">06</span><b>Validation</b><span>15/20 ou plus : chapitre validé. Sinon, retour à l'entraînement.</span></li>
     </ol>
   </section>
 
-  <div id="subjects"></div>
-
-  <section>
-    <h2>Ressources officielles et complémentaires</h2>
-    <ul>
-      <li>Programmes officiels du lycée : <a href="https://eduscol.education.fr/">eduscol.education.fr</a> (rubrique « Programmes et ressources » du lycée technologique).</li>
-      <li>Vidéos éducatives gratuites et légales : <a href="https://www.lumni.fr/lycee">lumni.fr</a>.</li>
-      <li>Tes manuels de classe suivent les mêmes programmes : <i>Algomaths 1re et Tle séries techno</i> (Delagrave) pour les maths,
-        <i>Physique-Chimie 1re STI2D</i> (Delagrave) pour la physique-chimie. Utilise-les pour leurs exercices supplémentaires.</li>
+  <section class="home-section ds-wrap" id="ressources" aria-labelledby="titre-ressources">
+    <header class="sec-head" data-reveal>
+      <h2 id="titre-ressources">Ressources officielles et complémentaires.</h2>
+    </header>
+    <ul class="resources">
+      <li data-reveal style="--i:0"><b>Programmes officiels</b><span><a href="https://eduscol.education.fr/">eduscol.education.fr</a>, rubrique « Programmes et ressources » du lycée technologique.</span></li>
+      <li data-reveal style="--i:1"><b>Vidéos gratuites et légales</b><span><a href="https://www.lumni.fr/lycee">lumni.fr</a>, le site éducatif de l'audiovisuel public.</span></li>
+      <li data-reveal style="--i:2"><b>Tes manuels de classe</b><span><i>Algomaths 1re et Tle séries techno</i> (Delagrave) et <i>Physique-Chimie 1re STI2D</i> (Delagrave) suivent les mêmes programmes : pioches-y des exercices.</span></li>
     </ul>
   </section>
-</div>
-<footer class="site"><div class="wrap">Cours libre de révision. Progression enregistrée localement dans ton navigateur.</div></footer>
+</main>
+<footer class="home-footer"><div class="ds-wrap">Cours libre de révision. Ta progression reste enregistrée dans ton navigateur.</div></footer>
 </body>
 </html>

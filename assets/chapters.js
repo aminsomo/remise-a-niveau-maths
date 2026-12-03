@@ -5,10 +5,12 @@ window.COURSE = /* BEGIN-JSON */ {
     {
       "id": "maths-1re",
       "level": "1re",
+      "matiere": "maths",
       "title": "Mathématiques — Première",
       "short": "Maths 1re",
       "color": "maths",
       "desc": "Tronc commun de 1re technologique + partie maths de la spécialité « physique-chimie et mathématiques » STI2D.",
+      "complete": [],
       "chapters": [
         {
           "slug": "automatismes",
@@ -17,7 +19,9 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "tronc commun",
             "essentiel"
-          ]
+          ],
+          "track": "tc",
+          "published": false
         },
         {
           "slug": "suites",
@@ -26,7 +30,9 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "tronc commun",
             "essentiel"
-          ]
+          ],
+          "track": "tc",
+          "published": false
         },
         {
           "slug": "second-degre",
@@ -35,7 +41,9 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "tronc commun",
             "essentiel"
-          ]
+          ],
+          "track": "tc",
+          "published": false
         },
         {
           "slug": "degre-3",
@@ -43,7 +51,9 @@ window.COURSE = /* BEGIN-JSON */ {
           "summary": "x ↦ ax³ + b, forme factorisée, signe, racine cubique.",
           "tags": [
             "tronc commun"
-          ]
+          ],
+          "track": "tc",
+          "published": false
         },
         {
           "slug": "nombre-derive",
@@ -53,7 +63,9 @@ window.COURSE = /* BEGIN-JSON */ {
             "tronc commun",
             "spé",
             "essentiel"
-          ]
+          ],
+          "track": "tc",
+          "published": false
         },
         {
           "slug": "fonctions-derivees",
@@ -62,7 +74,9 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "spé",
             "essentiel"
-          ]
+          ],
+          "track": "spe",
+          "published": false
         },
         {
           "slug": "trigonometrie",
@@ -71,7 +85,9 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "spé",
             "essentiel"
-          ]
+          ],
+          "track": "spe",
+          "published": false
         },
         {
           "slug": "produit-scalaire",
@@ -79,7 +95,9 @@ window.COURSE = /* BEGIN-JSON */ {
           "summary": "Projection, coordonnées, orthogonalité, Al Kashi, travail d'une force.",
           "tags": [
             "spé"
-          ]
+          ],
+          "track": "spe",
+          "published": false
         },
         {
           "slug": "complexes",
@@ -88,7 +106,9 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "spé STI2D",
             "essentiel"
-          ]
+          ],
+          "track": "spe",
+          "published": false
         },
         {
           "slug": "primitives",
@@ -96,7 +116,9 @@ window.COURSE = /* BEGIN-JSON */ {
           "summary": "Primitives des polynômes et de A cos(ωt + φ), méthode d'Euler.",
           "tags": [
             "spé"
-          ]
+          ],
+          "track": "spe",
+          "published": false
         },
         {
           "slug": "statistiques",
@@ -104,7 +126,9 @@ window.COURSE = /* BEGIN-JSON */ {
           "summary": "Tableaux croisés, fréquences conditionnelles, nuage, ajustement affine.",
           "tags": [
             "tronc commun"
-          ]
+          ],
+          "track": "tc",
+          "published": false
         },
         {
           "slug": "probabilites",
@@ -112,7 +136,9 @@ window.COURSE = /* BEGIN-JSON */ {
           "summary": "P_A(B), indépendance, arbres, épreuves de Bernoulli répétées.",
           "tags": [
             "tronc commun"
-          ]
+          ],
+          "track": "tc",
+          "published": false
         },
         {
           "slug": "variables-aleatoires",
@@ -120,7 +146,9 @@ window.COURSE = /* BEGIN-JSON */ {
           "summary": "Loi, espérance, Bernoulli, simulation et fluctuation d'échantillonnage.",
           "tags": [
             "tronc commun"
-          ]
+          ],
+          "track": "tc",
+          "published": false
         },
         {
           "slug": "algorithmique",
@@ -129,17 +157,22 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "tronc commun",
             "outils"
-          ]
+          ],
+          "track": "tc",
+          "published": false
         }
       ]
     },
     {
       "id": "physique-1re",
       "level": "1re",
+      "matiere": "physique",
       "title": "Physique-chimie — Première",
       "short": "Physique 1re",
       "color": "physique",
       "desc": "Partie physique-chimie de la spécialité « physique-chimie et mathématiques » STI2D : énergie, matière et matériaux, ondes et informations.",
+      "track": "spe",
+      "complete": [],
       "chapters": [
         {
           "slug": "energie-enjeux",
@@ -148,7 +181,8 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "énergie",
             "essentiel"
-          ]
+          ],
+          "published": true
         },
         {
           "slug": "energie-interne",
@@ -156,7 +190,8 @@ window.COURSE = /* BEGIN-JSON */ {
           "summary": "Température et kelvin, transferts thermiques, ΔU = m·c·ΔT, changements d'état Q = m·L, calorimètre.",
           "tags": [
             "énergie"
-          ]
+          ],
+          "published": true
         },
         {
           "slug": "energie-chimique",
@@ -164,7 +199,8 @@ window.COURSE = /* BEGIN-JSON */ {
           "summary": "Système chimique, transformations exo- et endothermiques, combustion, pouvoir calorifique E = m × PC, dangers.",
           "tags": [
             "énergie"
-          ]
+          ],
+          "published": true
         },
         {
           "slug": "combustions",
@@ -172,7 +208,8 @@ window.COURSE = /* BEGIN-JSON */ {
           "summary": "Alcanes, alcènes, alcools, équation de combustion, n = m / M et n = V / Vm, tableau d’avancement, réactif limitant.",
           "tags": [
             "matière"
-          ]
+          ],
+          "published": true
         },
         {
           "slug": "electricite-continu",
@@ -181,7 +218,8 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "énergie",
             "essentiel"
-          ]
+          ],
+          "published": true
         },
         {
           "slug": "electricite-variable",
@@ -190,7 +228,8 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "énergie",
             "essentiel"
-          ]
+          ],
+          "published": true
         },
         {
           "slug": "energie-electrique",
@@ -199,7 +238,8 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "énergie",
             "essentiel"
-          ]
+          ],
+          "published": true
         },
         {
           "slug": "solutions-aqueuses",
@@ -208,7 +248,8 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "matière",
             "essentiel"
-          ]
+          ],
+          "published": true
         },
         {
           "slug": "oxydoreduction",
@@ -217,7 +258,8 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "matière",
             "essentiel"
-          ]
+          ],
+          "published": true
         },
         {
           "slug": "ondes",
@@ -226,7 +268,8 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "ondes",
             "essentiel"
-          ]
+          ],
+          "published": true
         },
         {
           "slug": "ondes-sonores",
@@ -235,7 +278,8 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "ondes",
             "essentiel"
-          ]
+          ],
+          "published": true
         },
         {
           "slug": "ondes-electromagnetiques",
@@ -244,7 +288,8 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "ondes",
             "essentiel"
-          ]
+          ],
+          "published": true
         },
         {
           "slug": "mesures-incertitudes",
@@ -253,7 +298,8 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "méthode",
             "essentiel"
-          ]
+          ],
+          "published": false
         },
         {
           "slug": "energie-mecanique",
@@ -262,7 +308,8 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "énergie",
             "essentiel"
-          ]
+          ],
+          "published": false
         },
         {
           "slug": "pression-hydrostatique",
@@ -270,7 +317,8 @@ window.COURSE = /* BEGIN-JSON */ {
           "summary": "Pression, force pressante, principe fondamental de l'hydrostatique.",
           "tags": [
             "énergie"
-          ]
+          ],
+          "published": false
         },
         {
           "slug": "lumiere-energie",
@@ -278,7 +326,8 @@ window.COURSE = /* BEGIN-JSON */ {
           "summary": "Irradiance, panneaux photovoltaïques, rendement, laser et protection.",
           "tags": [
             "énergie"
-          ]
+          ],
+          "published": false
         },
         {
           "slug": "matiere-materiaux",
@@ -287,16 +336,20 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "matière",
             "essentiel"
-          ]
+          ],
+          "published": false
         }
       ]
     },
     {
       "id": "maths",
+      "level": "tle",
+      "matiere": "maths",
       "title": "Mathématiques — Terminale",
       "short": "Maths Tle",
       "color": "maths",
       "desc": "Tronc commun + spécialité STI2D : analyse, nombres complexes, géométrie, probabilités.",
+      "complete": [],
       "chapters": [
         {
           "slug": "suites",
@@ -305,7 +358,9 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "tronc commun",
             "essentiel"
-          ]
+          ],
+          "track": "tc",
+          "published": false
         },
         {
           "slug": "derivation",
@@ -315,7 +370,9 @@ window.COURSE = /* BEGIN-JSON */ {
             "tronc commun",
             "spé",
             "essentiel"
-          ]
+          ],
+          "track": "tc",
+          "published": false
         },
         {
           "slug": "exponentielle",
@@ -324,7 +381,9 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "spé",
             "essentiel"
-          ]
+          ],
+          "track": "spe",
+          "published": false
         },
         {
           "slug": "logarithme",
@@ -333,7 +392,9 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "tronc commun",
             "spé"
-          ]
+          ],
+          "track": "tc",
+          "published": false
         },
         {
           "slug": "integrales",
@@ -342,7 +403,9 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "spé",
             "essentiel"
-          ]
+          ],
+          "track": "spe",
+          "published": false
         },
         {
           "slug": "equations-differentielles",
@@ -350,7 +413,9 @@ window.COURSE = /* BEGIN-JSON */ {
           "summary": "y' = ay, y' = ay + b, y'' + ω²y = 0, applications physiques.",
           "tags": [
             "spé"
-          ]
+          ],
+          "track": "spe",
+          "published": false
         },
         {
           "slug": "trigonometrie",
@@ -359,7 +424,9 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "spé",
             "essentiel"
-          ]
+          ],
+          "track": "spe",
+          "published": false
         },
         {
           "slug": "complexes",
@@ -368,7 +435,9 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "spé STI2D",
             "essentiel"
-          ]
+          ],
+          "track": "spe",
+          "published": false
         },
         {
           "slug": "produit-scalaire",
@@ -376,7 +445,9 @@ window.COURSE = /* BEGIN-JSON */ {
           "summary": "Produit scalaire, orthogonalité, travail d'une force, droites et plans.",
           "tags": [
             "spé"
-          ]
+          ],
+          "track": "spe",
+          "published": false
         },
         {
           "slug": "probabilites",
@@ -385,7 +456,9 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "tronc commun",
             "spé"
-          ]
+          ],
+          "track": "tc",
+          "published": false
         },
         {
           "slug": "statistiques",
@@ -393,17 +466,22 @@ window.COURSE = /* BEGIN-JSON */ {
           "summary": "Nuage de points, moindres carrés, corrélation, changement de variable.",
           "tags": [
             "tronc commun"
-          ]
+          ],
+          "track": "tc",
+          "published": false
         }
-      ],
-      "level": "tle"
+      ]
     },
     {
       "id": "physique",
+      "level": "tle",
+      "matiere": "physique",
       "title": "Physique-chimie — Terminale",
       "short": "Physique Tle",
       "color": "physique",
       "desc": "Spécialité physique-chimie et mathématiques STI2D : mécanique, énergie, électricité, ondes, thermique, fluides, chimie.",
+      "track": "spe",
+      "complete": [],
       "chapters": [
         {
           "slug": "mecanique",
@@ -412,7 +490,8 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "mouvement",
             "essentiel"
-          ]
+          ],
+          "published": false
         },
         {
           "slug": "energie",
@@ -421,7 +500,8 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "énergie",
             "essentiel"
-          ]
+          ],
+          "published": false
         },
         {
           "slug": "electricite",
@@ -430,7 +510,8 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "énergie électrique",
             "essentiel"
-          ]
+          ],
+          "published": false
         },
         {
           "slug": "ondes",
@@ -438,7 +519,8 @@ window.COURSE = /* BEGIN-JSON */ {
           "summary": "λ = v/f, spectre, photons, atténuation, débit binaire.",
           "tags": [
             "ondes"
-          ]
+          ],
+          "published": false
         },
         {
           "slug": "thermique",
@@ -446,7 +528,8 @@ window.COURSE = /* BEGIN-JSON */ {
           "summary": "mcΔθ, chaleur latente, résistance thermique, isolation.",
           "tags": [
             "énergie thermique"
-          ]
+          ],
+          "published": false
         },
         {
           "slug": "fluides",
@@ -454,7 +537,8 @@ window.COURSE = /* BEGIN-JSON */ {
           "summary": "Pression, Pascal, Archimède, débit, Bernoulli.",
           "tags": [
             "fluides"
-          ]
+          ],
+          "published": false
         },
         {
           "slug": "chimie",
@@ -463,17 +547,20 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "chimie",
             "énergie chimique"
-          ]
+          ],
+          "published": false
         }
-      ],
-      "level": "tle"
+      ]
     },
     {
       "id": "prepa",
+      "level": "prepa",
+      "matiere": "maths",
       "title": "Pont vers la prépa",
       "short": "Prépa",
       "color": "prepa",
       "desc": "Ce qu'on attend de toi dès septembre en CPGE (TSI, PTSI, TPC) : rigueur de calcul, raisonnement, méthodes.",
+      "complete": [],
       "chapters": [
         {
           "slug": "calcul-algebrique",
@@ -482,7 +569,8 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "indispensable",
             "essentiel"
-          ]
+          ],
+          "published": false
         },
         {
           "slug": "logique-raisonnement",
@@ -490,7 +578,8 @@ window.COURSE = /* BEGIN-JSON */ {
           "summary": "Quantificateurs, implication, contraposée, absurde, rédaction.",
           "tags": [
             "rédaction"
-          ]
+          ],
+          "published": false
         },
         {
           "slug": "sommes-recurrence",
@@ -499,7 +588,8 @@ window.COURSE = /* BEGIN-JSON */ {
           "tags": [
             "outils",
             "essentiel"
-          ]
+          ],
+          "published": false
         },
         {
           "slug": "attendus-prepa",
@@ -507,27 +597,77 @@ window.COURSE = /* BEGIN-JSON */ {
           "summary": "Prépa TSI, colles, méthodes, auto-diagnostic et planning.",
           "tags": [
             "méthode"
-          ]
+          ],
+          "published": false
         }
-      ],
-      "level": "prepa"
+      ]
     }
   ],
   "levels": [
     {
       "id": "1re",
       "title": "Première STI2D",
+      "short": "Première",
       "desc": "Tout le programme de 1re : enseignement commun de maths et spécialité « physique-chimie et mathématiques »."
     },
     {
       "id": "tle",
       "title": "Terminale STI2D",
+      "short": "Terminale",
       "desc": "Tronc commun, spécialité maths et spécialité physique-chimie de Terminale."
     },
     {
       "id": "prepa",
       "title": "Vers la prépa",
+      "short": "Prépa",
       "desc": "Ce qu'on attend de toi dès septembre en CPGE."
+    }
+  ],
+  "matieres": [
+    {
+      "id": "maths",
+      "title": "Mathématiques",
+      "icon": "maths",
+      "color": "maths",
+      "desc": "Fonctions, suites, probabilités, complexes : les outils de toutes les sciences."
+    },
+    {
+      "id": "physique",
+      "title": "Physique-chimie",
+      "icon": "physique",
+      "color": "physique",
+      "desc": "Énergie, électricité, ondes et transformations de la matière."
+    },
+    {
+      "id": "ingenierie",
+      "title": "Ingénierie · I2D",
+      "icon": "ingenierie",
+      "color": "ingenierie",
+      "desc": "Innovation technologique, éco-conception et systèmes.",
+      "levels": [
+        "1re",
+        "tle"
+      ]
+    },
+    {
+      "id": "philosophie",
+      "title": "Philosophie",
+      "icon": "philosophie",
+      "color": "philosophie",
+      "desc": "Notions, auteurs et méthode de la dissertation.",
+      "levels": [
+        "tle"
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "id": "tc",
+      "title": "Tronc commun"
+    },
+    {
+      "id": "spe",
+      "title": "Spécialité"
     }
   ]
 } /* END-JSON */;
