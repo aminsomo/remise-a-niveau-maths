@@ -131,8 +131,13 @@ Chaque chapitre est réécrit et amélioré à partir des PDF de cours et d'exer
   par matière ; un clic la déplie et affiche les niveaux en onglets (Première / Terminale / Prépa),
   le tronc commun et la spécialité séparés quand un niveau a les deux. Matières sans chapitre publié :
   cartes « Bientôt disponible », non cliquables.
-- **Pages de chapitre** : pas encore migrées (elles gardent `style.css`). Pour les migrer, charger
-  `tokens.css` et remplacer leurs variables historiques par les jetons `--ds-*`.
+- **Pages de chapitre** : migration progressive par la couche `assets/chapter-ds.css`. Elle redirige les
+  variables historiques de `style.css` vers les jetons `--ds-*` et restyle les composants (barre du haut,
+  fil des étapes en pilule flottante, titres, cartes, boutons et préréglages en pilule, apparition douce
+  des cartes au défilement). Le code couleur sémantique, les couleurs des grandeurs `--q-*` et la grille
+  bento à 2 colonnes ne changent pas. Une page l'adopte en ajoutant, juste après `style.css` :
+  `<link rel="stylesheet" href="../assets/tokens.css">` puis `<link rel="stylesheet" href="../assets/chapter-ds.css">`.
+  Pilote : `physique-1re/energie-enjeux.html`.
 
 ### Publication sur l'accueil (`assets/chapters.js`)
 
@@ -417,6 +422,7 @@ assets/style.css      styles communs (thème clair/sombre)
 assets/tokens.css     design system : jetons --ds-* (couleurs, typo, espacements, mouvement)
 assets/home.js        accueil : catalogue matière → niveau → tronc commun / spécialité, interactions
 assets/home.css       accueil : composants (cartes, onglets, listes), uniquement en jetons --ds-*
+assets/chapter-ds.css chapitres : couche design system (variables historiques → jetons --ds-*)
 maths-1re/ physique-1re/  Première : un fichier HTML par chapitre
 maths/ physique/ prepa/   Terminale et pont vers la prépa
 templates/chapitre-sciences-modele.html / .js   modèle des chapitres scientifiques en 6 étapes

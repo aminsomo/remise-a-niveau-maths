@@ -1,0 +1,159 @@
+/* ==========================================================================
+   Chapitres — couche design system (pilote : physique-1re/energie-enjeux)
+   Se charge APRÈS style.css et tokens.css. Une page l'adopte en ajoutant :
+     <link rel="stylesheet" href="../assets/tokens.css">
+     <link rel="stylesheet" href="../assets/chapter-ds.css">
+   1. Les variables historiques de style.css pointent vers les jetons --ds-*
+      (noir mat, surfaces, bordures, textes, rayons, typo, mouvement) : tous
+      les composants suivent sans être réécrits.
+   2. Quelques composants prennent le style de l'accueil : barre du haut, fil
+      des étapes en pilule, titres, boutons et préréglages en pilule, cartes
+      plus arrondies, apparition douce des cartes au défilement.
+   Ce qui ne bouge pas : le code couleur sémantique (cyan, violet, ambre,
+   vert), les couleurs des grandeurs --q-*, la grille bento à 2 colonnes.
+   ========================================================================== */
+
+/* ---------- 1. Variables historiques → jetons ---------- */
+/* :root[data-theme] a la même force que le bloc clair de style.css et passe après lui. */
+:root, :root[data-theme] {
+  --bg: var(--ds-bg);
+  --surface: var(--ds-surface-1);
+  --surface-2: var(--ds-surface-2);
+  --surface-3: var(--ds-surface-3);
+  --line: var(--ds-line-1);
+  --line-2: var(--ds-line-2);
+  --line-3: var(--ds-line-3);
+  --text: var(--ds-text-1);
+  --muted: var(--ds-text-2);
+  --faint: var(--ds-text-3);
+  --glow-1: var(--ds-glow);
+  --glow-2: transparent;
+  --radius: var(--ds-radius-lg);
+  --radius-sm: var(--ds-radius-md);
+  --shadow: var(--ds-shadow-1);
+  --font: var(--ds-font-sans);
+  --mono: var(--ds-font-mono);
+  --ease-out: var(--ds-ease-out);
+}
+
+/* ---------- Fond noir mat (comme l'accueil) ---------- */
+body {
+  background: var(--ds-bg);
+  letter-spacing: var(--ds-track-body);
+}
+body::before { background: radial-gradient(56rem 30rem at 50% -8rem, var(--ds-glow), transparent 70%); }
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: var(--ds-grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Barre du haut ---------- */
+.topbar { background: color-mix(in srgb, var(--ds-bg) 72%, transparent); border-bottom-color: var(--ds-line-1); }
+.topbar .brand span { color: var(--ds-text-3); }
+.topbar nav a {
+  border-radius: var(--ds-radius-pill); padding-inline: var(--ds-space-3);
+  transition: color var(--ds-dur-fast) var(--ds-ease-out), background-color var(--ds-dur-fast) var(--ds-ease-out);
+}
+.topbar nav a.active { background: var(--ds-surface-2); box-shadow: inset 0 0 0 1px var(--ds-line-2); }
+.icon-btn { border-radius: var(--ds-radius-pill); border-color: var(--ds-line-2); background: var(--ds-surface-1); }
+
+/* ---------- En-tête du chapitre ---------- */
+main.chapter.v2 { padding-top: clamp(var(--ds-space-10), 6vw, var(--ds-space-16)); }
+.v2 .chapter-head { margin-bottom: var(--ds-space-10); }
+.v2 .chapter-head h1 {
+  font-size: var(--ds-fs-3xl); font-weight: var(--ds-fw-bold); letter-spacing: var(--ds-track-display);
+  line-height: 1.04; margin-bottom: var(--ds-space-5);
+}
+.v2 .chapter-head .lead { color: var(--ds-text-2); font-size: var(--ds-fs-lg); line-height: var(--ds-lh-body); }
+.meta li { padding: calc(var(--ds-space-1) + 2px) var(--ds-space-3); background: var(--ds-surface-1); border-color: var(--ds-line-1); }
+
+/* ---------- Fil des étapes : une pilule segmentée, collante ---------- */
+.steps {
+  /* pilule flottante : pas de bandeau derrière, seule la pilule est floutée */
+  background: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+  border-bottom: 0; padding-block: var(--ds-space-2);
+}
+.steps ol {
+  gap: 2px; padding: 4px; border-radius: var(--ds-radius-pill);
+  background: color-mix(in srgb, var(--ds-surface-1) 82%, transparent);
+  -webkit-backdrop-filter: saturate(140%) blur(16px); backdrop-filter: saturate(140%) blur(16px);
+  box-shadow: inset 0 0 0 1px var(--ds-line-1), 0 10px 30px -18px rgba(0, 0, 0, .9);
+}
+.steps a {
+  min-height: 2.5rem; padding: var(--ds-space-1) var(--ds-space-4) var(--ds-space-1) var(--ds-space-1);
+  border-radius: var(--ds-radius-pill); border: 0;
+  transition: color var(--ds-dur-fast) var(--ds-ease-out), background-color var(--ds-dur-base) var(--ds-ease-out), box-shadow var(--ds-dur-base) var(--ds-ease-out);
+}
+.steps a:hover { background: var(--ds-surface-2); }
+.steps a.active { background: var(--ds-surface-3); box-shadow: inset 0 0 0 1px var(--ds-line-2), 0 2px 8px -2px rgba(0, 0, 0, .4); }
+.step-dot {
+  width: 1.75rem; height: 1.75rem; border-radius: 50%; border: 0;
+  background: var(--ds-surface-3); color: var(--ds-text-2); font-family: var(--ds-font-mono); font-size: var(--ds-fs-xs);
+  transition: background-color var(--ds-dur-base) var(--ds-ease-out), color var(--ds-dur-base) var(--ds-ease-out), transform var(--ds-dur-slow) var(--ds-ease-spring);
+}
+.steps a.active .step-dot { background: var(--ds-inverse-bg); color: var(--ds-inverse-text); transform: scale(1.06); }
+@media (max-width: 760px) {
+  .steps ol { border-radius: var(--ds-radius-lg); }
+}
+
+/* ---------- Une étape ---------- */
+.step + .step { margin-top: var(--ds-space-16); padding-top: var(--ds-space-16); border-top-color: var(--ds-line-1); }
+.step-head { gap: var(--ds-space-4); margin-bottom: var(--ds-space-8); }
+.step-head .step-badge {
+  width: 2.75rem; height: 2.75rem; border-radius: var(--ds-radius-md);
+  font-family: var(--ds-font-mono); font-size: var(--ds-fs-md); font-weight: var(--ds-fw-medium);
+  color: var(--ds-text-1); background: var(--ds-surface-2); border: 0; box-shadow: inset 0 0 0 1px var(--ds-line-2);
+}
+.step-head h2 { font-size: var(--ds-fs-2xl); font-weight: var(--ds-fw-semibold); letter-spacing: var(--ds-track-heading); line-height: var(--ds-lh-heading); }
+.step-head p { color: var(--ds-text-2); margin-top: var(--ds-space-2); }
+.part-title { margin: var(--ds-space-12) 0 var(--ds-space-5); font-size: var(--ds-fs-lg); letter-spacing: -.015em; }
+.part-title .roman { font-variant-numeric: tabular-nums; }
+
+/* ---------- Cartes de cours (code couleur conservé) ---------- */
+.box {
+  border: 0; border-radius: var(--ds-radius-lg);
+  box-shadow: inset 3px 0 0 var(--tone), inset 0 0 0 1px var(--ds-line-1), var(--ds-shadow-1);
+  padding: var(--ds-space-6) var(--ds-space-6) var(--ds-space-6) calc(var(--ds-space-6) + 3px);
+}
+.box .box-title { border-radius: var(--ds-radius-pill); padding: calc(var(--ds-space-1) + 1px) var(--ds-space-3) calc(var(--ds-space-1) + 1px) var(--ds-space-2); }
+.formula { border-radius: var(--ds-radius-md); }
+
+/* ---------- Graphiques et laboratoire ---------- */
+.widget { border: 0; border-radius: var(--ds-radius-xl); box-shadow: inset 0 0 0 1px var(--ds-line-1), var(--ds-shadow-1); }
+.lab-formula, .kpi { border-radius: var(--ds-radius-md); }
+.kpi { border-color: var(--ds-line-1); }
+.preset {
+  border-radius: var(--ds-radius-pill); box-shadow: none; padding-inline: var(--ds-space-4);
+  transition: background-color var(--ds-dur-fast) var(--ds-ease-out), border-color var(--ds-dur-fast), transform var(--ds-dur-instant) var(--ds-ease-out);
+}
+.preset:active { transform: scale(.97); }
+.widget .seg { border-radius: var(--ds-radius-pill); background: var(--ds-bg); border-color: var(--ds-line-1); }
+.widget .seg button { border-radius: var(--ds-radius-pill); }
+
+/* ---------- Boutons : pilules, appui doux ---------- */
+.btn {
+  border-radius: var(--ds-radius-pill); padding-inline: var(--ds-space-5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -2px 0 rgba(0, 0, 0, .18);
+  transition: transform var(--ds-dur-instant) var(--ds-ease-out), filter var(--ds-dur-fast), background-color var(--ds-dur-fast);
+}
+.btn:active:not(:disabled) { transform: scale(.97); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .15); }
+.btn.icon-only { padding: 0; }
+.btn.ghost { box-shadow: inset 0 0 0 1px var(--ds-line-2); border-color: transparent; }
+details.solution > summary { border-radius: var(--ds-radius-md); }
+
+/* ---------- Entraînement, brouillon, évaluation ---------- */
+.answer .field, .drill input { border-radius: var(--ds-radius-md); }
+.streak { border-radius: var(--ds-radius-pill); }
+
+/* ---------- Mouvement : les cartes apparaissent au défilement ---------- */
+/* CSS seul (timeline de défilement) : sans prise en charge, les cartes s'affichent simplement. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bento > .box, .bento > .widget {
+      animation: ds-card-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+@keyframes ds-card-in { from { opacity: 0; transform: translateY(18px); } }

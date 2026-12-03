@@ -489,3 +489,37 @@ class PagesWorkflow(unittest.TestCase):
         exclus = {"templates", "node_modules", "playwright-report"}
         dossiers = {f.parent.name for f in ROOT.glob("*/*.html") if f.parent.name not in exclus}
         self.assertFalse(dossiers - copied, f"dossiers non publiés par pages.yml : {dossiers - copied}")
+
+
+class DesignSystemTests(unittest.TestCase):
+    """Design system : jetons --ds-* (assets/tokens.css), accueil et couche des chapitres (chapter-ds.css)."""
+
+    def test_every_token_used_is_defined(self):
+        tokens = (ROOT / "assets" / "tokens.css").read_text(encoding="utf-8")
+        defined = set(re.findall(r"(--ds-[a-z0-9-]+)\s*:", tokens))
+        for name in ("home.css", "chapter-ds.css", "tokens.css"):
+            css = (ROOT / "assets" / name).read_text(encoding="utf-8")
+            for used in sorted(set(re.findall(r"var\((--ds-[a-z0-9-]+)", css))):
+                with self.subTest(file=name, token=used):
+                    self.assertIn(used, defined, "jeton utilisé mais absent de tokens.css")
+
+    def test_reduced_motion_zeroes_every_duration(self):
+        tokens = (ROOT / "assets" / "tokens.css").read_text(encoding="utf-8")
+        durations = set(re.findall(r"(--ds-dur-[a-z]+)\s*:", tokens))
+        reduced = tokens[tokens.index("prefers-reduced-motion"):]
+        for d in sorted(durations):
+            with self.subTest(token=d):
+                self.assertRegex(reduced, re.escape(d) + r"\s*:\s*0ms")
+
+    def test_chapter_layer_loaded_after_style_and_tokens(self):
+        """Une page qui adopte chapter-ds.css charge style.css, puis tokens.css, puis chapter-ds.css."""
+        adopters = []
+        for p in html_files():
+            links = [Path(urlparse(n.attrs["href"]).path).name
+                     for n in parse(p.read_text(encoding="utf-8")).root.iter()
+                     if n.tag == "link" and n.attrs.get("rel") == "stylesheet" and not n.attrs["href"].startswith("http")]
+            if "chapter-ds.css" in links:
+                adopters.append(p)
+                with self.subTest(page=str(p.relative_to(ROOT))):
+                    self.assertEqual(links, ["style.css", "tokens.css", "chapter-ds.css"])
+        self.assertIn(ROOT / "physique-1re" / "energie-enjeux.html", adopters, "chapitre pilote")

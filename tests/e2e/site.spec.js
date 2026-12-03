@@ -564,3 +564,37 @@ test.describe('curseurs poussés aux extrêmes : aucune erreur', () => {
     });
   }
 });
+
+/* ---------- Chapitres au design system (assets/chapter-ds.css) ---------- */
+const DS_PAGES = PAGES.slice(1).filter((u) => /chapter-ds\.css/.test(fs.readFileSync(path.join(ROOT, u), 'utf8')));
+
+test.describe('chapitres au design system', () => {
+  for (const url of DS_PAGES) {
+    test(`${url} : noir mat, fil des étapes en pilule collante, rien ne déborde`, async ({ page }) => {
+      const errors = [];
+      page.on('pageerror', (e) => errors.push(String(e)));
+      await open(page, url);
+      const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+      expect(bg).toBe('rgb(10, 10, 10)');
+      const pill = page.locator('.steps ol');
+      expect(parseFloat(await pill.evaluate((e) => getComputedStyle(e).borderTopLeftRadius))).toBeGreaterThan(18);
+      // le fil reste collé sous la barre du haut pendant la lecture
+      await page.locator('#evaluation').scrollIntoViewIfNeeded();
+      const top = await pill.evaluate((e) => e.getBoundingClientRect().top);
+      expect(top).toBeGreaterThanOrEqual(0);
+      expect(top).toBeLessThan(140);
+      const o = await overflowing(page);
+      expect(o.bad).toEqual([]);
+      expect(o.scroll).toBeLessThanOrEqual(1);
+      expect(errors).toEqual([]);
+    });
+
+    test(`${url} : mouvement réduit, les cartes ne sont pas animées`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await open(page, url);
+      const names = await page.locator('.bento > .box').evaluateAll((els) => els.map((e) => getComputedStyle(e).animationName));
+      expect(names.length).toBeGreaterThan(0);
+      for (const n of names) expect(n).toBe('none');
+    });
+  }
+});
