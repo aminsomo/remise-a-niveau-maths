@@ -39,7 +39,7 @@ Chaque chapitre est réécrit et amélioré à partir des PDF de cours et d'exer
 - [x] 9. Oxydoréduction et piles
 - [x] 10. Notion d'onde
 - [x] 11. Ondes sonores
-- [ ] 12. Ondes électromagnétiques
+- [x] 12. Ondes électromagnétiques
 - [ ] 13. Cinématique
 - [ ] 14. Forces
 - [ ] 15. Travaux des forces et énergie mécanique
