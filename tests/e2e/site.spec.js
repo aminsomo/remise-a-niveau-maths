@@ -564,3 +564,77 @@ test.describe('curseurs poussés aux extrêmes : aucune erreur', () => {
     });
   }
 });
+
+/* ---------- Chapitres au design system (assets/chapter-ds.css) ---------- */
+const DS_PAGES = PAGES.slice(1).filter((u) => /chapter-ds\.css/.test(fs.readFileSync(path.join(ROOT, u), 'utf8')));
+
+test.describe('chapitres au design system', () => {
+  for (const url of DS_PAGES) {
+    test(`${url} : navigation à étages (matière, niveau, parcours, chapitres)`, async ({ page }) => {
+      await open(page, url);
+      await expect(page.locator('#site-nav, .menu-btn')).toHaveCount(0);
+      const trigger = page.locator('.floors-trigger');
+      const panel = page.locator('#floors-panel');
+      await expect(panel).toBeHidden();
+      await trigger.click();
+      await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+      const pressed = (floor) => panel.locator(`[data-floor="${floor}"][aria-pressed="true"]`);
+      await expect(pressed('matiere')).toContainText('Physique');
+      await expect(pressed('level')).toContainText('Première');
+      await expect(pressed('track')).toContainText('Spécialité');
+      // sur téléphone le libellé court est affiché en entier, jamais tronqué
+      const cut = await page.locator('.crumb-short').evaluate((e) => e.scrollWidth - e.clientWidth);
+      expect(cut).toBeLessThanOrEqual(0);
+      const current = panel.locator('[aria-current="page"]');
+      if (page.viewportSize().width > 760) await expect(current).toBeInViewport();
+      else { await current.scrollIntoViewIfNeeded(); await expect(current).toBeInViewport(); }
+      await expect(panel.locator('[data-floor="matiere"][data-id="philosophie"]')).toBeDisabled();
+      // le panneau tient dans l'écran
+      const box = await panel.boundingBox();
+      const view = page.viewportSize();
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(view.width + 1);
+      expect(box.y + box.height).toBeLessThanOrEqual(view.height + 1);
+      expect((await overflowing(page)).bad).toEqual([]);
+      // choisir un étage reconstruit le panneau sans le fermer et garde le focus
+      await pressed('level').click();
+      await expect(panel).toBeVisible();
+      await expect(pressed('level')).toBeFocused();
+      await page.keyboard.press('Escape');
+      await expect(panel).toBeHidden();
+      await expect(trigger).toBeFocused();
+      // rouvert, il repart du chapitre en cours ; un clic ailleurs le ferme
+      await trigger.click();
+      await expect(pressed('matiere')).toContainText('Physique');
+      await page.mouse.click(5, view.height - 5);
+      await expect(panel).toBeHidden();
+    });
+
+    test(`${url} : noir mat, fil des étapes en pilule collante, rien ne déborde`, async ({ page }) => {
+      const errors = [];
+      page.on('pageerror', (e) => errors.push(String(e)));
+      await open(page, url);
+      const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+      expect(bg).toBe('rgb(10, 10, 10)');
+      const pill = page.locator('.steps ol');
+      expect(parseFloat(await pill.evaluate((e) => getComputedStyle(e).borderTopLeftRadius))).toBeGreaterThan(18);
+      // le fil reste collé sous la barre du haut pendant la lecture
+      await page.locator('#evaluation').scrollIntoViewIfNeeded();
+      const top = await pill.evaluate((e) => e.getBoundingClientRect().top);
+      expect(top).toBeGreaterThanOrEqual(0);
+      expect(top).toBeLessThan(140);
+      const o = await overflowing(page);
+      expect(o.bad).toEqual([]);
+      expect(o.scroll).toBeLessThanOrEqual(1);
+      expect(errors).toEqual([]);
+    });
+
+    test(`${url} : mouvement réduit, les cartes ne sont pas animées`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await open(page, url);
+      const names = await page.locator('.bento > .box').evaluateAll((els) => els.map((e) => getComputedStyle(e).animationName));
+      expect(names.length).toBeGreaterThan(0);
+      for (const n of names) expect(n).toBe('none');
+    });
+  }
+});
