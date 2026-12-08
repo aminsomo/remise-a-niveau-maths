@@ -523,3 +523,15 @@ class DesignSystemTests(unittest.TestCase):
                 with self.subTest(page=str(p.relative_to(ROOT))):
                     self.assertEqual(links, ["style.css", "tokens.css", "chapter-ds.css"])
         self.assertIn(ROOT / "physique-1re" / "energie-enjeux.html", adopters, "chapitre pilote")
+
+    def test_chapter_layer_never_moves_widgets(self):
+        """Les laboratoires apparaissent en fondu seul : un déplacement ferait manquer les clics."""
+        css = (ROOT / "assets" / "chapter-ds.css").read_text(encoding="utf-8")
+        self.assertRegex(css, r"\.bento > \.widget \{ animation-name: ds-fade-in; \}")
+        frames = re.search(r"@keyframes ds-fade-in \{(.*?\}) \}", css).group(1)
+        self.assertNotIn("transform", frames)
+
+    def test_chapter_layer_narrow_card_padding_on_phones(self):
+        """Marges latérales réduites sur téléphone, pour que les chaînes tiennent dans 320 px."""
+        css = (ROOT / "assets" / "chapter-ds.css").read_text(encoding="utf-8")
+        self.assertRegex(css, r"@media \(max-width: 600px\) \{\s*\.box \{ padding-inline: [^}]*--ds-space-4")
