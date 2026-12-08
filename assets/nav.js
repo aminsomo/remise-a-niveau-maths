@@ -38,6 +38,21 @@
     return { matiere: m, level: l, group: g };
   }
 
+  /**
+   * Chemin affiché sur le bouton : [matière, niveau, parcours] de la page ouverte, d'après le
+   * manifeste. Vrai même quand rien n'est encore publié dans cette matière.
+   */
+  function trail(course, key) {
+    var parts = String(key || '').split('/');
+    var s = find(course.subjects, function (x) { return x.id === parts[0]; });
+    if (!s) return [];
+    var m = find(course.matieres, function (x) { return x.id === s.matiere; });
+    var l = find(course.levels, function (x) { return x.id === s.level; });
+    var c = find(s.chapters, function (x) { return x.slug === parts[1]; });
+    var t = find(course.tracks, function (x) { return x.id === ((c && c.track) || s.track); });
+    return [m && m.title, l && (l.short || l.title), t && t.title].filter(Boolean);
+  }
+
   var CHEVRON = '<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" ' +
     'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg>';
 
@@ -70,8 +85,9 @@
     }
 
     /* bouton : le chemin du chapitre en cours (version courte sur téléphone) */
-    var path = [sel.matiere.title, sel.level.short, sel.group && sel.group.title].filter(Boolean);
-    var short = (subject && subject.short) || sel.matiere.title;
+    var path = trail(COURSE, key);
+    if (!path.length) path = ['Les cours'];
+    var short = (subject && subject.short) || path[0];
     var crumbs = h('span', { class: 'crumbs', 'aria-hidden': 'true' });
     path.forEach(function (p, i) {
       if (i) crumbs.appendChild(h('span', { class: 'crumb-sep', text: '›' }));
@@ -80,7 +96,7 @@
     var trigger = h('button', {
       type: 'button', class: 'floors-trigger', 'aria-expanded': 'false', 'aria-controls': 'floors-panel',
       'aria-label': 'Changer de cours (ici : ' + path.join(', ') + ')',
-      style: '--hue:var(--ds-hue-' + sel.matiere.color + ')'
+      style: '--hue:var(--ds-hue-' + ((subject && subject.color) || sel.matiere.color) + ')'
     }, [
       h('span', { class: 'floors-dot', 'aria-hidden': 'true' }), crumbs,
       h('span', { class: 'crumb-short', 'aria-hidden': 'true', text: short }),
@@ -169,5 +185,5 @@
     if (menu) menu.remove();
   }
 
-  return { pick: pick, mount: mount };
+  return { pick: pick, trail: trail, mount: mount };
 });

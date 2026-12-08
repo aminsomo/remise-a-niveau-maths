@@ -39,3 +39,13 @@ test('manifeste réel : le chapitre pilote est classé en physique, Première, s
   const s = N.pick(H.catalog(manifest), { matiere: 'physique', level: '1re', key: 'physique-1re/energie-enjeux' });
   assert.deepEqual([s.matiere.id, s.level.id, s.group.track], ['physique', '1re', 'spe']);
 });
+
+test('le bouton suit la page ouverte, même sans chapitre publié', () => {
+  const course = {
+    levels: [{ id: '1re', short: 'Première' }], tracks: [{ id: 'tc', title: 'Tronc commun' }],
+    matieres: [{ id: 'maths', title: 'Mathématiques' }],
+    subjects: [{ id: 'm1', matiere: 'maths', level: '1re', chapters: [{ slug: 'a', track: 'tc', published: false }] }]
+  };
+  assert.deepEqual(N.trail(course, 'm1/a'), ['Mathématiques', 'Première', 'Tronc commun']);
+  assert.deepEqual(N.trail(course, 'inconnu/a'), []);
+});

@@ -468,6 +468,11 @@ class EngineWiringTests(unittest.TestCase):
             src2 = (ROOT / "assets" / f).read_text(encoding="utf-8")
             self.assertIsNone(re.search(r"\bFunction\s*\(|\beval\s*\(", src2), f)
 
+    def test_trainer_column_never_wider_than_card(self):
+        css = (ROOT / "assets" / "style.css").read_text(encoding="utf-8")
+        self.assertRegex(css, r"\.trainer-body \{ grid-template-columns: minmax\(0, 1fr\); \}")
+        self.assertRegex(css, r"\.q-type \.badge \{[^}]*white-space: normal")
+
     def test_hidden_attribute_always_wins(self):
         css = (ROOT / "assets" / "style.css").read_text(encoding="utf-8")
         self.assertRegex(css, r"\[hidden\]\s*\{\s*display:\s*none\s*!important")
@@ -527,7 +532,11 @@ class DesignSystemTests(unittest.TestCase):
                 adopters.append(p)
                 with self.subTest(page=str(p.relative_to(ROOT))):
                     self.assertEqual(links, ["style.css", "tokens.css", "chapter-ds.css"])
-        self.assertIn(ROOT / "physique-1re" / "energie-enjeux.html", adopters, "chapitre pilote")
+        chapters = [p for p in html_files() if p != ROOT / "index.html"]
+        self.assertEqual(sorted(adopters), sorted(chapters), "tout chapitre, actuel ou futur, porte le design system")
+        model = (ROOT / "templates" / "chapitre-sciences-modele.html").read_text(encoding="utf-8")
+        for asset in ("tokens.css", "chapter-ds.css", "home.js", "nav.js"):
+            self.assertIn("../assets/" + asset, model, "le modèle des futurs chapitres charge " + asset)
 
     def test_chapter_layer_never_moves_widgets(self):
         """Les laboratoires apparaissent en fondu seul : un déplacement ferait manquer les clics."""
@@ -537,6 +546,12 @@ class DesignSystemTests(unittest.TestCase):
         self.assertNotIn("transform", frames)
 
     def test_chapter_layer_narrow_card_padding_on_phones(self):
-        """Marges latérales réduites sur téléphone, pour que les chaînes tiennent dans 320 px."""
+        """Marges latérales réduites sur téléphone (chaînes dans 320 px), mais jamais sous le débord des figures."""
         css = (ROOT / "assets" / "chapter-ds.css").read_text(encoding="utf-8")
-        self.assertRegex(css, r"@media \(max-width: 600px\) \{\s*\.box \{ padding-inline: [^}]*--ds-space-4")
+        self.assertRegex(css, r"@media \(max-width: 600px\) \{\s*\.box \{ padding-inline: [^}]*--ds-card-inset-sm")
+        tokens = (ROOT / "assets" / "tokens.css").read_text(encoding="utf-8")
+        inset = float(re.search(r"--ds-card-inset-sm: ([\d.]+)rem", tokens).group(1))
+        style = (ROOT / "assets" / "style.css").read_text(encoding="utf-8")
+        bleeds = re.findall(r"\.box > \.fig-wrap[^{]*\{ margin-inline: -([\d.]+)rem", style)
+        self.assertTrue(bleeds)
+        self.assertGreaterEqual(inset, max(map(float, bleeds)), "une figure déborderait de sa carte")

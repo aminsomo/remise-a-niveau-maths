@@ -80,7 +80,8 @@ approval** before writing any file.
 
 ### STEM (Maths, Physique, Ingénierie)
 
-Copy the template page, bank and tests, and follow the 6 steps strictly, in this order:
+Copy the template page, bank and tests (keep its design-system stylesheets `tokens.css` and
+`chapter-ds.css` and its last two scripts `home.js` and `nav.js`: every chapter has them), and follow the 6 steps strictly, in this order:
 
 1. **Cours** (`#cours`): every notion of the course, with its exact technical vocabulary,
    definitions and notations; formulas in KaTeX; cards in the 2-column `.bento` grid, each with an
