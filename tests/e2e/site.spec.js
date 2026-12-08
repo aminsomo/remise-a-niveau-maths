@@ -570,6 +570,46 @@ const DS_PAGES = PAGES.slice(1).filter((u) => /chapter-ds\.css/.test(fs.readFile
 
 test.describe('chapitres au design system', () => {
   for (const url of DS_PAGES) {
+    test(`${url} : navigation à étages (matière, niveau, parcours, chapitres)`, async ({ page }) => {
+      await open(page, url);
+      await expect(page.locator('#site-nav, .menu-btn')).toHaveCount(0);
+      const trigger = page.locator('.floors-trigger');
+      const panel = page.locator('#floors-panel');
+      await expect(panel).toBeHidden();
+      await trigger.click();
+      await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+      const pressed = (floor) => panel.locator(`[data-floor="${floor}"][aria-pressed="true"]`);
+      await expect(pressed('matiere')).toContainText('Physique');
+      await expect(pressed('level')).toContainText('Première');
+      await expect(pressed('track')).toContainText('Spécialité');
+      // sur téléphone le libellé court est affiché en entier, jamais tronqué
+      const cut = await page.locator('.crumb-short').evaluate((e) => e.scrollWidth - e.clientWidth);
+      expect(cut).toBeLessThanOrEqual(0);
+      const current = panel.locator('[aria-current="page"]');
+      if (page.viewportSize().width > 760) await expect(current).toBeInViewport();
+      else { await current.scrollIntoViewIfNeeded(); await expect(current).toBeInViewport(); }
+      await expect(panel.locator('[data-floor="matiere"][data-id="philosophie"]')).toBeDisabled();
+      // le panneau tient dans l'écran
+      const box = await panel.boundingBox();
+      const view = page.viewportSize();
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(view.width + 1);
+      expect(box.y + box.height).toBeLessThanOrEqual(view.height + 1);
+      expect((await overflowing(page)).bad).toEqual([]);
+      // choisir un étage reconstruit le panneau sans le fermer et garde le focus
+      await pressed('level').click();
+      await expect(panel).toBeVisible();
+      await expect(pressed('level')).toBeFocused();
+      await page.keyboard.press('Escape');
+      await expect(panel).toBeHidden();
+      await expect(trigger).toBeFocused();
+      // rouvert, il repart du chapitre en cours ; un clic ailleurs le ferme
+      await trigger.click();
+      await expect(pressed('matiere')).toContainText('Physique');
+      await page.mouse.click(5, view.height - 5);
+      await expect(panel).toBeHidden();
+    });
+
     test(`${url} : noir mat, fil des étapes en pilule collante, rien ne déborde`, async ({ page }) => {
       const errors = [];
       page.on('pageerror', (e) => errors.push(String(e)));

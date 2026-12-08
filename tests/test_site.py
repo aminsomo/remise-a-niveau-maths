@@ -424,6 +424,8 @@ class EngineWiringTests(unittest.TestCase):
     ORDER = ["core.js", "chapters.js", "app.js", "brouillon.js"]
     # l'accueil n'a ni exercice ni brouillon : son module de catalogue remplace brouillon.js
     HOME_ORDER = ["core.js", "chapters.js", "app.js", "home.js"]
+    # pages au design system : la navigation à étages réutilise le catalogue de l'accueil, en dernier
+    NAV = ["home.js", "nav.js"]
 
     def test_scripts_loaded_in_order(self):
         for p in html_files():
@@ -436,6 +438,9 @@ class EngineWiringTests(unittest.TestCase):
                     continue
                 # après le moteur commun, un chapitre peut charger sa propre banque de questions (<slug>.js)
                 extra = local[len(self.ORDER):]
+                if "chapter-ds.css" in p.read_text(encoding="utf-8"):
+                    self.assertEqual(extra[-2:], self.NAV, "page au design system : home.js puis nav.js en dernier")
+                    extra = extra[:-2]
                 self.assertEqual(local[:len(self.ORDER)], self.ORDER, "scripts locaux attendus dans cet ordre : " + ", ".join(self.ORDER))
                 self.assertIn(extra, ([], [p.stem + ".js"]), "seul script propre autorisé : <slug>.js, après brouillon.js")
                 if extra:

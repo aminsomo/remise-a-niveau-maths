@@ -57,6 +57,78 @@ body::after {
 .topbar nav a.active { background: var(--ds-surface-2); box-shadow: inset 0 0 0 1px var(--ds-line-2); }
 .icon-btn { border-radius: var(--ds-radius-pill); border-color: var(--ds-line-2); background: var(--ds-surface-1); }
 
+/* ---------- Navigation à étages (assets/nav.js) : matière → niveau → parcours → chapitres ---------- */
+.topbar nav.floors { margin-left: auto; flex-wrap: nowrap; min-width: 0; }
+.floors-trigger {
+  display: inline-flex; align-items: center; gap: var(--ds-space-2); min-width: 0; min-height: 2.5rem;
+  padding: 0 var(--ds-space-3) 0 var(--ds-space-4); cursor: pointer;
+  border: 1px solid var(--ds-line-2); border-radius: var(--ds-radius-pill); background: var(--ds-surface-1);
+  color: var(--ds-text-1); font: inherit; font-size: var(--ds-fs-sm); font-weight: var(--ds-fw-medium);
+  transition: background-color var(--ds-dur-fast) var(--ds-ease-out), border-color var(--ds-dur-fast);
+}
+.floors-trigger:hover, .floors-trigger[aria-expanded="true"] { background: var(--ds-surface-2); border-color: var(--ds-line-3); }
+.floors-dot { flex: none; width: .5rem; height: .5rem; border-radius: 50%; background: var(--hue); }
+.crumbs { display: inline-flex; gap: var(--ds-space-2); white-space: nowrap; }
+.crumb:not(:last-child), .crumb-sep { color: var(--ds-text-3); }
+.crumb-short { display: none; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.floors-chevron { display: inline-flex; flex: none; color: var(--ds-text-3); transition: transform var(--ds-dur-base) var(--ds-ease-out); }
+.floors-trigger[aria-expanded="true"] .floors-chevron { transform: rotate(180deg); }
+
+.floors-panel {
+  position: absolute; top: calc(100% + var(--ds-space-2)); right: max(var(--ds-space-4), env(safe-area-inset-right));
+  width: min(28rem, calc(100% - 2 * var(--ds-space-4)));
+  max-height: calc(100vh - 5rem); max-height: calc(100dvh - 5rem); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--ds-surface-1); border-radius: var(--ds-radius-lg);
+  box-shadow: inset 0 0 0 1px var(--ds-line-2), var(--ds-shadow-2);
+}
+.floors-body { display: flex; flex-direction: column; gap: var(--ds-space-4); padding: var(--ds-space-4); }
+.floor-label { margin: 0 0 var(--ds-space-2); font-size: var(--ds-fs-xs); color: var(--ds-text-3); }
+.floor-row { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); }
+.floor-btn {
+  display: inline-flex; align-items: center; gap: var(--ds-space-2); min-height: 2.5rem; padding: 0 var(--ds-space-4); cursor: pointer;
+  border: 1px solid var(--ds-line-2); border-radius: var(--ds-radius-pill); background: transparent;
+  color: var(--ds-text-2); font: inherit; font-size: var(--ds-fs-sm); font-weight: var(--ds-fw-medium);
+  transition: background-color var(--ds-dur-fast) var(--ds-ease-out), color var(--ds-dur-fast);
+}
+.floor-btn:hover:not(:disabled) { color: var(--ds-text-1); background: var(--ds-surface-2); }
+.floor-btn[aria-pressed="true"] { background: var(--ds-inverse-bg); border-color: var(--ds-inverse-bg); color: var(--ds-inverse-text); }
+.floor-btn:disabled { cursor: not-allowed; color: var(--ds-text-3); border-style: dashed; }
+.floor-btn small { font-size: var(--ds-fs-xs); color: var(--ds-text-3); font-weight: var(--ds-fw-regular); }
+.floor-chapters {
+  list-style: none; margin: 0; padding: var(--ds-space-2) 0 0; max-width: none; position: relative;
+  max-height: 18rem; overflow-y: auto; border-top: 1px solid var(--ds-line-1);
+}
+.floor-chapters li { margin: 0; }
+.topbar nav a.floor-chapter {
+  display: flex; align-items: baseline; gap: var(--ds-space-3); padding: var(--ds-space-2) var(--ds-space-3);
+  border-radius: var(--ds-radius-sm); font-size: var(--ds-fs-sm); color: var(--ds-text-2);
+}
+.topbar nav a.floor-chapter:hover { color: var(--ds-text-1); background: var(--ds-surface-2); }
+.topbar nav a.floor-chapter[aria-current="page"] { color: var(--ds-text-1); background: var(--ds-surface-3); box-shadow: inset 3px 0 0 var(--hue); }
+.floor-num { flex: none; font-family: var(--ds-font-mono); font-size: var(--ds-fs-xs); color: var(--ds-text-3); }
+.floor-title { flex: 1; min-width: 0; }
+.floor-done { flex: none; color: var(--ds-text-1); }
+.topbar nav a.floors-home { align-self: flex-start; color: var(--ds-text-2); border-radius: var(--ds-radius-pill); font-size: var(--ds-fs-sm); }
+
+@media (max-width: 760px) {
+  .topbar.has-floors { flex-wrap: nowrap; }
+  .crumbs { display: none; }
+  .crumb-short { display: inline; }
+  /* étages en grille compacte : « bientôt » passe sous le nom */
+  .floors-body { gap: var(--ds-space-3); }
+  .floor-label { margin-bottom: var(--ds-space-1); }
+  .floor-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .floor-row[aria-label="Niveau"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .floor-btn { flex-direction: column; justify-content: center; gap: 0; padding: var(--ds-space-1) var(--ds-space-2); line-height: 1.2; }
+  .floor-chapters { max-height: none; overflow: visible; } /* un seul défilement : celui du panneau */
+}
+@media (max-width: 400px) {
+  .topbar.has-floors { gap: var(--ds-space-2); padding-inline: var(--ds-space-3); }
+  .topbar.has-floors .brand { font-size: var(--ds-fs-sm); }
+  .floors-trigger { gap: var(--ds-space-1); padding-inline: var(--ds-space-3) var(--ds-space-2); }
+  .floors-dot { display: none; }
+}
+
 /* ---------- En-tête du chapitre ---------- */
 main.chapter.v2 { padding-top: clamp(var(--ds-space-10), 6vw, var(--ds-space-16)); }
 .v2 .chapter-head { margin-bottom: var(--ds-space-10); }

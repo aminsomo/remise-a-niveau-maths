@@ -137,6 +137,9 @@ Chaque chapitre est réécrit et amélioré à partir des PDF de cours et d'exer
   des cartes au défilement). Le code couleur sémantique, les couleurs des grandeurs `--q-*` et la grille
   bento à 2 colonnes ne changent pas. Une page l'adopte en ajoutant, juste après `style.css` :
   `<link rel="stylesheet" href="../assets/tokens.css">` puis `<link rel="stylesheet" href="../assets/chapter-ds.css">`.
+  La page charge aussi, en dernier, `../assets/home.js` puis `../assets/nav.js` : la barre du haut remplace
+  sa rangée de liens par un bouton « matière › niveau › parcours » qui ouvre un panneau à étages
+  (matière, niveau, tronc commun / spécialité, chapitres), classé comme l'accueil.
   Pilote : `physique-1re/energie-enjeux.html`.
 
 ### Publication sur l'accueil (`assets/chapters.js`)
@@ -423,6 +426,7 @@ assets/tokens.css     design system : jetons --ds-* (couleurs, typo, espacements
 assets/home.js        accueil : catalogue matière → niveau → tronc commun / spécialité, interactions
 assets/home.css       accueil : composants (cartes, onglets, listes), uniquement en jetons --ds-*
 assets/chapter-ds.css chapitres : couche design system (variables historiques → jetons --ds-*)
+assets/nav.js         barre du haut à étages des chapitres au design system
 maths-1re/ physique-1re/  Première : un fichier HTML par chapitre
 maths/ physique/ prepa/   Terminale et pont vers la prépa
 templates/chapitre-sciences-modele.html / .js   modèle des chapitres scientifiques en 6 étapes
