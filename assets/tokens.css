@@ -106,6 +106,7 @@
   --ds-space-2: .5rem;
   --ds-space-3: .75rem;
   --ds-space-4: 1rem;
+  --ds-card-inset-sm: 1.1rem; /* marge latérale des cartes sur téléphone : les figures y débordent d’autant */
   --ds-space-5: 1.25rem;
   --ds-space-6: 1.5rem;
   --ds-space-8: 2rem;

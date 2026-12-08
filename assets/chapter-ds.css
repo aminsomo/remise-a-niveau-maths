@@ -191,7 +191,7 @@ main.chapter.v2 { padding-top: clamp(var(--ds-space-10), 6vw, var(--ds-space-16)
 .formula { border-radius: var(--ds-radius-md); }
 /* Téléphone : marges latérales réduites, les chaînes énergétiques tiennent dans 320 px. */
 @media (max-width: 600px) {
-  .box { padding-inline: calc(var(--ds-space-4) + 3px) var(--ds-space-4); }
+  .box { padding-inline: calc(var(--ds-card-inset-sm) + 3px) var(--ds-card-inset-sm); }
 }
 
 /* ---------- Graphiques et laboratoire ---------- */

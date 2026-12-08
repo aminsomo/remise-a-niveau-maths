@@ -1266,8 +1266,10 @@ table.adv { width: 100%; }
 .gate.open .gate-bar i::after { background: var(--ok); }
 .trainer-stats { font-size: .82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .trainer-body { display: grid; gap: 1rem; padding: clamp(1.1rem, 3vw, 1.6rem); }
+/* une question large (schéma) ne doit pas élargir la colonne au-delà de la carte */
+.trainer-body { grid-template-columns: minmax(0, 1fr); }
 .q-type { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 0; }
-.q-type .badge { font-size: .74rem; color: var(--muted); background: var(--surface-3); border-color: var(--line-2); }
+.q-type .badge { font-size: .74rem; color: var(--muted); background: var(--surface-3); border-color: var(--line-2); max-width: 100%; white-space: normal; }
 .q-ask { margin: .1rem 0 0; font-size: .95rem; color: var(--muted); }
 .trainer .drill-q { font-size: 1.06rem; line-height: 1.6; }
 .trainer .drill-q p { margin: 0 0 .5rem; max-width: 72ch; }
